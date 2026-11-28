@@ -6,7 +6,7 @@
       "sites": [
         {
           "name": "Microsoft Support",
-          "url": "https://support.microsoft.com/ja-jp",
+          "url": "https://support.microsoft.com/en-us",
           "target": [
             "Word",
             "Excel",
@@ -18,7 +18,7 @@
         },
         {
           "name": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/ja-jp/training/",
+          "url": "https://learn.microsoft.com/en-us/training/",
           "target": [
             "Microsoft 365",
             "Power Platform"

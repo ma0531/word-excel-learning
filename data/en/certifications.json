@@ -75,7 +75,7 @@
         "Excel"
       ],
       "levels": "Grades 1, 2 and 3",
-      "format": "Practical exam (at test centers, at home, etc.); Grade 1 also has a knowledge test",
+      "format": "Practical exam (at test centers, at home, etc.); Grades 1 and 2 also have a knowledge test",
       "difficulty": 2,
       "recommended_for": "People who want to step up grade by grade, or who take it through school or vocational training",
       "description": [
@@ -141,11 +141,11 @@
       "difficulty": 2,
       "recommended_for": "People studying at vocational training schools or public job training (Hello Training)",
       "description": [
-        "A skills evaluation test run with certification from Japan's Ministry of Health, Labour and Welfare.",
+        "A public skills evaluation test run by the Japan Vocational Ability Development Association (JAVADA) and the prefectural associations.",
         "It is often taken at the end of vocational training and serves as proof of skills when returning to work or changing jobs."
       ],
       "study_tips": "Focus on finishing what you learned in training accurately within the time limit.",
-      "url": "https://www.javada.or.jp/",
+      "url": "https://www.javada.or.jp/jigyou/gino/sinsa_comp/comp.html",
       "fee": [
         "Grade 1: 9,070 yen",
         "Grade 2: 7,810 yen",
@@ -167,7 +167,7 @@
         "Access VBA"
       ],
       "levels": "Excel VBA has Basic and Standard levels",
-      "format": "CBT (multiple-choice knowledge test), held on demand at test centers nationwide",
+      "format": "CBT (multiple choice, drop-down and fill-in-the-blank), held on demand at test centers nationwide",
       "difficulty": 4,
       "recommended_for": "People who want to automate Excel work or go deeper into the macros and VBA of Level 4",
       "description": [

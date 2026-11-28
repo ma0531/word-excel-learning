@@ -181,7 +181,7 @@
             ],
             [
               "Ctrl + Shift + 1",
-              "Number format with thousands separator"
+              "Number format with thousands separator and 2 decimal places"
             ],
             [
               "Ctrl + Shift + 5",
@@ -2876,7 +2876,7 @@
           "id": "indirect",
           "title": "INDIRECT",
           "body": [
-            "INDIRECT turns a cell address or sheet name written as text into a real reference. With April in A1, =INDIRECT(A1&\"!B2\") refers to B2 on the April sheet.",
+            "INDIRECT turns a cell address or sheet name written as text into a real reference. With April in A1, =INDIRECT(\"'\"&A1&\"'!B2\") refers to B2 on the April sheet.",
             "Combined with validation lists, it builds dependent drop-downs where the choices change based on the first selection."
           ],
           "points": [

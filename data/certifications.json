@@ -75,7 +75,7 @@
         "Excel"
       ],
       "levels": "1級・2級・3級",
-      "format": "実技試験（会場試験・在宅試験など）。1級は知識試験もあり",
+      "format": "実技試験（会場試験・在宅試験など）。1級・2級は知識試験もあり",
       "difficulty": 2,
       "recommended_for": "級で段階的にステップアップしたい人、学校・職業訓練で受験する人",
       "description": [
@@ -141,11 +141,11 @@
       "difficulty": 2,
       "recommended_for": "職業訓練校・ハロートレーニングで学ぶ人",
       "description": [
-        "厚生労働省の認定を受けて実施されている技能評価試験です。",
+        "中央職業能力開発協会と都道府県職業能力開発協会が実施する公的な技能評価試験です。",
         "職業訓練の修了時に受験することが多く、再就職・転職の際のスキル証明になります。"
       ],
       "study_tips": "訓練で学んだ内容を、制限時間内に正確に仕上げる練習が中心になります。",
-      "url": "https://www.javada.or.jp/",
+      "url": "https://www.javada.or.jp/jigyou/gino/sinsa_comp/comp.html",
       "fee": [
         "1級 9,070円",
         "2級 7,810円",
@@ -167,7 +167,7 @@
         "Access VBA"
       ],
       "levels": "Excel VBA はベーシック・スタンダード",
-      "format": "CBT（選択式の知識試験）。全国の試験会場で随時実施",
+      "format": "CBT（選択肢・ドロップダウン・穴埋め記述形式）。全国の試験会場で随時実施",
       "difficulty": 4,
       "recommended_for": "Excel業務を自動化したい人、レベル4のマクロ・VBAをさらに深めたい人",
       "description": [

@@ -1599,7 +1599,7 @@
           "id": "autocorrect",
           "title": "Controlling AutoCorrect and AutoFormat",
           "body": [
-            "When typing \"1.\" and pressing Enter automatically creates numbering, or \"(c)\" turns into \"©\", that is AutoCorrect/AutoFormat at work.",
+            "When typing \"1.\" followed by a space and text automatically creates numbering, or \"(c)\" turns into \"©\", that is AutoCorrect/AutoFormat at work.",
             "To undo an automatic change, press Ctrl + Z right after it happens. Only that automatic change is undone.",
             "If you never want it, turn the feature off in File → Options → Proofing → AutoCorrect Options."
           ],
@@ -1711,7 +1711,7 @@
           "title": "Inserting a cover page",
           "body": [
             "Insert → Cover Page adds a pre-designed cover to the start of the document. Just fill in the title and date fields for a polished cover.",
-            "Many cover pages are set so the cover has no page number, letting the body start counting from page 1."
+            "A cover page turns on \"Different First Page\", so the cover shows no page number. The body still counts from page 2, so to start it at 1, set the starting number to 0 in Format Page Numbers."
           ],
           "points": [
             "A cover page alone makes internal proposals and reports look far more professional"
@@ -1976,7 +1976,7 @@
           "explanation": "Managing formatting with styles means one edit fixes everything, and styles also power the automatic table of contents."
         },
         {
-          "q": "Typing \"1.\" and pressing Enter automatically created numbering. How do you cancel it right away?",
+          "q": "Typing \"1.\" followed by a space and text automatically created numbering. How do you cancel it right away?",
           "choices": [
             "Press Ctrl + Z immediately",
             "Close the document",
@@ -2156,7 +2156,7 @@
           "id": "table-calc",
           "title": "Calculating in Word tables",
           "body": [
-            "Word tables can do simple calculations. Select the cell for the result and choose Table Layout → Formula.",
+            "Word tables can do simple calculations. Select the cell for the result and choose the table Layout tab → Formula.",
             "=SUM(ABOVE) totals the cells above, and =SUM(LEFT) totals the cells to the left.",
             "The result is a field, so after changing numbers, select the result and press F9 to update it."
           ],
