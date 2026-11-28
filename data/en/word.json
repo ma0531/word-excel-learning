@@ -5,7 +5,7 @@
   "levels": [
     {
       "level": 1,
-      "title": "Essential Basics",
+      "title": "Start Here! The Basics",
       "summary": "Basic operations from opening Word to typing, formatting, saving and printing a document.",
       "lessons": [
         {
@@ -679,7 +679,7 @@
     },
     {
       "level": 2,
-      "title": "Common Office Skills",
+      "title": "Everyday Office Essentials",
       "summary": "Practical operations for quickly preparing internal and external documents in the expected format.",
       "lessons": [
         {
@@ -1390,7 +1390,7 @@
     },
     {
       "level": 3,
-      "title": "Valuable Office Skills",
+      "title": "Skills That Boost Your Efficiency",
       "summary": "Features for producing long documents and large numbers of documents efficiently and without mistakes.",
       "lessons": [
         {
