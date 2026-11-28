@@ -52,8 +52,8 @@
     ]
   },
   "hero_lead": {
-    "ja": "4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。",
-    "en": "Build your skills across four levels by switching between Study Mode and Quiz Mode."
+    "ja": "4段階のレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。",
+    "en": "Build your skills across four step-by-step levels by switching between Study Mode and Quiz Mode."
   },
   "stat_lessons": {
     "ja": "レッスン {n} 個",
@@ -64,7 +64,7 @@
     "en": "{n} quiz questions"
   },
   "stat_levels": {
-    "ja": "4 つのレベル",
+    "ja": "4段階のレベル",
     "en": "4 levels"
   },
   "progress_lessons": {
