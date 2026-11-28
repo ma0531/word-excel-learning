@@ -1,26 +1,38 @@
 """Flask アプリを静的 HTML に書き出す（GitHub Pages 公開用）。
 
 使い方:  python freeze.py
-出力先:  build/
+出力先:  build/   （日本語はルート、英語は build/en/ 以下）
 """
 from flask_frozen import Freezer
 
-from app import APPS, app, load_json
+from app import APPS, LANGS, app, load_json
 
 freezer = Freezer(app)
 
 
+def _langs():
+    for lang in LANGS:
+        yield {"lang": lang}
+
+
+@freezer.register_generator
+def index():
+    yield from _langs()
+
+
 @freezer.register_generator
 def course():
-    for app_id in APPS:
-        yield {"app_id": app_id}
+    for v in _langs():
+        for app_id in APPS:
+            yield dict(v, app_id=app_id)
 
 
 @freezer.register_generator
 def lesson():
-    for app_id in APPS:
-        for lv in load_json(app_id)["levels"]:
-            yield {"app_id": app_id, "level": lv["level"]}
+    for v in _langs():
+        for app_id in APPS:
+            for lv in load_json(app_id, v["lang"])["levels"]:
+                yield dict(v, app_id=app_id, level=lv["level"])
 
 
 @freezer.register_generator
@@ -34,9 +46,20 @@ def mixed_quiz():
 
 
 @freezer.register_generator
+def certifications():
+    yield from _langs()
+
+
+@freezer.register_generator
 def certification_detail():
-    for c in load_json("certifications")["items"]:
-        yield {"cert_id": c["id"]}
+    for v in _langs():
+        for c in load_json("certifications", v["lang"])["items"]:
+            yield dict(v, cert_id=c["id"])
+
+
+@freezer.register_generator
+def sites():
+    yield from _langs()
 
 
 if __name__ == "__main__":

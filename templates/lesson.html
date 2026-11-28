@@ -3,7 +3,7 @@
 {% block title %}{{ course.name }} Lv.{{ lv.level }} {{ lv.title }}{% endblock %}
 {% block body_class %}theme-{{ course.id }}{% endblock %}
 {% block content %}
-<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › <a href="{{ url_for('course', app_id=course.id) }}">{{ course.name }}</a> › Lv.{{ lv.level }}</nav>
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('course', app_id=course.id) }}">{{ course.name }}</a> › Lv.{{ lv.level }}</nav>
 <div class="level-head">
   <span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span>
   <h1 class="page-title">{{ lv.title }}</h1>
@@ -12,7 +12,7 @@
 
 <div class="lesson-layout">
   <aside class="toc">
-    <h2>目次</h2>
+    <h2>{{ t('toc') }}</h2>
     <ol>
       {% for ls in lv.lessons %}
       <li><a href="#{{ ls.id }}">{{ ls.title }}</a></li>
@@ -29,13 +29,13 @@
       {% for fig in ls.figures %}{{ figure(fig) }}{% endfor %}
       {% if ls.points %}
       <div class="points">
-        <h3>ポイント</h3>
+        <h3>{{ t('points') }}</h3>
         <ul>{% for pt in ls.points %}<li>{{ pt }}</li>{% endfor %}</ul>
       </div>
       {% endif %}
       {% if ls.shortcuts %}
       <table class="shortcuts">
-        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <thead><tr><th>{{ t('shortcut_key') }}</th><th>{{ t('shortcut_action') }}</th></tr></thead>
         <tbody>
           {% for key, desc in ls.shortcuts %}
           <tr><td><kbd>{{ key }}</kbd></td><td>{{ desc }}</td></tr>
@@ -44,16 +44,16 @@
       </table>
       {% endif %}
       <label class="done-check">
-        <input type="checkbox" data-lesson-key="{{ course.id }}-{{ lv.level }}-{{ ls.id }}"> このレッスンを学習済みにする
+        <input type="checkbox" data-lesson-key="{{ course.id }}-{{ lv.level }}-{{ ls.id }}"> {{ t('mark_done') }}
       </label>
     </article>
     {% endfor %}
 
     <div class="next-step">
-      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
-      <a class="btn" href="{{ url_for('level_quiz', app_id=course.id, level=lv.level) }}">Lv.{{ lv.level }} のクイズに挑戦</a>
+      <p>{{ t('next_step_text') }}</p>
+      <a class="btn" href="{{ lurl('level_quiz', app_id=course.id, level=lv.level) }}">{{ t('next_step_quiz', level=lv.level) }}</a>
       {% if lv.level < course.levels | length %}
-      <a class="btn btn-outline" href="{{ url_for('lesson', app_id=course.id, level=lv.level + 1) }}">次のレベルへ</a>
+      <a class="btn btn-outline" href="{{ lurl('lesson', app_id=course.id, level=lv.level + 1) }}">{{ t('next_level') }}</a>
       {% endif %}
     </div>
   </div>

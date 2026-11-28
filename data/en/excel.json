@@ -1,0 +1,2689 @@
+{
+  "id": "excel",
+  "name": "Excel",
+  "tagline": "The skill to handle numbers accurately, quickly and clearly",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Essential Basics",
+      "summary": "Basic operations: entering data, simple calculations, tidying up the look, saving and printing.",
+      "lessons": [
+        {
+          "id": "screen",
+          "title": "The Excel screen and key terms",
+          "body": [
+            "An Excel file is called a workbook, and each table inside it is a sheet (worksheet).",
+            "A sheet is made of vertical columns (A, B, C…) and horizontal rows (1, 2, 3…). Each box where they meet is a cell. A cell's position (its address) is written as column plus row, such as \"A1\".",
+            "The Name Box at the top left shows the address of the selected cell, and the Formula Bar to its right shows the cell's contents (such as a formula)."
+          ],
+          "points": [
+            "What a cell displays can differ from what the Formula Bar shows (the cell shows the result of a formula)"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Home",
+              "Go to cell A1"
+            ],
+            [
+              "Ctrl + Arrow keys",
+              "Jump to the edge of the data"
+            ],
+            [
+              "Ctrl + PageDown / PageUp",
+              "Next/previous sheet"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "D2",
+              "formula": "=B2*C2",
+              "rows": [
+                [
+                  "Item",
+                  "Price",
+                  "Qty",
+                  "Amount"
+                ],
+                [
+                  "Apples",
+                  150,
+                  4,
+                  600
+                ],
+                [
+                  "Oranges",
+                  80,
+                  10,
+                  800
+                ]
+              ],
+              "caption": "The Name Box shows the selected cell (D2) and the Formula Bar shows its contents (=B2*C2). The cell itself shows the result, 600"
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Entering and editing data",
+          "body": [
+            "Select a cell and type. Press Enter to move down or Tab to move right.",
+            "To change just part of an existing entry, press F2 or double-click to enter edit mode. If you simply start typing, the contents are overwritten.",
+            "Drag the small square at the bottom right of a cell (the fill handle) to fill a series (1, 2, 3…, Mon, Tue, Wed…) or copy a formula (AutoFill)."
+          ],
+          "points": [
+            "Numbers are right-aligned and text is left-aligned. A number sitting on the left is a sign that it was entered as text"
+          ],
+          "shortcuts": [
+            [
+              "F2",
+              "Edit the cell"
+            ],
+            [
+              "Ctrl + D",
+              "Copy the cell above"
+            ],
+            [
+              "Ctrl + Enter",
+              "Enter the same value in all selected cells"
+            ],
+            [
+              "Delete",
+              "Clear cell contents"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "formula",
+          "title": "Arithmetic and formula basics",
+          "body": [
+            "Formulas always start with \"=\". Example: =A1+B1",
+            "The operators are + (add), - (subtract), * (multiply), / (divide) and ^ (power).",
+            "The order of operations is the same as in math: multiplication and division come before addition and subtraction. Wrap anything you want calculated first in ( )."
+          ],
+          "points": [
+            "Refer to cell addresses instead of typing numbers directly. When the source numbers change, the result updates automatically"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "sum",
+          "title": "SUM, AVERAGE and AutoSum",
+          "body": [
+            "Functions make common calculations easy. Enter them in the form =FUNCTION(arguments).",
+            "SUM totals, AVERAGE averages, MAX finds the largest value and MIN the smallest. Example: =SUM(B2:B10)",
+            "Joining two addresses with \":\", as in \"B2:B10\", means the range from B2 to B10.",
+            "Click the Σ (AutoSum) button on the Home tab and Excel guesses the range and inserts a SUM function for you."
+          ],
+          "points": [
+            "Always check that AutoSum picked the right range"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Shift + =",
+              "AutoSum"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "B6",
+              "formula": "=SUM(B2:B5)",
+              "range": [
+                "B2:B5"
+              ],
+              "rows": [
+                [
+                  "Month",
+                  "Sales"
+                ],
+                [
+                  "Apr",
+                  120
+                ],
+                [
+                  "May",
+                  150
+                ],
+                [
+                  "Jun",
+                  90
+                ],
+                [
+                  "Jul",
+                  140
+                ],
+                [
+                  "Total",
+                  500
+                ]
+              ],
+              "caption": "The total of B2:B5 (the shaded range) is shown in B6"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "title": "Cell formatting (number formats and borders)",
+          "body": [
+            "Format Cells (Ctrl + 1) sets number formats (thousands separator, currency, percentage, date, etc.), alignment, font, borders and fill.",
+            "Changing the number format doesn't change the value in the cell. For example, 0.5 shown as a percentage displays \"50%\", but the value is still 0.5.",
+            "Adding borders to tables and color to the heading row makes them easier to read."
+          ],
+          "points": [
+            "Apply the comma style (1,000) to amounts as a rule"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + 1",
+              "Format Cells"
+            ],
+            [
+              "Ctrl + Shift + 1",
+              "Number format with thousands separator"
+            ],
+            [
+              "Ctrl + Shift + 5",
+              "Percent style"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "save-print",
+          "title": "Saving and printing",
+          "body": [
+            "The standard Excel file format is .xlsx. Saving works the same as in Word: Ctrl + S saves.",
+            "Excel has no page breaks on screen, so tables can be cut off when printed. Always check the preview under File → Print."
+          ],
+          "points": [
+            "Before printing, check in the preview that the table isn't split across several pages"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + S",
+              "Save"
+            ],
+            [
+              "Ctrl + P",
+              "Print"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "rows-cols",
+          "title": "Inserting, deleting and resizing rows and columns",
+          "body": [
+            "Right-click a row or column header to Insert or Delete. Inserting adds a new row above (or a new column to the left of) the selection.",
+            "Adjust a column's width by dragging the border to the right of its header. Double-click the border to fit the width to the contents automatically.",
+            "Select several columns and drag a border to make them all the same width."
+          ],
+          "points": [
+            "\"#####\" in a cell means the column is too narrow. Double-click the border to fix it"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + + (plus)",
+              "Insert rows/columns/cells"
+            ],
+            [
+              "Ctrl + - (minus)",
+              "Delete rows/columns/cells"
+            ],
+            [
+              "Shift + Space",
+              "Select the entire row"
+            ],
+            [
+              "Ctrl + Space",
+              "Select the entire column"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "sheets",
+          "title": "Adding, renaming and copying sheets",
+          "body": [
+            "Click the \"+\" button to the right of the sheet tabs at the bottom of the screen to add a new sheet.",
+            "Double-click a sheet tab to rename it. Use names that describe the contents, such as \"April\" and \"May\".",
+            "Hold Ctrl and drag a sheet tab to copy the sheet. This is handy for making a table in the same format every month."
+          ],
+          "points": [
+            "Deleting a sheet can't be undone (Ctrl + Z doesn't work), so be careful"
+          ],
+          "shortcuts": [
+            [
+              "Shift + F11",
+              "Insert a new sheet"
+            ],
+            [
+              "Ctrl + PageDown / PageUp",
+              "Next/previous sheet"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "errors",
+          "title": "Common error values and what they mean",
+          "body": [
+            "When a formula has a problem, the cell shows an error value. Knowing what each one means helps you find the cause quickly.",
+            "#DIV/0! appears when dividing by 0 or a blank cell; #NAME? for a misspelled function name and similar; #VALUE! when calculating with text; #REF! when a referenced cell was deleted; and #N/A when a lookup finds nothing.",
+            "\"#####\" isn't an error: it means the column is too narrow to display the number."
+          ],
+          "points": [
+            "Select an error cell and click the \"!\" icon to see an explanation of the cause or trace it"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=A2/B2",
+              "highlight": [
+                "C2",
+                "C3",
+                "C4"
+              ],
+              "rows": [
+                [
+                  "Sales",
+                  "Count",
+                  "Unit"
+                ],
+                [
+                  12000,
+                  0,
+                  "#DIV/0!"
+                ],
+                [
+                  8000,
+                  "TBD",
+                  "#VALUE!"
+                ],
+                [
+                  9000,
+                  3,
+                  3000
+                ]
+              ],
+              "caption": "C2 divides by 0, giving #DIV/0!; C3 divides by text, giving #VALUE!"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which symbol do you type first when entering a formula in Excel?",
+          "choices": [
+            "#",
+            "=",
+            "@",
+            "$"
+          ],
+          "answer": 1,
+          "explanation": "Formulas always start with \"=\"."
+        },
+        {
+          "q": "Which operator means multiplication in Excel?",
+          "choices": [
+            "×",
+            "x",
+            "*",
+            "^"
+          ],
+          "answer": 2,
+          "explanation": "Multiplication is \"*\" (asterisk), division is \"/\" and power is \"^\"."
+        },
+        {
+          "q": "What is the result of =2+3*4?",
+          "choices": [
+            "20",
+            "14",
+            "24",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "Multiplication comes first: 3*4=12, then 12+2=14."
+        },
+        {
+          "q": "Which formula correctly totals cells B2 through B10?",
+          "choices": [
+            "=SUM(B2:B10)",
+            "=SUM(B2-B10)",
+            "=TOTAL(B2:B10)",
+            "=ADD(B2,B10)"
+          ],
+          "answer": 0,
+          "explanation": "Ranges are written with \":\". =SUM(B2:B10) is correct."
+        },
+        {
+          "q": "Which key enters edit mode so you can change part of an existing entry?",
+          "choices": [
+            "F1",
+            "F2",
+            "F4",
+            "F12"
+          ],
+          "answer": 1,
+          "explanation": "F2 enters edit mode with the cursor at the end of the cell contents."
+        },
+        {
+          "q": "Which shortcut opens the Format Cells dialog?",
+          "choices": [
+            "Ctrl + 1",
+            "Ctrl + F",
+            "Ctrl + T",
+            "Ctrl + E"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + 1 opens it, letting you set number formats and borders together."
+        },
+        {
+          "q": "What is the standard extension for an Excel file (workbook)?",
+          "choices": [
+            ".docx",
+            ".csv",
+            ".xlsx",
+            ".xlsm"
+          ],
+          "answer": 2,
+          "explanation": "The standard is .xlsx. .xlsm is a macro-enabled workbook and .csv is comma-separated text."
+        },
+        {
+          "q": "A cell containing 0.25 is given the Percent style. What happens to the display and the value?",
+          "choices": [
+            "Displays 25%, value stays 0.25",
+            "Both display and value become 25",
+            "Displays 0.25%, value 0.25",
+            "Displays 25%, value becomes 25"
+          ],
+          "answer": 0,
+          "explanation": "Number formats change only the appearance; the value itself doesn't change."
+        },
+        {
+          "q": "What is the result of the formula in C1?",
+          "choices": [
+            "205",
+            "250",
+            "35",
+            "200"
+          ],
+          "answer": 0,
+          "explanation": "Multiplication comes first: 10×20=200, then 200+5=205.",
+          "figure": {
+            "type": "sheet",
+            "active": "C1",
+            "formula": "=A1*B1+5",
+            "header_row": false,
+            "rows": [
+              [
+                10,
+                20,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What value is displayed in B6?",
+          "choices": [
+            "85",
+            "340",
+            "90",
+            "100"
+          ],
+          "answer": 0,
+          "explanation": "AVERAGE gives the average: (80+90+70+100)÷4 = 85.",
+          "figure": {
+            "type": "sheet",
+            "active": "B6",
+            "formula": "=AVERAGE(B2:B5)",
+            "range": [
+              "B2:B5"
+            ],
+            "rows": [
+              [
+                "Name",
+                "Score"
+              ],
+              [
+                "Tanaka",
+                80
+              ],
+              [
+                "Suzuki",
+                90
+              ],
+              [
+                "Takahashi",
+                70
+              ],
+              [
+                "Ito",
+                100
+              ],
+              [
+                "Average",
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What is the address of the cell selected with the thick border?",
+          "choices": [
+            "C3",
+            "3C",
+            "B3",
+            "C2"
+          ],
+          "answer": 0,
+          "explanation": "A cell address is written as column (letter) then row (number). The Name Box also shows C3.",
+          "figure": {
+            "type": "sheet",
+            "active": "C3",
+            "header_row": false,
+            "rows": [
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What value is displayed in B6?",
+          "choices": [
+            "240",
+            "60",
+            "505",
+            "120"
+          ],
+          "answer": 0,
+          "explanation": "MAX returns the largest value in the range. The smallest is found with MIN.",
+          "figure": {
+            "type": "sheet",
+            "active": "B6",
+            "formula": "=MAX(B2:B5)",
+            "range": [
+              "B2:B5"
+            ],
+            "rows": [
+              [
+                "Branch",
+                "Cases"
+              ],
+              [
+                "Tokyo",
+                120
+              ],
+              [
+                "Osaka",
+                85
+              ],
+              [
+                "Nagoya",
+                240
+              ],
+              [
+                "Fukuoka",
+                60
+              ],
+              [
+                "Max",
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What is the result of =(2+3)*4?",
+          "choices": [
+            "20",
+            "14",
+            "24",
+            "9"
+          ],
+          "answer": 0,
+          "explanation": "The part in ( ) is calculated first: 5×4=20."
+        },
+        {
+          "q": "You entered a number but it appears on the left of the cell. What is the likely cause?",
+          "choices": [
+            "It was entered as text",
+            "It contains a formula",
+            "The cells are merged",
+            "A print area is set"
+          ],
+          "answer": 0,
+          "explanation": "Numbers are right-aligned and text left-aligned. Full-width digits or a leading ' (apostrophe) can turn a number into text."
+        },
+        {
+          "q": "After typing in a cell, where does the active cell move when you press Tab?",
+          "choices": [
+            "The cell to the right",
+            "The cell below",
+            "The cell to the left",
+            "It doesn't move"
+          ],
+          "answer": 0,
+          "explanation": "Tab moves right and Enter moves down. Handy for entering data across a row."
+        },
+        {
+          "q": "You type \"Mon\" in a cell and drag its fill handle to the right. What appears in the next cell?",
+          "choices": [
+            "Tue",
+            "Mon",
+            "1",
+            "Sun"
+          ],
+          "answer": 0,
+          "explanation": "Series such as days and months are filled automatically by AutoFill (Mon → Tue → Wed…)."
+        },
+        {
+          "q": "Which shortcut jumps straight to cell A1 from anywhere?",
+          "choices": [
+            "Ctrl + Home",
+            "Ctrl + End",
+            "Home",
+            "Ctrl + A"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + Home goes to A1; Ctrl + End goes to the last cell containing data."
+        },
+        {
+          "q": "A cell shows \"#####\". What is the most likely cause?",
+          "choices": [
+            "The column is too narrow to display the number",
+            "A misspelled formula",
+            "Dividing by 0",
+            "A referenced cell was deleted"
+          ],
+          "answer": 0,
+          "explanation": "\"#####\" is not an error but a lack of width. Double-click the column border to fix it."
+        },
+        {
+          "q": "How do you copy a sheet with the same layout?",
+          "choices": [
+            "Hold Ctrl and drag the sheet tab",
+            "Double-click the sheet tab",
+            "Press Shift + F11",
+            "Right-click the sheet tab and choose Delete"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + drag copies the sheet. Double-click renames it, and Shift + F11 inserts a new blank sheet."
+        },
+        {
+          "q": "What causes the error shown in C2?",
+          "choices": [
+            "Dividing by 0",
+            "A misspelled function name",
+            "The lookup value wasn't found",
+            "The column is too narrow"
+          ],
+          "answer": 0,
+          "explanation": "#DIV/0! appears when dividing by 0 (or a blank). You can avoid it with IFERROR or IF.",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=A2/B2",
+            "rows": [
+              [
+                "Sales",
+                "Count",
+                "Unit"
+              ],
+              [
+                12000,
+                0,
+                "#DIV/0!"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Common Office Skills",
+      "summary": "Building, searching and printing summary tables and lists correctly: the core of daily office work.",
+      "lessons": [
+        {
+          "id": "reference",
+          "title": "Relative and absolute references",
+          "body": [
+            "When you copy a formula, the cell addresses it refers to shift automatically. This is a relative reference (e.g. =B2*C2 copied down becomes =B3*C3).",
+            "To always refer to the same cell, such as a tax rate, add \"$\" to make an absolute reference (e.g. =B2*$F$1).",
+            "Press F4 right after typing a cell address to cycle $F$1 → F$1 → $F1 → F1. Fixing only one part, as in F$1, is a mixed reference."
+          ],
+          "points": [
+            "If copied formulas give odd results or errors, first suspect a missing absolute reference"
+          ],
+          "shortcuts": [
+            [
+              "F4",
+              "Cycle the reference type (while entering a formula)"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "D3",
+              "formula": "=B3*C3",
+              "range": [
+                "B3:C3"
+              ],
+              "rows": [
+                [
+                  "Item",
+                  "Price",
+                  "Qty",
+                  "Amount"
+                ],
+                [
+                  "Apples",
+                  150,
+                  4,
+                  600
+                ],
+                [
+                  "Oranges",
+                  80,
+                  10,
+                  800
+                ],
+                [
+                  "Grapes",
+                  400,
+                  2,
+                  800
+                ]
+              ],
+              "caption": "Relative reference: copying =B2*C2 from D2 down shifts it to =B3*C3 in D3"
+            },
+            {
+              "type": "sheet",
+              "active": "C3",
+              "formula": "=B3*(1+$E$2)",
+              "highlight": [
+                "E2"
+              ],
+              "rows": [
+                [
+                  "Item",
+                  "Net",
+                  "Gross",
+                  "",
+                  "Tax rate"
+                ],
+                [
+                  "A",
+                  1000,
+                  1100,
+                  "",
+                  0.1
+                ],
+                [
+                  "B",
+                  2000,
+                  2200,
+                  "",
+                  ""
+                ]
+              ],
+              "caption": "Absolute reference: making the tax-rate cell $E$2 keeps it pointing to E2 when copied"
+            }
+          ]
+        },
+        {
+          "id": "if",
+          "title": "Changing results by condition with IF",
+          "body": [
+            "IF means \"if this, then A; otherwise B\". Syntax: =IF(logical_test, value_if_true, value_if_false)",
+            "Example: =IF(C2>=80,\"Pass\",\"Fail\") … \"Pass\" if C2 is 80 or more, otherwise \"Fail\"",
+            "The comparison operators are =, <> (not equal), >, >=, < and <=. Wrap text results in \" \".",
+            "Combine with AND to check that all conditions are met, or OR to check that at least one is met."
+          ],
+          "points": [
+            "When there are three or more outcomes, IFS (Excel 2019 and later) keeps the formula tidy"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=IF(B2>=80,\"Pass\",\"Fail\")",
+              "rows": [
+                [
+                  "Name",
+                  "Score",
+                  "Result"
+                ],
+                [
+                  "Tanaka",
+                  85,
+                  "Pass"
+                ],
+                [
+                  "Suzuki",
+                  72,
+                  "Fail"
+                ],
+                [
+                  "Takahashi",
+                  80,
+                  "Pass"
+                ]
+              ],
+              "caption": "80 or more is \"Pass\", otherwise \"Fail\". Exactly 80 passes because the test is \"or more\""
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "title": "COUNT functions and SUMIF",
+          "body": [
+            "COUNT counts cells containing numbers, COUNTA counts non-empty cells and COUNTBLANK counts blank cells.",
+            "COUNTIF counts cells that meet a condition. Example: =COUNTIF(B2:B100,\"Tokyo\")",
+            "SUMIF totals only the numbers in rows that meet a condition. Syntax: =SUMIF(range, criteria, sum_range)",
+            "Example: =SUMIF(B2:B100,\"Tokyo\",D2:D100) … totals only the Tokyo branch's sales"
+          ],
+          "points": [
+            "To count cells containing text too, use COUNTA instead of COUNT"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "E2",
+              "formula": "=SUMIF(B2:B7,\"Tokyo\",C2:C7)",
+              "range": [
+                "B2:B7"
+              ],
+              "highlight": [
+                "C2",
+                "C4",
+                "C6"
+              ],
+              "rows": [
+                [
+                  "Date",
+                  "Branch",
+                  "Sales",
+                  "",
+                  "Tokyo total"
+                ],
+                [
+                  "4/1",
+                  "Tokyo",
+                  120,
+                  "",
+                  360
+                ],
+                [
+                  "4/1",
+                  "Osaka",
+                  80
+                ],
+                [
+                  "4/2",
+                  "Tokyo",
+                  150
+                ],
+                [
+                  "4/2",
+                  "Nagoya",
+                  60
+                ],
+                [
+                  "4/3",
+                  "Tokyo",
+                  90
+                ],
+                [
+                  "4/3",
+                  "Osaka",
+                  110
+                ]
+              ],
+              "caption": "Totals only the sales of rows where column B is \"Tokyo\" (yellow): 120 + 150 + 90 = 360"
+            }
+          ]
+        },
+        {
+          "id": "sort-filter",
+          "title": "Sort and Filter",
+          "body": [
+            "Data → Sort sorts the table by a chosen column in ascending or descending order. You can also use multiple keys (by branch, then by amount descending, etc.).",
+            "Turning on Filter adds ▼ buttons to the headings so you can show only the rows that meet a condition.",
+            "Before sorting, check that the table has no blank rows or columns in the middle. Otherwise only part of the table may be sorted and the data can get scrambled."
+          ],
+          "points": [
+            "Add a \"No.\" column before sorting so you can always return to the original order"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Shift + L",
+              "Turn Filter on/off"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "lookup",
+          "title": "VLOOKUP and XLOOKUP",
+          "body": [
+            "VLOOKUP searches the leftmost column of a table for a value and returns the value from a specified column in the same row. Syntax: =VLOOKUP(lookup_value, table, column_number, match_type)",
+            "Example: =VLOOKUP(A2,Products!$A$2:$C$100,3,FALSE) … gets the price from a product code",
+            "For an exact match, specify FALSE (or 0). If you omit it, Excel uses approximate match, which may return an unintended value.",
+            "Microsoft 365 and Excel 2021 or later have XLOOKUP. Write =XLOOKUP(lookup_value, lookup_array, return_array); it works even if the lookup column isn't the leftmost one."
+          ],
+          "points": [
+            "Make the table range absolute before copying",
+            "If nothing is found you get #N/A. Combine with IFERROR to tidy the display"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "F2",
+              "formula": "=VLOOKUP(E2,$A$2:$C$4,3,FALSE)",
+              "range": [
+                "A2:C4"
+              ],
+              "highlight": [
+                "A3",
+                "C3"
+              ],
+              "rows": [
+                [
+                  "Code",
+                  "Product",
+                  "Price",
+                  "",
+                  "Order code",
+                  "Price"
+                ],
+                [
+                  "A001",
+                  "Ballpoint pen",
+                  120,
+                  "",
+                  "A002",
+                  250
+                ],
+                [
+                  "A002",
+                  "Notebook",
+                  250
+                ],
+                [
+                  "A003",
+                  "File folder",
+                  180
+                ]
+              ],
+              "caption": "Looks up \"A002\" from E2 in the leftmost column of the product table and returns the 3rd column (price) from the same row: 250"
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "title": "Handling fractions with the ROUND functions",
+          "body": [
+            "ROUND rounds, ROUNDDOWN rounds down and ROUNDUP rounds up. Syntax: =ROUND(number, num_digits)",
+            "num_digits 0 gives a whole number, 1 gives one decimal place, and -1 rounds to the tens (dealing with the ones digit).",
+            "Hiding decimals with a number format still leaves them in the value. That can make totals look off, so round with functions in money calculations."
+          ],
+          "points": [
+            "Sales tax fractions are often rounded down, but check your company's rules"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "print-setup",
+          "title": "Print settings and Freeze Panes",
+          "body": [
+            "The Page Layout tab sets the print area, orientation and scaling (such as Fit All Columns on One Page).",
+            "Set Print Titles to print the heading row on page 2 and later too.",
+            "View → Page Break Preview lets you adjust page breaks by dragging the blue lines.",
+            "View → Freeze Panes keeps heading rows and columns visible while you scroll."
+          ],
+          "points": [
+            "For long lists, setting both Print Titles and Freeze Panes makes them easy to read on screen and on paper"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "paste-special",
+          "title": "Paste Special (pasting values, etc.)",
+          "body": [
+            "Copying and pasting a cell with a formula pastes the formula too. To paste only the resulting value, use Paste Special.",
+            "Right-click → the Values icon under Paste Options, or press Ctrl + Alt + V to open Paste Special and choose Values.",
+            "Check Transpose in the same dialog to paste with rows and columns swapped."
+          ],
+          "points": [
+            "Paste summary results you hand to others as values so they don't break if the source disappears"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Alt + V",
+              "Paste Special"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "date-time",
+          "title": "How dates and times work",
+          "body": [
+            "Excel stores dates as numbers called serial values. January 1, 1900 is 1, and each day adds 1. That's why subtracting dates gives the number of days.",
+            "Times are stored as fractions of a day, where one day is 1. 12:00 is 0.5.",
+            "When total working hours exceed 24, the normal format shows \"25:00\" as \"1:00\". Use the number format [h]:mm to display times over 24 hours correctly."
+          ],
+          "points": [
+            "If a date shows as a number like \"45000\", just change the number format to Date"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + ;",
+              "Enter today's date"
+            ],
+            [
+              "Ctrl + :",
+              "Enter the current time"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=B2-A2",
+              "rows": [
+                [
+                  "Start",
+                  "End",
+                  "Days"
+                ],
+                [
+                  "2026/4/1",
+                  "2026/4/30",
+                  29
+                ]
+              ],
+              "caption": "Dates are numbers, so subtracting them gives the number of days"
+            }
+          ]
+        },
+        {
+          "id": "jump",
+          "title": "Selecting all blank cells with Go To Special",
+          "body": [
+            "Press F5 (or Ctrl + G) to open Go To, then click Special to select cells by condition, such as blanks, formulas or constants.",
+            "For example, select just the blank cells in a table, type \"0\" and press Ctrl + Enter to fill every blank cell with 0 at once.",
+            "Choose Formulas to select only cells containing formulas, so you can check them or color them."
+          ],
+          "points": [
+            "Also useful for spotting missing entries in large tables"
+          ],
+          "shortcuts": [
+            [
+              "F5 / Ctrl + G",
+              "Go To"
+            ],
+            [
+              "Ctrl + Enter",
+              "Enter the same value in all selected cells"
+            ]
+          ],
+          "figures": []
+        }
+      ],
+      "quiz": [
+        {
+          "q": "You want the tax rate in F1 to stay referenced even when the formula is copied. Which is correct?",
+          "choices": [
+            "F1",
+            "$F$1",
+            "#F#1",
+            "&F&1"
+          ],
+          "answer": 1,
+          "explanation": "Adding \"$\" for an absolute reference, $F$1, keeps the reference from changing when copied."
+        },
+        {
+          "q": "Which key cycles the reference type ($ signs) while entering a formula?",
+          "choices": [
+            "F2",
+            "F4",
+            "F9",
+            "F11"
+          ],
+          "answer": 1,
+          "explanation": "F4 cycles $F$1 → F$1 → $F1 → F1."
+        },
+        {
+          "q": "With =IF(C2>=80,\"Pass\",\"Fail\"), what is the result when C2 is 80?",
+          "choices": [
+            "Pass",
+            "Fail",
+            "80",
+            "Error"
+          ],
+          "answer": 0,
+          "explanation": "\">=\" means \"or more\", so 80 meets the condition and returns \"Pass\"."
+        },
+        {
+          "q": "Which function counts the cells in column B that contain \"Tokyo\"?",
+          "choices": [
+            "=COUNT(B:B)",
+            "=COUNTA(B:B)",
+            "=COUNTIF(B:B,\"Tokyo\")",
+            "=SUMIF(B:B,\"Tokyo\")"
+          ],
+          "answer": 2,
+          "explanation": "Counting cells that meet a condition is COUNTIF."
+        },
+        {
+          "q": "You want VLOOKUP to find a product code with an exact match. What do you put in the 4th argument?",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "1",
+            "Leave it out"
+          ],
+          "answer": 1,
+          "explanation": "Exact match is FALSE (or 0). Omitting it or TRUE means approximate match."
+        },
+        {
+          "q": "What is the result of =ROUNDDOWN(1234.56,-1)?",
+          "choices": [
+            "1234",
+            "1230",
+            "1234.5",
+            "1200"
+          ],
+          "answer": 1,
+          "explanation": "num_digits -1 rounds down the ones digit, leaving tens: 1230."
+        },
+        {
+          "q": "When printing a 100-row list, which feature prints the heading row on page 2 and later?",
+          "choices": [
+            "Freeze Panes",
+            "Print Titles",
+            "Filter",
+            "Insert Page Break"
+          ],
+          "answer": 1,
+          "explanation": "Specify the title rows with Print Titles on the Page Layout tab. Freeze Panes is for the screen."
+        },
+        {
+          "q": "Which shortcut turns Filter on/off?",
+          "choices": [
+            "Ctrl + Shift + L",
+            "Ctrl + Shift + F",
+            "Ctrl + L",
+            "Alt + F"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + Shift + L toggles the filter."
+        },
+        {
+          "q": "You copy the formula in D2 to D3. What is the formula in D3?",
+          "choices": [
+            "=B3*C3",
+            "=B2*C2",
+            "=B2*C3",
+            "=C3*D3"
+          ],
+          "answer": 0,
+          "explanation": "It's a relative reference, so copying one row down shifts each reference by one row: =B3*C3.",
+          "figure": {
+            "type": "sheet",
+            "active": "D2",
+            "formula": "=B2*C2",
+            "highlight": [
+              "D3"
+            ],
+            "rows": [
+              [
+                "Item",
+                "Price",
+                "Qty",
+                "Amount"
+              ],
+              [
+                "Apples",
+                150,
+                4,
+                600
+              ],
+              [
+                "Oranges",
+                80,
+                10,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "You copy the formula in C2 to C3. What is the formula in C3?",
+          "choices": [
+            "=B3*(1+$E$2)",
+            "=B3*(1+$E$3)",
+            "=B2*(1+$E$2)",
+            "=C3*(1+E3)"
+          ],
+          "answer": 0,
+          "explanation": "B2 is relative so it shifts to B3; $E$2 is absolute so it stays the same.",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=B2*(1+$E$2)",
+            "highlight": [
+              "E2",
+              "C3"
+            ],
+            "rows": [
+              [
+                "Item",
+                "Net",
+                "Gross",
+                "",
+                "Tax rate"
+              ],
+              [
+                "A",
+                1000,
+                1100,
+                "",
+                0.1
+              ],
+              [
+                "B",
+                2000,
+                "?",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "q": "With the data shown, what is the result of =COUNTIF(B2:B7,\"Tokyo\")?",
+          "choices": [
+            "3",
+            "2",
+            "6",
+            "360"
+          ],
+          "answer": 0,
+          "explanation": "Three cells in B2:B7 contain \"Tokyo\". 360 is Tokyo's sales total (the SUMIF result).",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "range": [
+              "B2:B7"
+            ],
+            "rows": [
+              [
+                "Date",
+                "Branch",
+                "Sales"
+              ],
+              [
+                "4/1",
+                "Tokyo",
+                120
+              ],
+              [
+                "4/1",
+                "Osaka",
+                80
+              ],
+              [
+                "4/2",
+                "Tokyo",
+                150
+              ],
+              [
+                "4/2",
+                "Nagoya",
+                60
+              ],
+              [
+                "4/3",
+                "Tokyo",
+                90
+              ],
+              [
+                "4/3",
+                "Osaka",
+                110
+              ]
+            ]
+          }
+        },
+        {
+          "q": "With the data shown, what is the result of =SUMIF(B2:B7,\"Osaka\",C2:C7)?",
+          "choices": [
+            "190",
+            "2",
+            "610",
+            "110"
+          ],
+          "answer": 0,
+          "explanation": "The sales of the Osaka rows: 80 + 110 = 190.",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "range": [
+              "B2:B7"
+            ],
+            "rows": [
+              [
+                "Date",
+                "Branch",
+                "Sales"
+              ],
+              [
+                "4/1",
+                "Tokyo",
+                120
+              ],
+              [
+                "4/1",
+                "Osaka",
+                80
+              ],
+              [
+                "4/2",
+                "Tokyo",
+                150
+              ],
+              [
+                "4/2",
+                "Nagoya",
+                60
+              ],
+              [
+                "4/3",
+                "Tokyo",
+                90
+              ],
+              [
+                "4/3",
+                "Osaka",
+                110
+              ]
+            ]
+          }
+        },
+        {
+          "q": "With the table shown, what is the result of =VLOOKUP(\"A002\",A2:C4,3,FALSE)?",
+          "choices": [
+            "250",
+            "Notebook",
+            "A002",
+            "180"
+          ],
+          "answer": 0,
+          "explanation": "It finds \"A002\" in column A and returns the value in the range's 3rd column (price): 250. With column number 2 it would return \"Notebook\".",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "range": [
+              "A2:C4"
+            ],
+            "rows": [
+              [
+                "Code",
+                "Product",
+                "Price"
+              ],
+              [
+                "A001",
+                "Ballpoint pen",
+                120
+              ],
+              [
+                "A002",
+                "Notebook",
+                250
+              ],
+              [
+                "A003",
+                "File folder",
+                180
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What is displayed in C2?",
+          "choices": [
+            "Fail",
+            "Pass",
+            "75",
+            "FALSE"
+          ],
+          "answer": 0,
+          "explanation": "75 is not 80 or more, so the value_if_false \"Fail\" is shown.",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=IF(B2>=80,\"Pass\",\"Fail\")",
+            "rows": [
+              [
+                "Name",
+                "Score",
+                "Result"
+              ],
+              [
+                "Tanaka",
+                75,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What is the result of =ROUND(3.456,2)?",
+          "choices": [
+            "3.46",
+            "3.45",
+            "3.5",
+            "3"
+          ],
+          "answer": 0,
+          "explanation": "To keep two decimal places, the third decimal is rounded: 3.46."
+        },
+        {
+          "q": "What is the result of =COUNT(A1:A5) for the cells shown?",
+          "choices": [
+            "2",
+            "4",
+            "5",
+            "3"
+          ],
+          "answer": 0,
+          "explanation": "COUNT counts only numeric cells: 120 and 80. COUNTA, which counts non-empty cells, would give 4.",
+          "figure": {
+            "type": "sheet",
+            "active": "B1",
+            "formula": "=COUNT(A1:A5)",
+            "header_row": false,
+            "range": [
+              "A1:A5"
+            ],
+            "rows": [
+              [
+                "Apples",
+                "?"
+              ],
+              [
+                120
+              ],
+              [
+                ""
+              ],
+              [
+                80
+              ],
+              [
+                "None"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "Which feature keeps the heading in row 1 visible while you scroll down a long table?",
+          "choices": [
+            "Freeze Panes",
+            "Print Titles",
+            "Filter",
+            "Merge Cells"
+          ],
+          "answer": 0,
+          "explanation": "Use View → Freeze Panes → Freeze Top Row."
+        },
+        {
+          "q": "You want to paste the result of a formula elsewhere as a number, not as a formula. Which feature do you use?",
+          "choices": [
+            "Paste Special → Values",
+            "Normal paste (Ctrl + V)",
+            "Format Painter",
+            "AutoFill"
+          ],
+          "answer": 0,
+          "explanation": "Pasting as Values pastes only the resulting numbers."
+        },
+        {
+          "q": "Total working hours should be \"27:30\" but show as \"3:30\". Which number format should you use?",
+          "choices": [
+            "[h]:mm",
+            "h:mm",
+            "yyyy/m/d",
+            "0.00"
+          ],
+          "answer": 0,
+          "explanation": "Wrapping h in square brackets, [h], displays times over 24 hours as they are."
+        },
+        {
+          "q": "What value is displayed in C2?",
+          "choices": [
+            "29",
+            "30",
+            "2026/4/29",
+            "#VALUE!"
+          ],
+          "answer": 0,
+          "explanation": "Dates are serial values (numbers), so end − start = 29 days. Add 1 if you count the start day too.",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=B2-A2",
+            "rows": [
+              [
+                "Start",
+                "End",
+                "Days"
+              ],
+              [
+                "2026/4/1",
+                "2026/4/30",
+                "?"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Valuable Office Skills",
+      "summary": "Features for analyzing and visualizing large amounts of data and building tables that resist mistakes.",
+      "lessons": [
+        {
+          "id": "pivot",
+          "title": "Summarizing with PivotTables",
+          "body": [
+            "A PivotTable summarizes and analyzes large amounts of data using only drag and drop, with no formulas.",
+            "Select a cell in the table and choose Insert → PivotTable. Place fields in the Rows, Columns, Values and Filters areas to build the summary.",
+            "For example, put Branch in Rows, Month in Columns and Sales in Values, and a sales summary by branch and month is ready in an instant.",
+            "After changing the source data, select the PivotTable and click Refresh."
+          ],
+          "points": [
+            "Keep the source data in database form: headings in row 1, one record per row, no blank rows",
+            "You can change how a value field is summarized: Sum, Count, Average and so on"
+          ],
+          "shortcuts": [
+            [
+              "Alt + F5",
+              "Refresh the PivotTable"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Select a cell in the table",
+                "Insert tab → PivotTable",
+                "Branch to Rows",
+                "Month to Columns",
+                "Sales to Values"
+              ],
+              "caption": "Creating a PivotTable"
+            },
+            {
+              "type": "sheet",
+              "active": "A1",
+              "rows": [
+                [
+                  "Sum of Sales",
+                  "Apr",
+                  "May",
+                  "Total"
+                ],
+                [
+                  "Tokyo",
+                  270,
+                  300,
+                  570
+                ],
+                [
+                  "Osaka",
+                  190,
+                  210,
+                  400
+                ],
+                [
+                  "Total",
+                  460,
+                  510,
+                  970
+                ]
+              ],
+              "caption": "The result: a sales summary by branch (rows) × month (columns)"
+            }
+          ]
+        },
+        {
+          "id": "conditional",
+          "title": "Conditional formatting",
+          "body": [
+            "Conditional formatting automatically applies formatting such as color to cells that meet a condition. Set it from Home → Conditional Formatting.",
+            "Besides rules such as Greater Than, Top 10 Items and Duplicate Values, Data Bars, Color Scales and Icon Sets visualize the size of numbers.",
+            "Rules based on formulas allow flexible settings such as \"color the whole row red if the deadline is before today\"."
+          ],
+          "points": [
+            "Useful for reducing errors from visual checks, such as finding duplicates or overdue items"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "A1",
+              "highlight": [
+                "B3",
+                "B5"
+              ],
+              "rows": [
+                [
+                  "No.",
+                  "Customer code",
+                  "Name"
+                ],
+                [
+                  1,
+                  "C-101",
+                  "Yamada"
+                ],
+                [
+                  2,
+                  "C-205",
+                  "Sato"
+                ],
+                [
+                  3,
+                  "C-118",
+                  "Suzuki"
+                ],
+                [
+                  4,
+                  "C-205",
+                  "Sato"
+                ]
+              ],
+              "caption": "The Duplicate Values rule automatically colors the repeated customer code"
+            }
+          ]
+        },
+        {
+          "id": "validation",
+          "title": "Data validation (drop-down lists)",
+          "body": [
+            "Data → Data Validation restricts what can be entered in a cell.",
+            "Choose List to let people pick from a drop-down list. This prevents inconsistent entries (Tokyo / Tokyo-to / tokyo).",
+            "You can also restrict numeric ranges, dates or text length, and show an input message or error message."
+          ],
+          "points": [
+            "Setting validation on tables that several people fill in makes later summaries much easier"
+          ],
+          "shortcuts": [
+            [
+              "Alt + ↓",
+              "Open the drop-down list"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Select the input range",
+                "Data tab",
+                "Data Validation",
+                "Allow: List",
+                "Source: Tokyo,Osaka,Nagoya"
+              ],
+              "caption": "Setting up a drop-down list (separate the source values with commas)"
+            }
+          ]
+        },
+        {
+          "id": "table",
+          "title": "Excel Tables",
+          "body": [
+            "Select a cell in a range and press Ctrl + T to convert it into a Table.",
+            "Tables automatically get banded formatting and filters, and when you add rows, the table's range, formatting and formulas extend automatically.",
+            "PivotTables and charts based on a Table follow the data as it grows."
+          ],
+          "points": [
+            "Turn lists that grow every month into Tables so you never have to reset ranges"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + T",
+              "Create a Table"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "chart",
+          "title": "Creating charts",
+          "body": [
+            "Select the range you want to chart and create one from Insert → Recommended Charts and so on.",
+            "Choosing a chart that fits the purpose is key. Bar/column charts compare amounts, line charts show trends over time, and pie charts or 100% stacked bars show proportions.",
+            "When a chart is selected, the Chart Design and Format tabs appear, letting you add a chart title, axis titles, a legend, data labels and more."
+          ],
+          "points": [
+            "Always include a chart title and units (e.g. ¥10,000s, cases)"
+          ],
+          "shortcuts": [
+            [
+              "Alt + F1",
+              "Create the default chart from the selection"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "functions",
+          "title": "Useful functions for work (dates, text, error handling)",
+          "body": [
+            "SUMIFS and COUNTIFS total or count with multiple conditions. Example: =SUMIFS(D:D,B:B,\"Tokyo\",C:C,\"Apr\")",
+            "TODAY returns today's date. EDATE gives the date N months later, and EOMONTH the end of the month N months later. DATEDIF calculates age or years of service.",
+            "LEFT, RIGHT and MID extract part of a text string, and the & operator or CONCAT joins strings. TEXT converts numbers and dates into text in a specified format.",
+            "IFERROR shows an alternative value when a formula returns an error. Example: =IFERROR(VLOOKUP(…),\"Not found\")"
+          ],
+          "points": [
+            "IFERROR hides errors, so be careful not to hide errors you should actually fix"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + ;",
+              "Enter today's date (fixed value)"
+            ],
+            [
+              "Ctrl + :",
+              "Enter the current time (fixed value)"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "flash-fill",
+          "title": "Reshaping text with Flash Fill",
+          "body": [
+            "Flash Fill reads a pattern from your example and fills in the remaining cells automatically (Excel 2013 and later).",
+            "For example, next to a column of \"Taro Yamada\", type just \"Yamada\" once and press Ctrl + E: the surnames are filled into the remaining rows automatically.",
+            "Without any functions, you can split names, extract the part of an email address before @, standardize phone number formats and more."
+          ],
+          "points": [
+            "The results are values, not formulas, so they don't update automatically if the source data changes"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + E",
+              "Flash Fill"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "B3",
+              "range": [
+                "B3:B4"
+              ],
+              "rows": [
+                [
+                  "Name",
+                  "Surname"
+                ],
+                [
+                  "Taro Yamada",
+                  "Yamada"
+                ],
+                [
+                  "Hanako Sato",
+                  "Sato"
+                ],
+                [
+                  "Ichiro Suzuki",
+                  "Suzuki"
+                ]
+              ],
+              "caption": "Type \"Yamada\" in B2 and press Ctrl + E: B3:B4 are filled in automatically"
+            }
+          ]
+        },
+        {
+          "id": "csv",
+          "title": "Working with CSV files",
+          "body": [
+            "CSV is a text file format with data separated by commas. It is often used for exporting data from business systems.",
+            "Opening a CSV by double-clicking can trigger automatic conversions: leading zeros disappear (00123 → 123), long numbers turn into scientific notation, date formats change and so on.",
+            "To prevent this, import it with Data → From Text/CSV and set the column's data type to Text."
+          ],
+          "points": [
+            "Saving as CSV discards formatting, formulas and extra sheets. Save your working file as .xlsx",
+            "If characters are garbled, specify the encoding (UTF-8 / Shift-JIS) when importing"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "subtotal",
+          "title": "Totaling only filtered rows with SUBTOTAL",
+          "body": [
+            "Even when a filter hides rows, SUM still includes the hidden rows. To total only the visible rows, use SUBTOTAL.",
+            "Syntax: =SUBTOTAL(function_num, range). function_num 9 is sum, 1 is average and 3 is count (COUNTA).",
+            "A Table's Total Row also uses SUBTOTAL, so it follows the filter."
+          ],
+          "points": [
+            "Use SUBTOTAL instead of SUM for the total of any table you filter"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C5",
+              "formula": "=SUBTOTAL(9,C2:C4)",
+              "highlight": [
+                "C5"
+              ],
+              "rows": [
+                [
+                  "Date",
+                  "Branch ▼",
+                  "Sales"
+                ],
+                [
+                  "4/1",
+                  "Tokyo",
+                  120
+                ],
+                [
+                  "4/2",
+                  "Tokyo",
+                  150
+                ],
+                [
+                  "4/3",
+                  "Tokyo",
+                  90
+                ],
+                [
+                  "",
+                  "Visible total",
+                  360
+                ]
+              ],
+              "caption": "Filtered to Branch = \"Tokyo\". SUBTOTAL totals only the visible rows"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which feature summarizes tens of thousands of sales rows by branch and month with drag and drop, without formulas?",
+          "choices": [
+            "PivotTable",
+            "Conditional formatting",
+            "Data validation",
+            "Goal Seek"
+          ],
+          "answer": 0,
+          "explanation": "A PivotTable builds a summary just by placing fields."
+        },
+        {
+          "q": "You corrected the PivotTable's source data. How do you reflect it in the summary?",
+          "choices": [
+            "Nothing; it updates automatically",
+            "Refresh the PivotTable",
+            "You must close and reopen the workbook",
+            "The only way is to recreate the PivotTable"
+          ],
+          "answer": 1,
+          "explanation": "PivotTables don't update automatically, so you need Refresh (Alt + F5)."
+        },
+        {
+          "q": "Which feature best prevents inconsistent entries (Tokyo / Tokyo-to) by different people?",
+          "choices": [
+            "A List in Data Validation",
+            "Merge cells",
+            "Changing the font",
+            "Freeze Panes"
+          ],
+          "answer": 0,
+          "explanation": "With a validation list, only the set choices can be entered."
+        },
+        {
+          "q": "Which shortcut converts a range into a Table?",
+          "choices": [
+            "Ctrl + T",
+            "Ctrl + Q",
+            "Ctrl + Shift + T",
+            "Alt + T"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + T creates a Table (Ctrl + L also works)."
+        },
+        {
+          "q": "Which chart best shows the trend of monthly sales?",
+          "choices": [
+            "Pie chart",
+            "Line chart",
+            "Radar chart",
+            "Scatter chart"
+          ],
+          "answer": 1,
+          "explanation": "Trends over time suit a line chart. Pie charts are for proportions."
+        },
+        {
+          "q": "You want to total sales only where Branch is \"Tokyo\" and Month is \"Apr\". Which function?",
+          "choices": [
+            "SUMIF",
+            "SUMIFS",
+            "COUNTIFS",
+            "SUM"
+          ],
+          "answer": 1,
+          "explanation": "Totals with multiple conditions use SUMIFS. SUMIF handles one condition."
+        },
+        {
+          "q": "You want \"Not found\" instead of \"#N/A\" when VLOOKUP finds nothing. Which function do you combine it with?",
+          "choices": [
+            "IF",
+            "IFERROR",
+            "ISBLANK",
+            "TEXT"
+          ],
+          "answer": 1,
+          "explanation": "Use it like =IFERROR(VLOOKUP(…),\"Not found\")."
+        },
+        {
+          "q": "Which shortcut enters today's date as a fixed value?",
+          "choices": [
+            "Ctrl + ;",
+            "Ctrl + D",
+            "=TODAY()",
+            "Ctrl + Shift + D"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + ; enters today's date as a fixed value. =TODAY() changes every time the file is opened."
+        },
+        {
+          "q": "You're building the summary shown with a PivotTable. Which area should the Branch field go in?",
+          "choices": [
+            "Rows",
+            "Columns",
+            "Values",
+            "Filters"
+          ],
+          "answer": 0,
+          "explanation": "Items listed vertically go in Rows, items across the top (months) in Columns, and the numbers to summarize (sales) in Values.",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "rows": [
+              [
+                "Sum of Sales",
+                "Apr",
+                "May"
+              ],
+              [
+                "Tokyo",
+                270,
+                300
+              ],
+              [
+                "Osaka",
+                190,
+                210
+              ]
+            ],
+            "caption": "The summary you want to create"
+          }
+        },
+        {
+          "q": "With the data shown, what is the result of =SUMIFS(C2:C5,A2:A5,\"Tokyo\",B2:B5,\"Apr\")?",
+          "choices": [
+            "210",
+            "360",
+            "290",
+            "120"
+          ],
+          "answer": 0,
+          "explanation": "Rows 2 and 5 are both \"Tokyo\" and \"Apr\": 120 + 90 = 210.",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "rows": [
+              [
+                "Branch",
+                "Month",
+                "Sales"
+              ],
+              [
+                "Tokyo",
+                "Apr",
+                120
+              ],
+              [
+                "Tokyo",
+                "May",
+                150
+              ],
+              [
+                "Osaka",
+                "Apr",
+                80
+              ],
+              [
+                "Tokyo",
+                "Apr",
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "q": "You want duplicate customer codes in a customer list to stand out visually. Which feature is best?",
+          "choices": [
+            "Conditional formatting → Duplicate Values",
+            "Sort",
+            "Freeze Panes",
+            "Charts"
+          ],
+          "answer": 0,
+          "explanation": "Conditional formatting → Highlight Cells Rules → Duplicate Values colors duplicates automatically."
+        },
+        {
+          "q": "What is the result of =LEFT(\"Tokyo Minato\",5)?",
+          "choices": [
+            "Tokyo",
+            "Minato",
+            "Tok",
+            "o Min"
+          ],
+          "answer": 0,
+          "explanation": "LEFT takes the specified number of characters from the left. Use RIGHT from the right and MID from the middle."
+        },
+        {
+          "q": "What is displayed in C2?",
+          "choices": [
+            "Taro Yamada",
+            "TaroYamada",
+            "A2 B2",
+            "#VALUE!"
+          ],
+          "answer": 0,
+          "explanation": "\"&\" joins strings. With \" \" (a space) in between, the result is \"Taro Yamada\".",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=A2&\" \"&B2",
+            "rows": [
+              [
+                "First",
+                "Last",
+                "Full name"
+              ],
+              [
+                "Taro",
+                "Yamada",
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "Which chart is suitable for showing each product's share of total sales?",
+          "choices": [
+            "Pie chart",
+            "Line chart",
+            "Scatter chart",
+            "Area chart"
+          ],
+          "answer": 0,
+          "explanation": "Proportions suit pie charts or 100% stacked bar charts."
+        },
+        {
+          "q": "What date does =EOMONTH(\"2026/1/15\",1) return?",
+          "choices": [
+            "2026/2/28",
+            "2026/2/15",
+            "2026/1/31",
+            "2026/3/1"
+          ],
+          "answer": 0,
+          "explanation": "EOMONTH returns the last day of the month N months later. One month later is February, and 2026 is not a leap year, so 2/28."
+        },
+        {
+          "q": "Which unit do you specify in DATEDIF to get someone's age in whole years from their date of birth?",
+          "choices": [
+            "\"Y\"",
+            "\"M\"",
+            "\"D\"",
+            "\"YD\""
+          ],
+          "answer": 0,
+          "explanation": "=DATEDIF(birth_date,TODAY(),\"Y\") gives the age. \"M\" is months and \"D\" is days."
+        },
+        {
+          "q": "What is an advantage of converting a range into a Table?",
+          "choices": [
+            "Formatting, formulas and the range extend automatically when rows are added",
+            "The file automatically becomes a PDF",
+            "Formulas can no longer be used",
+            "It can no longer be printed"
+          ],
+          "answer": 0,
+          "explanation": "Table ranges extend automatically, making them ideal for lists that keep growing."
+        },
+        {
+          "q": "Which feature and shortcut automatically extract \"Yamada\" from \"Taro Yamada\" based on a single example?",
+          "choices": [
+            "Flash Fill (Ctrl + E)",
+            "AutoFill (Ctrl + D)",
+            "Table (Ctrl + T)",
+            "Filter (Ctrl + Shift + L)"
+          ],
+          "answer": 0,
+          "explanation": "Flash Fill reads the pattern in your example and fills in the rest."
+        },
+        {
+          "q": "Employee number \"00123\" in a CSV became \"123\" when opened by double-clicking. How can you prevent this?",
+          "choices": [
+            "Import with From Text/CSV and set the column to Text",
+            "Change the font",
+            "Widen the column",
+            "Protect the sheet"
+          ],
+          "answer": 0,
+          "explanation": "Double-clicking converts it to a number automatically. Setting the column's data type to Text when importing prevents this."
+        },
+        {
+          "q": "You want the sales total of only the filtered rows. Which formula is right?",
+          "choices": [
+            "=SUBTOTAL(9,C2:C100)",
+            "=SUM(C2:C100)",
+            "=COUNT(C2:C100)",
+            "=SUMIF(C2:C100)"
+          ],
+          "answer": 0,
+          "explanation": "SUBTOTAL with function_num 9 sums, and rows hidden by a filter are excluded."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Advanced Know-how",
+      "summary": "Advanced and automation features that can dramatically cut your working time once you know them.",
+      "lessons": [
+        {
+          "id": "index-match",
+          "title": "INDEX and MATCH",
+          "body": [
+            "MATCH returns the position of a value within a range. =MATCH(lookup_value, range, 0) (0 = exact match)",
+            "INDEX returns the value at a given row and column position within a range. =INDEX(range, row_num, column_num)",
+            "Combined, as in =INDEX(C2:C100, MATCH(F1, A2:A100, 0)), they can do lookups VLOOKUP finds hard, such as returning a value from a column to the left of the lookup column."
+          ],
+          "points": [
+            "They work in older Excel versions without XLOOKUP, so you'll often see them in files made by others"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "F2",
+              "formula": "=INDEX(A2:A4,MATCH(E2,C2:C4,0))",
+              "range": [
+                "C2:C4"
+              ],
+              "highlight": [
+                "A3",
+                "C3"
+              ],
+              "rows": [
+                [
+                  "Code",
+                  "Product",
+                  "Price",
+                  "",
+                  "Price",
+                  "Code"
+                ],
+                [
+                  "A001",
+                  "Ballpoint pen",
+                  120,
+                  "",
+                  250,
+                  "A002"
+                ],
+                [
+                  "A002",
+                  "Notebook",
+                  250
+                ],
+                [
+                  "A003",
+                  "File folder",
+                  180
+                ]
+              ],
+              "caption": "MATCH finds 250 is 2nd in column C, and INDEX returns the 2nd item of column A, \"A002\" (a leftward lookup VLOOKUP can't do)"
+            }
+          ]
+        },
+        {
+          "id": "spill",
+          "title": "Spill and dynamic array functions (FILTER, UNIQUE, SORT)",
+          "body": [
+            "In Microsoft 365 and Excel 2021 or later, the result of a formula in one cell automatically spreads into neighboring cells. This is called spilling.",
+            "UNIQUE returns a list without duplicates, SORT returns sorted results and FILTER returns only the rows that meet a condition.",
+            "Example: =FILTER(A2:D100, B2:B100=\"Tokyo\") … extracts only the Tokyo rows"
+          ],
+          "points": [
+            "If other data is in the spill range, you get a #SPILL! error"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=UNIQUE(A2:A6)",
+              "range": [
+                "C2:C4"
+              ],
+              "rows": [
+                [
+                  "Branch",
+                  "",
+                  "Branch list"
+                ],
+                [
+                  "Tokyo",
+                  "",
+                  "Tokyo"
+                ],
+                [
+                  "Osaka",
+                  "",
+                  "Osaka"
+                ],
+                [
+                  "Tokyo",
+                  "",
+                  "Nagoya"
+                ],
+                [
+                  "Nagoya",
+                  "",
+                  ""
+                ],
+                [
+                  "Osaka",
+                  "",
+                  ""
+                ]
+              ],
+              "caption": "One formula in C2 spreads its result into C2:C4 automatically (spill)"
+            }
+          ]
+        },
+        {
+          "id": "what-if",
+          "title": "Goal Seek and What-If Analysis",
+          "body": [
+            "Data → What-If Analysis → Goal Seek works backward to find the input value needed for a formula to reach a target result.",
+            "Example: find how many units you need to sell to make a profit of ¥1,000,000.",
+            "To find the best values by combining several conditions, use the Solver add-in."
+          ],
+          "points": [
+            "Handy when you need to work backward when preparing budgets or targets"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "protect",
+          "title": "Protecting sheets and workbooks",
+          "body": [
+            "Review → Protect Sheet blocks editing so formulas and the like can't be deleted by mistake.",
+            "To keep only input cells editable, first clear Locked for those cells in Format Cells → Protection, then protect the sheet.",
+            "Protect Workbook protects the structure: adding, deleting or renaming sheets."
+          ],
+          "points": [
+            "Protect the formula cells of summary templates you distribute so they're harder to break"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "power-query",
+          "title": "Importing and shaping data with Power Query",
+          "body": [
+            "Power Query, under Data → Get & Transform Data, imports and shapes data from CSV files, multiple files in a folder, the web and more.",
+            "Steps such as removing unneeded columns, trimming spaces, splitting columns and combining files are recorded, so next time a single Refresh repeats the whole process."
+          ],
+          "points": [
+            "If you process the same CSV format every month, Power Query turns that work into a single Refresh button"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "macro",
+          "title": "Macros and VBA",
+          "body": [
+            "A macro records a series of operations so you can rerun them with one button. Record one with View → Macros → Record Macro.",
+            "Recorded macros are written in a programming language called VBA (Visual Basic for Applications) and can be edited in the VBE (Alt + F11).",
+            "Workbooks containing macros are saved as Excel Macro-Enabled Workbook (*.xlsm)."
+          ],
+          "points": [
+            "Never enable macros in files from unknown sources",
+            "Show the Developer tab from File → Options → Customize Ribbon"
+          ],
+          "shortcuts": [
+            [
+              "Alt + F8",
+              "List macros"
+            ],
+            [
+              "Alt + F11",
+              "Open the VBE (VBA editor)"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "name",
+          "title": "Defined names",
+          "body": [
+            "Give a cell or range a name such as \"TaxRate\" or \"ProductList\", and you can use the name instead of the address in formulas. Example: =B2*TaxRate",
+            "Type a name in the Name Box and press Enter, or use Formulas → Define Name. A named cell is automatically treated as an absolute reference."
+          ],
+          "points": [
+            "Formulas become easier to read and easier to hand over to others"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + F3",
+              "Name Manager"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "3d-sum",
+          "title": "Totaling across sheets (3D references)",
+          "body": [
+            "When sheets with the same layout sit side by side, such as \"Apr\", \"May\" and \"Jun\", =SUM('Apr:Jun'!B2) totals B2 across all three sheets. This is called a 3D reference.",
+            "While entering SUM, click the first sheet tab, hold Shift and click the last sheet tab, then choose the cell.",
+            "To combine tables with different layouts, Data → Consolidate summarizes them based on item names."
+          ],
+          "points": [
+            "A 3D reference includes every sheet between the first and last, so don't put unrelated sheets in between"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "let-lambda",
+          "title": "LET and LAMBDA",
+          "body": [
+            "LET lets you name intermediate results within a formula and reuse them (Microsoft 365 / Excel 2021 or later).",
+            "Example: =LET(net, B2*C2, net*1.1) … reusing the intermediate result as \"net\" makes long formulas easier to read.",
+            "Combine LAMBDA (Microsoft 365) with Define Name to create your own custom functions."
+          ],
+          "points": [
+            "If you write the same calculation several times in one formula, LET can tidy it up"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "links",
+          "title": "Hyperlinks and cautions with external references",
+          "body": [
+            "Insert → Link (Ctrl + K) creates links to web pages, other files or sheets in the same workbook. Handy for building a contents sheet.",
+            "Formulas that refer to cells in other workbooks (external references) break if the source file is moved or renamed.",
+            "Data → Edit Links (Workbook Links) lets you list external references, change their source or break the links."
+          ],
+          "points": [
+            "If an \"Update links\" message appears when opening a file, it has external references"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + K",
+              "Insert a hyperlink"
+            ]
+          ],
+          "figures": []
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the result of =MATCH(\"C\", {\"A\",\"B\",\"C\",\"D\"}, 0)?",
+          "choices": [
+            "C",
+            "3",
+            "2",
+            "#N/A"
+          ],
+          "answer": 1,
+          "explanation": "MATCH returns the position. \"C\" is 3rd, so the result is 3."
+        },
+        {
+          "q": "Which error appears when there is already other data in the spill range?",
+          "choices": [
+            "#N/A",
+            "#REF!",
+            "#SPILL!",
+            "#VALUE!"
+          ],
+          "answer": 2,
+          "explanation": "If the spill range is blocked, you get #SPILL!."
+        },
+        {
+          "q": "Which feature works backward to find how many units are needed for a profit of ¥1,000,000?",
+          "choices": [
+            "Goal Seek",
+            "PivotTable",
+            "Conditional formatting",
+            "Flash Fill"
+          ],
+          "answer": 0,
+          "explanation": "Goal Seek works backward from a target result to the input value."
+        },
+        {
+          "q": "You want input cells to stay editable even after protecting the sheet. What do you do first?",
+          "choices": [
+            "Clear Locked for the input cells",
+            "Color the input cells",
+            "Merge the input cells",
+            "Protect the workbook"
+          ],
+          "answer": 0,
+          "explanation": "All cells are Locked by default. Clear Locked for input cells, then protect the sheet."
+        },
+        {
+          "q": "Which format do you use to save an Excel workbook containing macros?",
+          "choices": [
+            ".xlsx",
+            ".xlsm",
+            ".csv",
+            ".xltx"
+          ],
+          "answer": 1,
+          "explanation": "Macros are not saved in .xlsx. Save as a macro-enabled workbook (.xlsm)."
+        },
+        {
+          "q": "Which feature imports a CSV that arrives in the same format every month and records shaping steps such as removing columns for reuse?",
+          "choices": [
+            "Power Query",
+            "Tables",
+            "Defined names",
+            "Data validation"
+          ],
+          "answer": 0,
+          "explanation": "Power Query records the shaping steps and repeats them with Refresh."
+        },
+        {
+          "q": "Which shortcut opens the VBA editor (VBE)?",
+          "choices": [
+            "Alt + F8",
+            "Alt + F11",
+            "Ctrl + F11",
+            "F11"
+          ],
+          "answer": 1,
+          "explanation": "Alt + F11 opens the VBE. Alt + F8 lists macros and F11 creates a chart sheet."
+        },
+        {
+          "q": "With the table shown, what is the result of =INDEX(A2:C4,3,2)?",
+          "choices": [
+            "File folder",
+            "Notebook",
+            "180",
+            "A003"
+          ],
+          "answer": 0,
+          "explanation": "Row 3, column 2 of the range A2:C4 is \"File folder\".",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "range": [
+              "A2:C4"
+            ],
+            "rows": [
+              [
+                "Code",
+                "Product",
+                "Price"
+              ],
+              [
+                "A001",
+                "Ballpoint pen",
+                120
+              ],
+              [
+                "A002",
+                "Notebook",
+                250
+              ],
+              [
+                "A003",
+                "File folder",
+                180
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What is displayed in F2?",
+          "choices": [
+            "A002",
+            "Notebook",
+            "2",
+            "#N/A"
+          ],
+          "answer": 0,
+          "explanation": "MATCH(E2,C2:C4,0) finds 250 is 2nd in column C, and INDEX(A2:A4,2) returns the 2nd item of column A, \"A002\". A leftward lookup VLOOKUP can't do.",
+          "figure": {
+            "type": "sheet",
+            "active": "F2",
+            "formula": "=INDEX(A2:A4,MATCH(E2,C2:C4,0))",
+            "rows": [
+              [
+                "Code",
+                "Product",
+                "Price",
+                "",
+                "Price",
+                "Code"
+              ],
+              [
+                "A001",
+                "Ballpoint pen",
+                120,
+                "",
+                250,
+                "?"
+              ],
+              [
+                "A002",
+                "Notebook",
+                250
+              ],
+              [
+                "A003",
+                "File folder",
+                180
+              ]
+            ]
+          }
+        },
+        {
+          "q": "You enter =UNIQUE(A2:A6) in C2. How many values are displayed?",
+          "choices": [
+            "3",
+            "5",
+            "2",
+            "1"
+          ],
+          "answer": 0,
+          "explanation": "Without duplicates there are three, \"Tokyo\", \"Osaka\" and \"Nagoya\", spilling down from C2.",
+          "figure": {
+            "type": "sheet",
+            "active": "C2",
+            "formula": "=UNIQUE(A2:A6)",
+            "rows": [
+              [
+                "Branch",
+                "",
+                "List"
+              ],
+              [
+                "Tokyo",
+                "",
+                "?"
+              ],
+              [
+                "Osaka"
+              ],
+              [
+                "Tokyo"
+              ],
+              [
+                "Nagoya"
+              ],
+              [
+                "Osaka"
+              ]
+            ]
+          }
+        },
+        {
+          "q": "What does the FILTER function do?",
+          "choices": [
+            "Extracts and displays only the rows that meet a condition",
+            "Adds ▼ buttons to a table",
+            "Colors cells",
+            "Sorts data"
+          ],
+          "answer": 0,
+          "explanation": "FILTER extracts matching data with a formula. Adding ▼ buttons is the Filter feature."
+        },
+        {
+          "q": "You defined the name \"TaxRate\" for cell F1 and copied the formula =B2*TaxRate down. What happens to the reference?",
+          "choices": [
+            "It always refers to F1 (like an absolute reference)",
+            "It shifts to F2, F3…",
+            "It becomes an error",
+            "It refers to column B"
+          ],
+          "answer": 0,
+          "explanation": "Named cells are treated as absolute references, so they don't shift when copied."
+        },
+        {
+          "q": "What does Protect Workbook prevent?",
+          "choices": [
+            "Adding, deleting and renaming sheets",
+            "Changing cell values",
+            "Opening the file",
+            "Printing"
+          ],
+          "answer": 0,
+          "explanation": "Protect Workbook protects the sheet structure. Protect Sheet blocks cell editing, and encrypting with a password blocks opening."
+        },
+        {
+          "q": "How do you show the Developer tab needed for macros?",
+          "choices": [
+            "Check Developer in File → Options → Customize Ribbon",
+            "Home → Developer",
+            "View → Developer",
+            "Press Ctrl + D"
+          ],
+          "answer": 0,
+          "explanation": "The Developer tab is hidden by default. Show it from Customize Ribbon in Options."
+        },
+        {
+          "q": "What makes XLOOKUP more convenient than VLOOKUP?",
+          "choices": [
+            "The lookup column doesn't have to be the leftmost column",
+            "It always works in old versions of Excel",
+            "It can only look up numbers",
+            "It only does approximate match"
+          ],
+          "answer": 0,
+          "explanation": "XLOOKUP takes the lookup and return ranges separately, so it can look to the left. Exact match is the default (Microsoft 365 / Excel 2021 or later)."
+        },
+        {
+          "q": "Which formula totals B2 on the \"Apr\", \"May\" and \"Jun\" sheets?",
+          "choices": [
+            "=SUM('Apr:Jun'!B2)",
+            "=SUM(Apr+May+Jun)",
+            "=SUM(B2:B2:B2)",
+            "=SUMIF(Apr:Jun,B2)"
+          ],
+          "answer": 0,
+          "explanation": "A 3D reference joining sheet names with \":\" totals the same cell on every sheet in between."
+        },
+        {
+          "q": "What does LET do?",
+          "choices": [
+            "Lets you name intermediate results within a formula and reuse them",
+            "Extracts rows that meet a condition",
+            "Protects a sheet",
+            "Creates hyperlinks"
+          ],
+          "answer": 0,
+          "explanation": "LET avoids repeating the same calculation and makes formulas easier to read."
+        },
+        {
+          "q": "A formula refers to another workbook, and that file has moved. Which feature changes the source?",
+          "choices": [
+            "Data → Edit Links",
+            "Define Name",
+            "Conditional formatting",
+            "Goal Seek"
+          ],
+          "answer": 0,
+          "explanation": "Edit Links (Workbook Links) lets you change the source of external references or break the links."
+        }
+      ]
+    }
+  ]
+}

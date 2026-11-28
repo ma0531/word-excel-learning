@@ -1,0 +1,138 @@
+{
+  "note": "Site contents and prices can change. Please check each site before using it. Many of these sites are in Japanese.",
+  "categories": [
+    {
+      "name": "Official documentation",
+      "sites": [
+        {
+          "name": "Microsoft Support",
+          "url": "https://support.microsoft.com/ja-jp",
+          "target": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "Outlook"
+          ],
+          "price": "Free",
+          "description": "Microsoft's official help. The most reliable source for exact function syntax and how features work. Searching for something like \"Excel IF function\" finds the official page. (Link opens the Japanese edition; switch the region for English.)"
+        },
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/ja-jp/training/",
+          "target": [
+            "Microsoft 365",
+            "Power Platform"
+          ],
+          "price": "Free",
+          "description": "Microsoft's official learning site. Learn the tools around Office, such as Microsoft 365, Teams and Power Automate, systematically."
+        }
+      ]
+    },
+    {
+      "name": "Look up how to do things",
+      "sites": [
+        {
+          "name": "Dekiru Net",
+          "url": "https://dekiru.net/",
+          "target": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "Windows"
+          ],
+          "price": "Free",
+          "description": "A site by the editors of the \"Dekiru\" book series. Plenty of beginner-friendly explanations with screenshots (Japanese)."
+        },
+        {
+          "name": "Office Hack",
+          "url": "https://office-hack.com/",
+          "target": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "Outlook"
+          ],
+          "price": "Free",
+          "description": "Find how to do things in Office apps by what you want to achieve. Great for looking things up when you're stuck (Japanese)."
+        },
+        {
+          "name": "Be Cool Users",
+          "url": "https://www.becoolusers.com/",
+          "target": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "Outlook"
+          ],
+          "price": "Free",
+          "description": "Explanations by a PC instructor that cover Office broadly and carefully explain why things work the way they do (Japanese)."
+        },
+        {
+          "name": "Instructor's Notebook (インストラクターのネタ帳)",
+          "url": "https://www.relief.jp/",
+          "target": [
+            "Excel",
+            "Word",
+            "PowerPoint"
+          ],
+          "price": "Free",
+          "description": "A long-running site that digs into detailed Office questions and why things happen. Useful for advanced users too (Japanese)."
+        }
+      ]
+    },
+    {
+      "name": "Learn Excel in depth and automation",
+      "sites": [
+        {
+          "name": "Excel no Shinzui (エクセルの神髄)",
+          "url": "https://excel-ubara.com/",
+          "target": [
+            "Excel",
+            "VBA"
+          ],
+          "price": "Free",
+          "description": "Learn Excel VBA systematically from beginner to advanced. Rich in examples of functions and macros; ideal after Level 4 (Japanese)."
+        },
+        {
+          "name": "Office TANAKA",
+          "url": "http://officetanaka.net/",
+          "target": [
+            "Excel",
+            "VBA"
+          ],
+          "price": "Free",
+          "description": "A site by a leading Excel VBA expert, covering VBA basics and the mechanisms worth knowing (Japanese)."
+        }
+      ]
+    },
+    {
+      "name": "Learn with videos",
+      "sites": [
+        {
+          "name": "Udemy",
+          "url": "https://www.udemy.com/ja/",
+          "target": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "VBA",
+            "MOS prep"
+          ],
+          "price": "Paid (per course, with frequent sales)",
+          "description": "A marketplace for video courses. Choose courses to suit your goal, such as MOS prep, practical Excel or VBA. Check reviews and preview videos before buying."
+        },
+        {
+          "name": "Schoo",
+          "url": "https://schoo.jp/",
+          "target": [
+            "Excel",
+            "PowerPoint",
+            "Business skills"
+          ],
+          "price": "Some free; paid monthly plan",
+          "description": "An online video learning service for working adults. Besides Office skills, it has courses useful for office work such as document creation and business manners (Japanese)."
+        }
+      ]
+    }
+  ]
+}

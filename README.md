@@ -14,6 +14,7 @@ Python（Flask）で作成し、Frozen-Flask で静的 HTML に書き出して G
 - **資格一覧／資格詳細**：MOS、日商PC検定などの比較と詳細
 - **おすすめ学習サイト**：PowerPoint・Outlook なども含むオフィス系の学習サイト紹介
 - 学習済みチェックとクイズの最高記録をブラウザ（localStorage）に保存
+- 日本語／英語の切り替え（画面上部のボタン。英語版は /en/ 以下）
 
 ## 動かし方
 
@@ -35,6 +36,8 @@ data/excel.json        Excel のレッスンとクイズ
 data/certifications.json  資格一覧
 data/sites.json        おすすめ学習サイト
 data/other_sites.json  サイト下部に表示する、ほかに作成したサイトへのリンク
+data/ui.json           画面の文言（日本語・英語）
+data/en/               英語版のデータ（data/ 直下の各ファイルの英訳）
 static/img/bg.jpg      背景画像
 templates/             画面（Jinja2 テンプレート。図解は _figure.html）
 static/css/style.css   デザイン

@@ -1,22 +1,28 @@
 <!doctype html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} | Word、Excelスキル向上道場</title>
-  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <title>{% block title %}{% endblock %} | {{ t('site_name') }}</title>
+  <meta name="description" content="{{ t('meta_description') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="lang-{{ lang }} {% block body_class %}{% endblock %}">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="{{ url_for('index') }}">Word、Excelスキル向上道場</a>
-      <nav class="nav">
-        <a href="{{ url_for('course', app_id='word') }}" class="nav-word">Word</a>
-        <a href="{{ url_for('course', app_id='excel') }}" class="nav-excel">Excel</a>
-        <a href="{{ url_for('certifications') }}">資格</a>
-        <a href="{{ url_for('sites') }}">おすすめサイト</a>
-      </nav>
+      <a class="logo" href="{{ lurl('index') }}">{{ t('site_name') }}</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="{{ lurl('course', app_id='word') }}" class="nav-word">Word</a>
+          <a href="{{ lurl('course', app_id='excel') }}" class="nav-excel">Excel</a>
+          <a href="{{ lurl('certifications') }}">{{ t('nav_cert') }}</a>
+          <a href="{{ lurl('sites') }}">{{ t('nav_sites') }}</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="{{ t('lang_switch_label') }}">
+          <a href="{{ switch_lang_url('ja') }}" lang="ja" class="{{ 'is-active' if lang == 'ja' }}"{% if lang == 'ja' %} aria-current="true"{% endif %}>日本語</a>
+          <a href="{{ switch_lang_url('en') }}" lang="en" class="{{ 'is-active' if lang == 'en' }}"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -27,17 +33,18 @@
   <footer class="site-footer">
     <div class="container">
       <section class="other-sites">
-        <h2>ほかにも作成したサイト</h2>
+        <h2>{{ t('footer_other_sites') }}</h2>
         <ul>
           {% for s in other_sites %}
           <li><a href="{{ s.url }}" target="_blank" rel="noopener"><span class="os-name">{{ s.name }}</span><span class="os-desc">{{ s.description }}</span></a></li>
           {% endfor %}
         </ul>
       </section>
-      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
-      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+      <p>{{ t('footer_progress') }}</p>
+      <p>{{ t('footer_trademark') }}</p>
     </div>
   </footer>
+  <script>window.I18N = {{ js_i18n | tojson }};</script>
   <script src="{{ url_for('static', filename='js/progress.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>

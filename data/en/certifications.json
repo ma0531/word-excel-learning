@@ -1,0 +1,144 @@
+{
+  "note": "Exam fees, schedules and syllabuses can change. Always check the latest information on each official site before taking an exam. Most of these exams are held in Japanese.",
+  "items": [
+    {
+      "id": "mos",
+      "name": "MOS (Microsoft Office Specialist)",
+      "organizer": "Microsoft (administered in Japan by Odyssey Communications Inc.)",
+      "target": [
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "Outlook",
+        "Access"
+      ],
+      "levels": "Word and Excel have an Associate (general) level and an Expert level",
+      "format": "Hands-on computer-based test (CBT), held at test centers nationwide on demand and on fixed dates",
+      "difficulty": 3,
+      "recommended_for": "The classic first certification for people aiming for office jobs; widely recognized on a résumé",
+      "description": [
+        "An international certification from Microsoft that proves your skill in using Office apps. It is held worldwide, and Japanese office job postings often say \"MOS holders welcome\".",
+        "The exam is hands-on: you actually operate Word or Excel to complete tasks. The Associate level roughly matches Levels 1–3 of this site, and the Expert level Levels 3–4.",
+        "Exams are offered per version (Microsoft 365 Apps, etc.). Take the one that matches the version you normally use."
+      ],
+      "study_tips": "The fastest route is to repeat the official textbook and its practice exams, solving tasks within the time limit.",
+      "url": "https://mos.odyssey-com.co.jp/"
+    },
+    {
+      "id": "nissho-pc",
+      "name": "Nissho PC Certification (Document Creation, Data Utilization, Presentation)",
+      "organizer": "The Japan Chamber of Commerce and Industry and local chambers of commerce",
+      "target": [
+        "Word (Document Creation)",
+        "Excel (Data Utilization)",
+        "PowerPoint (Presentation)"
+      ],
+      "levels": "Grades 1, 2, 3 and Basic",
+      "format": "Online exam held on demand at test centers; knowledge and practical sections",
+      "difficulty": 3,
+      "recommended_for": "People who want to show practical skills; it tests not just operations but how to use them in business",
+      "description": [
+        "A certification that assesses your ability to use IT in business. Word skills are tested in Document Creation and Excel skills in Data Utilization.",
+        "Whereas MOS asks \"can you use the feature?\", the Nissho PC Certification takes a practical view: is the business document appropriate, and can you put data to use in your work?",
+        "Grade 3 covers basic business documents and tables, Grade 2 efficiency and analysis in work, and Grade 1 advanced use in real business."
+      ],
+      "study_tips": "Business document formats and manners (Word Level 2 on this site) are also tested. Don't forget to prepare for the knowledge section.",
+      "url": "https://www.kentei.ne.jp/pc"
+    },
+    {
+      "id": "certify",
+      "name": "Word Document Processing Skills Test / Excel Spreadsheet Processing Skills Test",
+      "organizer": "Certify Inc.",
+      "target": [
+        "Word",
+        "Excel"
+      ],
+      "levels": "Grades 1, 2 and 3",
+      "format": "Practical exam (at test centers, at home, etc.); Grade 1 also has a knowledge test",
+      "difficulty": 2,
+      "recommended_for": "People who want to step up grade by grade, or who take it through school or vocational training",
+      "description": [
+        "A certification that evaluates Word and Excel skills with practical, work-like tasks.",
+        "Grade 3 covers basic document and table creation, Grade 2 applied operations at a practical level, and Grade 1 mastery of advanced features."
+      ],
+      "study_tips": "Use past papers and official workbooks to practice finishing documents and tables exactly as instructed.",
+      "url": "https://www.sikaku.gr.jp/"
+    },
+    {
+      "id": "jpsk",
+      "name": "Japanese Word Processing Test / Information Processing Skills Test (Spreadsheets)",
+      "organizer": "Japan Information Processing Examination Association",
+      "target": [
+        "Word (word processing)",
+        "Excel (spreadsheets)"
+      ],
+      "levels": "From advanced dan grades down to grade 4 and intermediate grades (varies by test)",
+      "format": "Practical exam (mainly taken through schools and organizations)",
+      "difficulty": 2,
+      "recommended_for": "People who want to prove typing speed and accuracy, and spreadsheet basics",
+      "description": [
+        "The Japanese Word Processing Test evaluates text input speed and practical document creation.",
+        "The Information Processing Skills Test (Spreadsheets) evaluates your ability to process data with spreadsheet software.",
+        "Its finely divided grades make it easy even for beginners to set goals."
+      ],
+      "study_tips": "The word processing test has a speed section, so practice typing regularly.",
+      "url": "https://www.goukaku.ne.jp/"
+    },
+    {
+      "id": "cs",
+      "name": "Computer Services Skills Evaluation Test (Word Processing / Spreadsheets)",
+      "organizer": "Japan Vocational Ability Development Association (JAVADA)",
+      "target": [
+        "Word (word processing)",
+        "Excel (spreadsheets)"
+      ],
+      "levels": "Grades 1, 2 and 3",
+      "format": "Practical exam (held by prefectural vocational ability development associations, etc.)",
+      "difficulty": 2,
+      "recommended_for": "People studying at vocational training schools or public job training (Hello Training)",
+      "description": [
+        "A skills evaluation test run with certification from Japan's Ministry of Health, Labour and Welfare.",
+        "It is often taken at the end of vocational training and serves as proof of skills when returning to work or changing jobs."
+      ],
+      "study_tips": "Focus on finishing what you learned in training accurately within the time limit.",
+      "url": "https://www.javada.or.jp/"
+    },
+    {
+      "id": "vba",
+      "name": "VBA Expert (Excel VBA Basic / Standard)",
+      "organizer": "Odyssey Communications Inc.",
+      "target": [
+        "Excel VBA",
+        "Access VBA"
+      ],
+      "levels": "Excel VBA has Basic and Standard levels",
+      "format": "CBT (multiple-choice knowledge test), held on demand at test centers nationwide",
+      "difficulty": 4,
+      "recommended_for": "People who want to automate Excel work or go deeper into the macros and VBA of Level 4",
+      "description": [
+        "A certification proving your skill in automating Office work with macros and VBA.",
+        "Basic covers fundamentals such as variables, conditions and loops; Standard covers arrays, error handling and building practical programs."
+      ],
+      "study_tips": "Writing and running code in the VBE yourself speeds up understanding.",
+      "url": "https://vbae.odyssey-com.co.jp/"
+    },
+    {
+      "id": "itpass",
+      "name": "IT Passport Examination",
+      "organizer": "Information-technology Promotion Agency, Japan (IPA)",
+      "target": [
+        "General IT (including spreadsheet knowledge)"
+      ],
+      "levels": "Single level (national exam)",
+      "format": "CBT (multiple choice), held on demand at test centers nationwide",
+      "difficulty": 3,
+      "recommended_for": "People who want basic IT and security knowledge in addition to Word and Excel",
+      "description": [
+        "A national exam for every working person who uses IT. It covers business strategy, IT management and technology (security, networks, etc.) broadly.",
+        "It doesn't test Word or Excel operation itself, but questions on spreadsheet concepts (functions, references) can appear, and it is popular as proof of IT literacy for office workers."
+      ],
+      "study_tips": "The standard approach is one reference book plus repeating past exams (published on the IPA website).",
+      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/"
+    }
+  ]
+}

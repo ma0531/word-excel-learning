@@ -2,9 +2,9 @@
 {% block title %}{{ course.name }}{% endblock %}
 {% block body_class %}theme-{{ course.id }}{% endblock %}
 {% block content %}
-<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › {{ course.name }}</nav>
-<h1 class="page-title">{{ course.name }} を学ぶ</h1>
-<p class="lead">{{ course.tagline }}。レベルを選んで、学習モードで知識を身に付けたら、クイズモードで確認しましょう。</p>
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › {{ course.name }}</nav>
+<h1 class="page-title">{{ t('course_title', app=course.name) }}</h1>
+<p class="lead">{{ t('course_lead', tagline=course.tagline) }}</p>
 
 <div class="level-list">
   {% for lv in course.levels %}
@@ -14,19 +14,19 @@
       <h2>{{ lv.title }}</h2>
     </div>
     <p>{{ lv.summary }}</p>
-    <p class="meta">レッスン {{ lv.lessons | length }} 個 ／ クイズ {{ lv.quiz | length }} 問</p>
+    <p class="meta">{{ t('course_meta', lessons=lv.lessons|length, quiz=lv.quiz|length) }}</p>
     <p class="progress-text" data-level-progress="{{ course.id }}-{{ lv.level }}" data-total="{{ lv.lessons | length }}"></p>
     <div class="actions">
-      <a class="btn" href="{{ url_for('lesson', app_id=course.id, level=lv.level) }}">学習モード</a>
-      <a class="btn btn-outline" href="{{ url_for('level_quiz', app_id=course.id, level=lv.level) }}">クイズモード</a>
+      <a class="btn" href="{{ lurl('lesson', app_id=course.id, level=lv.level) }}">{{ t('study_mode') }}</a>
+      <a class="btn btn-outline" href="{{ lurl('level_quiz', app_id=course.id, level=lv.level) }}">{{ t('quiz_mode') }}</a>
     </div>
   </div>
   {% endfor %}
 </div>
 
 <div class="mixed-quiz">
-  <h2>腕試し：総合クイズ</h2>
-  <p>全レベルの問題からランダムに10問出題します。</p>
-  <a class="btn" href="{{ url_for('mixed_quiz', app_id=course.id) }}">総合クイズに挑戦</a>
+  <h2>{{ t('mixed_title') }}</h2>
+  <p>{{ t('mixed_desc') }}</p>
+  <a class="btn" href="{{ lurl('mixed_quiz', app_id=course.id) }}">{{ t('mixed_btn') }}</a>
 </div>
 {% endblock %}

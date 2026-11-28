@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}おすすめ学習サイト{% endblock %}
+{% block title %}{{ t('sites_crumb') }}{% endblock %}
 {% block content %}
-<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › おすすめ学習サイト</nav>
-<h1 class="page-title">オフィス系ソフトのおすすめ学習サイト</h1>
-<p class="lead">Word・Excelに加えて、PowerPointやOutlookなど、他のオフィス系ソフトを学ぶときに役立つサイトを紹介します。</p>
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › {{ t('sites_crumb') }}</nav>
+<h1 class="page-title">{{ t('sites_title') }}</h1>
+<p class="lead">{{ t('sites_lead') }}</p>
 <p class="notice">{{ data.note }}</p>
 
 {% for cat in data.categories %}
@@ -13,7 +13,7 @@
     {% for s in cat.sites %}
     <div class="site-card">
       <h3><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a></h3>
-      <p class="tags">{% for t in s.target %}<span class="tag">{{ t }}</span>{% endfor %}<span class="tag tag-price">{{ s.price }}</span></p>
+      <p class="tags">{% for tg in s.target %}<span class="tag">{{ tg }}</span>{% endfor %}<span class="tag tag-price">{{ s.price }}</span></p>
       <p>{{ s.description }}</p>
     </div>
     {% endfor %}

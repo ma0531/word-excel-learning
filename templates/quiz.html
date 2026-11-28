@@ -2,19 +2,19 @@
 {% block title %}{{ title }}{% endblock %}
 {% block body_class %}theme-{{ course.id }}{% endblock %}
 {% block content %}
-<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › <a href="{{ url_for('course', app_id=course.id) }}">{{ course.name }}</a> › クイズ</nav>
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('course', app_id=course.id) }}">{{ course.name }}</a> › {{ t('quiz_crumb') }}</nav>
 <h1 class="page-title">{{ title }}</h1>
 <p class="lead best-score" data-best-score="{{ quiz_key }}"></p>
 
 <div id="quiz" class="quiz" data-quiz-key="{{ quiz_key }}" data-count="{{ count }}">
-  <noscript><p>クイズを利用するには JavaScript を有効にしてください。</p></noscript>
+  <noscript><p>{{ t('quiz_noscript') }}</p></noscript>
 </div>
 
 <div class="quiz-links">
   {% if lv %}
-  <a href="{{ url_for('lesson', app_id=course.id, level=lv.level) }}">← Lv.{{ lv.level }} の学習モードに戻る</a>
+  <a href="{{ lurl('lesson', app_id=course.id, level=lv.level) }}">{{ t('back_to_level', level=lv.level) }}</a>
   {% else %}
-  <a href="{{ url_for('course', app_id=course.id) }}">← {{ course.name }} のトップに戻る</a>
+  <a href="{{ lurl('course', app_id=course.id) }}">{{ t('back_to_course', app=course.name) }}</a>
   {% endif %}
 </div>
 

@@ -1,21 +1,22 @@
 {% extends "base.html" %}
-{% block title %}ホーム{% endblock %}
+{% block title %}{{ t('home') }}{% endblock %}
 {% block content %}
 <section class="hero">
-  <h1><span class="hl-word">Word</span>・<span class="hl-excel">Excel</span>を、<br><span class="nw">初心者から</span><span class="nw">事務に慣れた人も</span><span class="nw">スキルアップ!!</span></h1>
-  <p>4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。</p>
+  {% set parts = t('hero_h1_parts') %}
+  <h1><span class="hl-word">Word</span>{{ '・' if lang == 'ja' else ' & ' }}<span class="hl-excel">Excel</span>{{ t('hero_h1_pre') }}<br>{% for p in parts %}<span class="nw">{{ p }}</span>{% if lang == 'en' and not loop.last %} {% endif %}{% endfor %}</h1>
+  <p>{{ t('hero_lead') }}</p>
   {% set ns = namespace(lessons=0, quiz=0) %}
   {% for c in courses %}{% for lv in c.levels %}{% set ns.lessons = ns.lessons + lv.lessons|length %}{% set ns.quiz = ns.quiz + lv.quiz|length %}{% endfor %}{% endfor %}
   <ul class="hero-stats">
-    <li>レッスン {{ ns.lessons }} 個</li>
-    <li>クイズ {{ ns.quiz }} 問</li>
-    <li>4 つのレベル</li>
+    <li>{{ t('stat_lessons', n=ns.lessons) }}</li>
+    <li>{{ t('stat_quiz', n=ns.quiz) }}</li>
+    <li>{{ t('stat_levels') }}</li>
   </ul>
 </section>
 
 <section class="course-cards">
   {% for c in courses %}
-  <a class="course-card theme-{{ c.id }}" href="{{ url_for('course', app_id=c.id) }}">
+  <a class="course-card theme-{{ c.id }}" href="{{ lurl('course', app_id=c.id) }}">
     <div class="course-icon">{{ c.name[0] }}</div>
     <div>
       <h2>{{ c.name }}</h2>
@@ -27,23 +28,22 @@
 </section>
 
 <section>
-  <h2 class="section-title">4つのレベル</h2>
+  <h2 class="section-title">{{ t('four_levels') }}</h2>
   <ol class="level-guide">
-    <li><span class="lv-badge lv-1">Lv.1</span><strong>最低限の知識</strong>：まずはここから。入力・保存・印刷などの基本操作。</li>
-    <li><span class="lv-badge lv-2">Lv.2</span><strong>事務職でよく使われる知識</strong>：毎日の業務で使う定番の機能。</li>
-    <li><span class="lv-badge lv-3">Lv.3</span><strong>事務職で覚えていた方がよい知識</strong>：効率とミス防止で差がつく機能。</li>
-    <li><span class="lv-badge lv-4">Lv.4</span><strong>滅多に使わないが覚えておくとよい知識</strong>：いざというときに頼れる応用機能。</li>
+    {% for lv in courses[0].levels %}
+    <li><span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span><strong>{{ lv.title }}</strong>{{ '：' if lang == 'ja' else ': ' }}{{ t('level_guide_' ~ lv.level) }}</li>
+    {% endfor %}
   </ol>
 </section>
 
 <section class="sub-links">
-  <a class="sub-link" href="{{ url_for('certifications') }}">
-    <h3>Word・Excel関連の資格</h3>
-    <p>MOS、日商PC検定など、スキルを証明できる資格を一覧で比較。</p>
+  <a class="sub-link" href="{{ lurl('certifications') }}">
+    <h3>{{ t('home_cert_title') }}</h3>
+    <p>{{ t('home_cert_desc') }}</p>
   </a>
-  <a class="sub-link" href="{{ url_for('sites') }}">
-    <h3>おすすめ学習サイト</h3>
-    <p>PowerPointやOutlookなど、他のオフィス系ソフトも学べるサイトを紹介。</p>
+  <a class="sub-link" href="{{ lurl('sites') }}">
+    <h3>{{ t('home_sites_title') }}</h3>
+    <p>{{ t('home_sites_desc') }}</p>
   </a>
 </section>
 {% endblock %}

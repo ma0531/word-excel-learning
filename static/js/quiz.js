@@ -6,6 +6,11 @@
   const count = Math.min(Number(root.dataset.count) || all.length, all.length);
 
   let questions, index, score, wrong;
+  // 画面の文言（data/ui.json の js_ で始まるキー。base.html で window.I18N に埋め込み）
+  function tr(key, vars = {}) {
+    const s = (window.I18N && window.I18N[key]) || key;
+    return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+  }
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -92,7 +97,7 @@
     const q = questions[index];
     root.innerHTML = "";
     const head = el("div", { class: "quiz-head" });
-    head.append(el("span", { class: "quiz-count" }, `第 ${index + 1} 問 / 全 ${questions.length} 問`));
+    head.append(el("span", { class: "quiz-count" }, tr("js_question_count", { n: index + 1, total: questions.length })));
     head.append(el("span", { class: `lv-badge lv-${q.level}` }, `Lv.${q.level}`));
     root.append(head);
 
@@ -125,9 +130,9 @@
     });
 
     const fb = el("div", { class: `feedback ${correct ? "ok" : "ng"}` });
-    fb.append(el("p", { class: "feedback-title" }, correct ? "⭕ 正解！" : "❌ 不正解…"));
+    fb.append(el("p", { class: "feedback-title" }, correct ? tr("js_correct") : tr("js_wrong")));
     fb.append(el("p", {}, q.explanation));
-    const next = el("button", { class: "btn", type: "button" }, index + 1 < questions.length ? "次の問題へ" : "結果を見る");
+    const next = el("button", { class: "btn", type: "button" }, index + 1 < questions.length ? tr("js_next") : tr("js_result"));
     next.addEventListener("click", () => {
       index++;
       index < questions.length ? showQuestion() : showResult();
@@ -144,25 +149,25 @@
 
     root.innerHTML = "";
     const box = el("div", { class: "result" });
-    box.append(el("p", { class: "result-score" }, `${score} / ${total} 問正解（${rate}%）`));
-    const msg = rate === 100 ? "全問正解！素晴らしいです。次のレベルにも挑戦しましょう。"
-      : rate >= 70 ? "よくできました！間違えた問題を復習して全問正解を目指しましょう。"
-      : "もう一度学習モードで復習してから挑戦してみましょう。";
+    box.append(el("p", { class: "result-score" }, tr("js_score", { score, total, rate })));
+    const msg = rate === 100 ? tr("js_msg_perfect")
+      : rate >= 70 ? tr("js_msg_good")
+      : tr("js_msg_retry");
     box.append(el("p", {}, msg));
 
     if (wrong.length) {
-      box.append(el("h2", {}, "間違えた問題の復習"));
+      box.append(el("h2", {}, tr("js_review")));
       const ul = el("ul", { class: "review" });
       wrong.forEach((q) => {
         const li = el("li");
         li.append(el("p", { class: "review-q" }, q.q));
-        li.append(el("p", { class: "review-a" }, `正解：${q.choices[q.answer]}`));
+        li.append(el("p", { class: "review-a" }, tr("js_answer", { answer: q.choices[q.answer] })));
         li.append(el("p", {}, q.explanation));
         ul.append(li);
       });
       box.append(ul);
     }
-    const retry = el("button", { class: "btn", type: "button" }, "もう一度挑戦する");
+    const retry = el("button", { class: "btn", type: "button" }, tr("js_retry"));
     retry.addEventListener("click", start);
     box.append(retry);
     root.append(box);

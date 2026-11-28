@@ -1,0 +1,342 @@
+{
+  "site_name": {
+    "ja": "Word、Excelスキル向上道場",
+    "en": "Word & Excel Skill Dojo"
+  },
+  "meta_description": {
+    "ja": "Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。",
+    "en": "Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels."
+  },
+  "nav_cert": {
+    "ja": "資格",
+    "en": "Certifications"
+  },
+  "nav_sites": {
+    "ja": "おすすめサイト",
+    "en": "Learning Sites"
+  },
+  "lang_switch_label": {
+    "ja": "言語",
+    "en": "Language"
+  },
+  "home": {
+    "ja": "ホーム",
+    "en": "Home"
+  },
+  "footer_other_sites": {
+    "ja": "ほかにも作成したサイト",
+    "en": "Other sites by the author"
+  },
+  "footer_progress": {
+    "ja": "学習の進み具合は、お使いのブラウザにだけ保存されます。",
+    "en": "Your progress is saved only in this browser."
+  },
+  "footer_trademark": {
+    "ja": "Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。",
+    "en": "Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft."
+  },
+  "hero_h1_pre": {
+    "ja": "を、",
+    "en": ","
+  },
+  "hero_h1_parts": {
+    "ja": [
+      "初心者から",
+      "事務に慣れた人も",
+      "スキルアップ!!"
+    ],
+    "en": [
+      "level up your skills,",
+      "from beginners",
+      "to office pros!!"
+    ]
+  },
+  "hero_lead": {
+    "ja": "4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。",
+    "en": "Build your skills across four levels by switching between Study Mode and Quiz Mode."
+  },
+  "stat_lessons": {
+    "ja": "レッスン {n} 個",
+    "en": "{n} lessons"
+  },
+  "stat_quiz": {
+    "ja": "クイズ {n} 問",
+    "en": "{n} quiz questions"
+  },
+  "stat_levels": {
+    "ja": "4 つのレベル",
+    "en": "4 levels"
+  },
+  "progress_lessons": {
+    "ja": "学習済み：{n} / {total} レッスン",
+    "en": "Completed: {n} / {total} lessons"
+  },
+  "four_levels": {
+    "ja": "4つのレベル",
+    "en": "The four levels"
+  },
+  "level_guide_1": {
+    "ja": "まずはここから。入力・保存・印刷などの基本操作。",
+    "en": "Start here. Basic operations such as typing, saving and printing."
+  },
+  "level_guide_2": {
+    "ja": "毎日の業務で使う定番の機能。",
+    "en": "Standard features used in everyday office work."
+  },
+  "level_guide_3": {
+    "ja": "効率とミス防止で差がつく機能。",
+    "en": "Features that make you faster and help prevent mistakes."
+  },
+  "level_guide_4": {
+    "ja": "いざというときに頼れる応用機能。",
+    "en": "Advanced features you can rely on when you need them."
+  },
+  "home_cert_title": {
+    "ja": "Word・Excel関連の資格",
+    "en": "Word & Excel certifications"
+  },
+  "home_cert_desc": {
+    "ja": "MOS、日商PC検定など、スキルを証明できる資格を一覧で比較。",
+    "en": "Compare certifications that prove your skills, such as MOS."
+  },
+  "home_sites_title": {
+    "ja": "おすすめ学習サイト",
+    "en": "Recommended learning sites"
+  },
+  "home_sites_desc": {
+    "ja": "PowerPointやOutlookなど、他のオフィス系ソフトも学べるサイトを紹介。",
+    "en": "Sites for learning other Office apps too, such as PowerPoint and Outlook."
+  },
+  "course_title": {
+    "ja": "{app} を学ぶ",
+    "en": "Learn {app}"
+  },
+  "course_lead": {
+    "ja": "{tagline}。レベルを選んで、学習モードで知識を身に付けたら、クイズモードで確認しましょう。",
+    "en": "{tagline}. Choose a level, learn in Study Mode, then check your understanding in Quiz Mode."
+  },
+  "course_meta": {
+    "ja": "レッスン {lessons} 個 ／ クイズ {quiz} 問",
+    "en": "{lessons} lessons / {quiz} questions"
+  },
+  "study_mode": {
+    "ja": "学習モード",
+    "en": "Study Mode"
+  },
+  "quiz_mode": {
+    "ja": "クイズモード",
+    "en": "Quiz Mode"
+  },
+  "mixed_title": {
+    "ja": "腕試し：総合クイズ",
+    "en": "Challenge: Mixed Quiz"
+  },
+  "mixed_desc": {
+    "ja": "全レベルの問題からランダムに10問出題します。",
+    "en": "10 random questions from all levels."
+  },
+  "mixed_btn": {
+    "ja": "総合クイズに挑戦",
+    "en": "Take the mixed quiz"
+  },
+  "toc": {
+    "ja": "目次",
+    "en": "Contents"
+  },
+  "points": {
+    "ja": "ポイント",
+    "en": "Key points"
+  },
+  "shortcut_key": {
+    "ja": "ショートカットキー",
+    "en": "Shortcut"
+  },
+  "shortcut_action": {
+    "ja": "操作",
+    "en": "Action"
+  },
+  "mark_done": {
+    "ja": "このレッスンを学習済みにする",
+    "en": "Mark this lesson as completed"
+  },
+  "next_step_text": {
+    "ja": "学習が終わったら、クイズで理解度をチェックしましょう。",
+    "en": "When you finish studying, check your understanding with the quiz."
+  },
+  "next_step_quiz": {
+    "ja": "Lv.{level} のクイズに挑戦",
+    "en": "Take the Lv.{level} quiz"
+  },
+  "next_level": {
+    "ja": "次のレベルへ",
+    "en": "Next level"
+  },
+  "quiz_crumb": {
+    "ja": "クイズ",
+    "en": "Quiz"
+  },
+  "quiz_level_title": {
+    "ja": "{app} レベル{level}「{title}」クイズ",
+    "en": "{app} Level {level} Quiz: {title}"
+  },
+  "quiz_mixed_title": {
+    "ja": "{app} 総合クイズ（全レベルからランダム10問）",
+    "en": "{app} Mixed Quiz (10 random questions from all levels)"
+  },
+  "quiz_noscript": {
+    "ja": "クイズを利用するには JavaScript を有効にしてください。",
+    "en": "Please enable JavaScript to use the quiz."
+  },
+  "back_to_level": {
+    "ja": "← Lv.{level} の学習モードに戻る",
+    "en": "← Back to Lv.{level} Study Mode"
+  },
+  "back_to_course": {
+    "ja": "← {app} のトップに戻る",
+    "en": "← Back to {app}"
+  },
+  "cert_title": {
+    "ja": "Word・Excel関連の資格一覧",
+    "en": "Word & Excel Certifications"
+  },
+  "cert_crumb": {
+    "ja": "資格一覧",
+    "en": "Certifications"
+  },
+  "cert_lead": {
+    "ja": "スキルを客観的に証明できる資格を比較できます。資格名を選ぶと詳細が表示されます。",
+    "en": "Compare certifications that objectively prove your skills. Select one to see the details."
+  },
+  "cert_col_name": {
+    "ja": "資格名",
+    "en": "Certification"
+  },
+  "cert_col_target": {
+    "ja": "対象",
+    "en": "Covers"
+  },
+  "cert_col_levels": {
+    "ja": "レベル・級",
+    "en": "Levels"
+  },
+  "cert_col_difficulty": {
+    "ja": "難易度",
+    "en": "Difficulty"
+  },
+  "cert_col_for": {
+    "ja": "こんな人におすすめ",
+    "en": "Recommended for"
+  },
+  "cert_difficulty_note": {
+    "ja": "難易度は、本サイトでの学習目安として相対的に付けたものです。",
+    "en": "Difficulty is a relative guide set by this site."
+  },
+  "cert_organizer": {
+    "ja": "主催・運営",
+    "en": "Organizer"
+  },
+  "cert_format": {
+    "ja": "試験形式",
+    "en": "Exam format"
+  },
+  "cert_difficulty": {
+    "ja": "難易度（目安）",
+    "en": "Difficulty (guide)"
+  },
+  "cert_for": {
+    "ja": "おすすめの人",
+    "en": "Recommended for"
+  },
+  "cert_what": {
+    "ja": "どんな資格？",
+    "en": "What is it?"
+  },
+  "cert_tips": {
+    "ja": "勉強のコツ",
+    "en": "Study tips"
+  },
+  "cert_official": {
+    "ja": "公式サイト",
+    "en": "Official site"
+  },
+  "cert_back": {
+    "ja": "← 資格一覧に戻る",
+    "en": "← Back to certifications"
+  },
+  "list_sep": {
+    "ja": "、",
+    "en": ", "
+  },
+  "sites_title": {
+    "ja": "オフィス系ソフトのおすすめ学習サイト",
+    "en": "Recommended Sites for Learning Office Apps"
+  },
+  "sites_crumb": {
+    "ja": "おすすめ学習サイト",
+    "en": "Learning Sites"
+  },
+  "sites_lead": {
+    "ja": "Word・Excelに加えて、PowerPointやOutlookなど、他のオフィス系ソフトを学ぶときに役立つサイトを紹介します。",
+    "en": "Useful sites for learning Word and Excel, plus other Office apps such as PowerPoint and Outlook."
+  },
+  "js_question_count": {
+    "ja": "第 {n} 問 / 全 {total} 問",
+    "en": "Question {n} of {total}"
+  },
+  "js_correct": {
+    "ja": "⭕ 正解！",
+    "en": "⭕ Correct!"
+  },
+  "js_wrong": {
+    "ja": "❌ 不正解…",
+    "en": "❌ Incorrect"
+  },
+  "js_next": {
+    "ja": "次の問題へ",
+    "en": "Next question"
+  },
+  "js_result": {
+    "ja": "結果を見る",
+    "en": "See results"
+  },
+  "js_score": {
+    "ja": "{score} / {total} 問正解（{rate}%）",
+    "en": "{score} / {total} correct ({rate}%)"
+  },
+  "js_msg_perfect": {
+    "ja": "全問正解！素晴らしいです。次のレベルにも挑戦しましょう。",
+    "en": "Perfect score! Great job. Try the next level too."
+  },
+  "js_msg_good": {
+    "ja": "よくできました！間違えた問題を復習して全問正解を目指しましょう。",
+    "en": "Well done! Review the ones you missed and aim for a perfect score."
+  },
+  "js_msg_retry": {
+    "ja": "もう一度学習モードで復習してから挑戦してみましょう。",
+    "en": "Review in Study Mode, then try again."
+  },
+  "js_review": {
+    "ja": "間違えた問題の復習",
+    "en": "Review your mistakes"
+  },
+  "js_answer": {
+    "ja": "正解：{answer}",
+    "en": "Answer: {answer}"
+  },
+  "js_retry": {
+    "ja": "もう一度挑戦する",
+    "en": "Try again"
+  },
+  "js_progress": {
+    "ja": "学習済み：{n} / {total} レッスン",
+    "en": "Completed: {n} / {total} lessons"
+  },
+  "js_best": {
+    "ja": "これまでの最高記録：{score} / {total} 問正解",
+    "en": "Best score so far: {score} / {total}"
+  },
+  "js_not_tried": {
+    "ja": "まだ挑戦していません。全問正解を目指しましょう！",
+    "en": "Not attempted yet. Aim for a perfect score!"
+  }
+}

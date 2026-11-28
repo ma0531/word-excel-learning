@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "name": "AI Site Search Guide",
+      "url": "https://ma0531.github.io/ai-tools-search-guide/",
+      "description": "A guide to finding AI tools and sites that fit your purpose"
+    },
+    {
+      "name": "Cybersecurity Study",
+      "url": "https://ma0531.github.io/CyberSecurityStudy/?lang=en#/",
+      "description": "A site for learning the basics of information security"
+    }
+  ]
+}

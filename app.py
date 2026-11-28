@@ -8,7 +8,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request, url_for
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -113,19 +113,61 @@ def _normalize_course(course: dict) -> dict:
     return course
 
 
+LANGS = ("ja", "en")
+DEFAULT_LANG = "ja"
+
+
 @lru_cache(maxsize=None)
-def load_json(name: str) -> dict:
-    with open(DATA_DIR / f"{name}.json", encoding="utf-8") as f:
+def load_json(name: str, lang: str = DEFAULT_LANG) -> dict:
+    """data/<name>.json（日本語）または data/en/<name>.json（英語）を読み込む"""
+    path = DATA_DIR / f"{name}.json" if lang == DEFAULT_LANG else DATA_DIR / lang / f"{name}.json"
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
     if name in APPS:
         _normalize_course(data)
     return data
 
 
-def get_course(app_id: str) -> dict:
+@lru_cache(maxsize=None)
+def load_ui() -> dict:
+    with open(DATA_DIR / "ui.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def current_lang() -> str:
+    return (request.view_args or {}).get("lang", DEFAULT_LANG)
+
+
+def t(key: str, **kwargs) -> str:
+    """画面の文言（data/ui.json）を現在の言語で返す"""
+    text = load_ui()[key][current_lang()]
+    return text.format(**kwargs) if kwargs else text
+
+
+def _url_for(endpoint: str, **values) -> str:
+    # Frozen-Flask（FREEZER_RELATIVE_URLS）が差し替えたテンプレート用 url_for を使い、相対URLにする
+    return app.jinja_env.globals.get("url_for", url_for)(endpoint, **values)
+
+
+def lurl(endpoint: str, **values) -> str:
+    """現在の言語を引き継いだ url_for"""
+    values.setdefault("lang", current_lang())
+    return _url_for(endpoint, **values)
+
+
+def switch_lang_url(lang: str) -> str:
+    """表示中のページの、別の言語版のURL"""
+    if not request.endpoint or request.endpoint == "static":
+        return _url_for("index", lang=lang)
+    values = dict(request.view_args or {})
+    values["lang"] = lang
+    return _url_for(request.endpoint, **values)
+
+
+def get_course(app_id: str, lang: str) -> dict:
     if app_id not in APPS:
         abort(404)
-    return load_json(app_id)
+    return load_json(app_id, lang)
 
 
 def get_level(course: dict, level: int) -> dict:
@@ -137,74 +179,91 @@ def get_level(course: dict, level: int) -> dict:
 
 @app.context_processor
 def inject_globals():
-    return {"nav_courses": [load_json(a) for a in APPS], "other_sites": load_json("other_sites")["sites"]}
+    lang = current_lang()
+    return {
+        "lang": lang,
+        "t": t,
+        "lurl": lurl,
+        "switch_lang_url": switch_lang_url,
+        "other_sites": load_json("other_sites", lang)["sites"],
+        "js_i18n": {k: v[lang] for k, v in load_ui().items() if k.startswith("js_")},
+    }
 
 
-@app.route("/")
-def index():
-    courses = [load_json(a) for a in APPS]
+def route(rule: str):
+    """日本語（/...）と英語（/en/...）の両方のURLを登録するデコレーター"""
+    def decorator(view):
+        app.add_url_rule(rule, view.__name__, view, defaults={"lang": DEFAULT_LANG})
+        app.add_url_rule("/<any(en):lang>" + rule, view.__name__, view)
+        return view
+    return decorator
+
+
+@route("/")
+def index(lang):
+    courses = [load_json(a, lang) for a in APPS]
     return render_template("index.html", courses=courses)
 
 
-@app.route("/<app_id>/")
-def course(app_id):
-    return render_template("course.html", course=get_course(app_id))
+@route("/<any(word,excel):app_id>/")
+def course(lang, app_id):
+    return render_template("course.html", course=get_course(app_id, lang))
 
 
-@app.route("/<app_id>/level/<int:level>/")
-def lesson(app_id, level):
-    c = get_course(app_id)
+@route("/<any(word,excel):app_id>/level/<int:level>/")
+def lesson(lang, app_id, level):
+    c = get_course(app_id, lang)
     return render_template("lesson.html", course=c, lv=get_level(c, level))
 
 
-@app.route("/<app_id>/level/<int:level>/quiz/")
-def level_quiz(app_id, level):
-    c = get_course(app_id)
+@route("/<any(word,excel):app_id>/level/<int:level>/quiz/")
+def level_quiz(lang, app_id, level):
+    c = get_course(app_id, lang)
     lv = get_level(c, level)
     questions = [dict(q, level=lv["level"]) for q in lv["quiz"]]
     return render_template(
         "quiz.html",
         course=c,
         lv=lv,
-        title=f"{c['name']} レベル{lv['level']}「{lv['title']}」クイズ",
+        title=t("quiz_level_title", app=c["name"], level=lv["level"], title=lv["title"]),
         questions=questions,
         quiz_key=f"{c['id']}-{lv['level']}",
         count=len(questions),
     )
 
 
-@app.route("/<app_id>/quiz/")
-def mixed_quiz(app_id):
-    c = get_course(app_id)
+@route("/<any(word,excel):app_id>/quiz/")
+def mixed_quiz(lang, app_id):
+    c = get_course(app_id, lang)
     questions = [dict(q, level=lv["level"]) for lv in c["levels"] for q in lv["quiz"]]
     return render_template(
         "quiz.html",
         course=c,
         lv=None,
-        title=f"{c['name']} 総合クイズ（全レベルからランダム10問）",
+        title=t("quiz_mixed_title", app=c["name"]),
         questions=questions,
         quiz_key=f"{c['id']}-all",
         count=10,
     )
 
 
-@app.route("/certifications/")
-def certifications():
-    return render_template("certifications.html", data=load_json("certifications"))
+@route("/certifications/")
+def certifications(lang):
+    return render_template("certifications.html", data=load_json("certifications", lang))
 
 
-@app.route("/certifications/<cert_id>/")
-def certification_detail(cert_id):
-    data = load_json("certifications")
+@route("/certifications/<cert_id>/")
+def certification_detail(lang, cert_id):
+    data = load_json("certifications", lang)
     cert = next((c for c in data["items"] if c["id"] == cert_id), None)
     if cert is None:
         abort(404)
     return render_template("certification_detail.html", cert=cert, note=data["note"])
 
 
-@app.route("/sites/")
-def sites():
-    return render_template("sites.html", data=load_json("sites"))
+@route("/sites/")
+def sites(lang):
+    return render_template("sites.html", data=load_json("sites", lang))
 
 
 if __name__ == "__main__":

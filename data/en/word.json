@@ -1,0 +1,1965 @@
+{
+  "id": "word",
+  "name": "Word",
+  "tagline": "The skill to create clear business documents that get your message across",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Essential Basics",
+      "summary": "Basic operations from opening Word to typing, formatting, saving and printing a document.",
+      "lessons": [
+        {
+          "id": "screen",
+          "title": "Getting to know the Word screen",
+          "body": [
+            "The band across the top of the screen is called the Ribbon. It is divided into tabs such as Home, Insert and Layout, and the available buttons change when you switch tabs.",
+            "The small set of buttons above the Ribbon is the Quick Access Toolbar. You can add frequently used commands such as Save and Undo to it.",
+            "The Status Bar at the bottom of the screen shows the page count, word count and zoom level."
+          ],
+          "points": [
+            "When in doubt, look at the Home tab first (it holds the basic text and paragraph commands)",
+            "Change the zoom with the slider at the bottom right of the Status Bar, or by holding Ctrl and turning the mouse wheel"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + F1",
+              "Show/hide the Ribbon"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "save",
+          "title": "Creating and saving a document",
+          "body": [
+            "Create a new document with File → New → Blank document.",
+            "The first time you save, use Save As to choose a location and file name. After that, Save writes over the same file.",
+            "The standard Word file format is .docx."
+          ],
+          "points": [
+            "Get into the habit of saving often with Ctrl + S",
+            "Including a date or version number in the file name makes files easier to manage (e.g. Quote_20261128.docx)"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + N",
+              "New document"
+            ],
+            [
+              "Ctrl + S",
+              "Save"
+            ],
+            [
+              "F12",
+              "Save As"
+            ],
+            [
+              "Ctrl + O",
+              "Open a file"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "File tab",
+                "Save As",
+                "Choose a location",
+                "Enter a file name",
+                "Save"
+              ],
+              "caption": "Steps for saving a file for the first time. After that, Ctrl + S is all you need"
+            }
+          ]
+        },
+        {
+          "id": "font",
+          "title": "Character formatting (font, size, bold, etc.)",
+          "body": [
+            "Select the text first, then use the Font group on the Home tab to change the font, size, color and so on.",
+            "Use bold, italic and underline to emphasize important points. Overusing them makes text harder to read, so keep them for key points only."
+          ],
+          "points": [
+            "The golden rule: select first, then give the command",
+            "Body text in business documents is usually 10.5–12 pt"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + B",
+              "Bold"
+            ],
+            [
+              "Ctrl + I",
+              "Italic"
+            ],
+            [
+              "Ctrl + U",
+              "Underline"
+            ],
+            [
+              "Ctrl + Shift + > / <",
+              "Increase/decrease font size"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "align",
+          "title": "Paragraph alignment (left, center, right)",
+          "body": [
+            "Change paragraph alignment in the Paragraph group on the Home tab. Titles are usually centered, dates and sender names right-aligned, and body text justified.",
+            "Justify makes the right edge of each line line up neatly."
+          ],
+          "points": [
+            "Don't adjust positions by pressing the space bar repeatedly (it causes misalignment). Use the alignment commands"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + L",
+              "Align left"
+            ],
+            [
+              "Ctrl + E",
+              "Center"
+            ],
+            [
+              "Ctrl + R",
+              "Align right"
+            ],
+            [
+              "Ctrl + J",
+              "Justify"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "November 28, 2026",
+                  "align": "right",
+                  "note": "Align right"
+                },
+                {
+                  "text": "Notice of In-house Training",
+                  "align": "center",
+                  "bold": true,
+                  "size": "lg",
+                  "note": "Center"
+                },
+                {
+                  "text": "This year's in-house training will be held as follows. Department coordinators should collect the names of participants and contact the General Affairs Section by the deadline.",
+                  "align": "left",
+                  "note": "Justify"
+                }
+              ],
+              "caption": "Basic rule: date right-aligned, title centered, body justified"
+            }
+          ]
+        },
+        {
+          "id": "edit",
+          "title": "Copy, cut, paste and undo",
+          "body": [
+            "Copy duplicates text and leaves the original; cut removes the original so you can move it.",
+            "If you make a mistake, Undo takes you back one step. If you undo too far, use Redo.",
+            "Text pasted from other documents may bring unwanted formatting. In that case choose Keep Text Only from the Paste Options."
+          ],
+          "points": [
+            "Ctrl + Z is your best friend: it lets you try things without fear"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + C",
+              "Copy"
+            ],
+            [
+              "Ctrl + X",
+              "Cut"
+            ],
+            [
+              "Ctrl + V",
+              "Paste"
+            ],
+            [
+              "Ctrl + Z",
+              "Undo"
+            ],
+            [
+              "Ctrl + Y",
+              "Redo"
+            ],
+            [
+              "Ctrl + A",
+              "Select all"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "print",
+          "title": "Printing and Print Preview",
+          "body": [
+            "Go to File → Print to see a print preview on the right. Always check how the document will look before printing.",
+            "Here you can set the number of copies, which pages to print (e.g. 1-3,5), one-sided or two-sided printing, paper size and more."
+          ],
+          "points": [
+            "Check the preview for content running off the page or blank pages before printing"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + P",
+              "Open the Print screen"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "input",
+          "title": "Tips for typing and converting Japanese text",
+          "body": [
+            "On a Japanese keyboard, the Hankaku/Zenkaku key switches between Japanese input (あ) and alphanumeric input (A).",
+            "Type in hiragana, press the space bar to convert to kanji, then press Enter to confirm. When there are many candidates, keep pressing space to show the candidate list.",
+            "Before confirming, press F7–F10 to convert instantly to katakana or alphanumeric characters. Typing \"でーた\" and pressing F7 gives \"データ\"."
+          ],
+          "points": [
+            "Learning the function-key conversions saves time hunting through candidate lists",
+            "When typing English letters, also check that Caps Lock is not on"
+          ],
+          "shortcuts": [
+            [
+              "F6",
+              "Convert to hiragana"
+            ],
+            [
+              "F7",
+              "Convert to full-width katakana"
+            ],
+            [
+              "F8",
+              "Convert to half-width katakana"
+            ],
+            [
+              "F9",
+              "Convert to full-width alphanumeric"
+            ],
+            [
+              "F10",
+              "Convert to half-width alphanumeric"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "select",
+          "title": "Selecting text quickly",
+          "body": [
+            "In Word you select first and then act, so selecting quickly directly speeds up your work.",
+            "Double-click to select a word and triple-click to select a paragraph. Move the mouse into the left margin until the pointer points right, then click to select a line or drag to select several lines.",
+            "Hold Shift and press the arrow keys to extend a selection. Hold Ctrl while dragging to select separate areas at the same time."
+          ],
+          "points": [
+            "For long ranges: click at the start, then hold Shift and click at the end"
+          ],
+          "shortcuts": [
+            [
+              "Shift + Arrow keys",
+              "Extend the selection one character at a time"
+            ],
+            [
+              "Ctrl + Shift + Arrow keys",
+              "Extend the selection by word or paragraph"
+            ],
+            [
+              "Shift + End",
+              "Select from the cursor to the end of the line"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "paragraph",
+          "title": "Line breaks, paragraphs and line spacing",
+          "body": [
+            "Pressing Enter starts a new paragraph. Formatting such as alignment and indents is set per paragraph.",
+            "Pressing Shift + Enter starts a new line without starting a new paragraph (a line break). This is handy when you want a new line inside a bulleted list without adding a new bullet.",
+            "Change the spacing between lines with Home → Line and Paragraph Spacing. To fit content on one page, adjust the line spacing or the space before/after paragraphs."
+          ],
+          "points": [
+            "Turn on formatting marks (¶) to see the difference between paragraph marks (↵) and line breaks (↓)"
+          ],
+          "shortcuts": [
+            [
+              "Enter",
+              "Start a new paragraph"
+            ],
+            [
+              "Shift + Enter",
+              "Line break within a paragraph"
+            ],
+            [
+              "Ctrl + 1 / 2 / 5",
+              "Single / double / 1.5 line spacing"
+            ]
+          ],
+          "figures": []
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which shortcut saves the document you are working on?",
+          "choices": [
+            "Ctrl + S",
+            "Ctrl + P",
+            "Ctrl + O",
+            "Ctrl + N"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + S (Save) saves the file. Ctrl + P prints, Ctrl + O opens and Ctrl + N creates a new document."
+        },
+        {
+          "q": "What is the standard Word file format (extension)?",
+          "choices": [
+            ".xlsx",
+            ".docx",
+            ".pptx",
+            ".txt"
+          ],
+          "answer": 1,
+          "explanation": "Word uses .docx. .xlsx is Excel and .pptx is PowerPoint."
+        },
+        {
+          "q": "Which shortcut makes the selected text bold?",
+          "choices": [
+            "Ctrl + I",
+            "Ctrl + U",
+            "Ctrl + B",
+            "Ctrl + T"
+          ],
+          "answer": 2,
+          "explanation": "Ctrl + B (Bold). Ctrl + I is italic and Ctrl + U is underline."
+        },
+        {
+          "q": "Which shortcut centers a document title?",
+          "choices": [
+            "Ctrl + C",
+            "Ctrl + E",
+            "Ctrl + R",
+            "Ctrl + L"
+          ],
+          "answer": 1,
+          "explanation": "Center is Ctrl + E. Be careful: Ctrl + C is copy."
+        },
+        {
+          "q": "Which shortcut undoes the last action?",
+          "choices": [
+            "Ctrl + Y",
+            "Ctrl + X",
+            "Ctrl + Z",
+            "Ctrl + A"
+          ],
+          "answer": 2,
+          "explanation": "Ctrl + Z undoes. Ctrl + Y redoes (repeats an undone action)."
+        },
+        {
+          "q": "What is the band of tabs and buttons across the top of the Word screen called?",
+          "choices": [
+            "Status Bar",
+            "Ribbon",
+            "Ruler",
+            "Navigation Pane"
+          ],
+          "answer": 1,
+          "explanation": "The area with tabs and buttons is the Ribbon. The Status Bar is at the bottom of the screen."
+        },
+        {
+          "q": "Text pasted from another document lost its layout. How do you paste just the text, discarding the original formatting?",
+          "choices": [
+            "Choose Keep Text Only in Paste Options",
+            "Press Ctrl + B",
+            "Make the font larger",
+            "Save the document"
+          ],
+          "answer": 0,
+          "explanation": "Keep Text Only pastes just the characters, using the formatting of the destination."
+        },
+        {
+          "q": "In the document shown, which alignment is used for the date line?",
+          "choices": [
+            "Align left",
+            "Center",
+            "Align right",
+            "Distributed"
+          ],
+          "answer": 2,
+          "explanation": "Dates are usually right-aligned. The shortcut is Ctrl + R.",
+          "figure": {
+            "type": "doc",
+            "lines": [
+              {
+                "text": "November 28, 2026",
+                "align": "right"
+              },
+              {
+                "text": "Notice",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "text": "Body text.",
+                "align": "left"
+              }
+            ],
+            "caption": "The top of an internal document"
+          }
+        },
+        {
+          "q": "Which function key opens the Save As dialog?",
+          "choices": [
+            "F2",
+            "F7",
+            "F12",
+            "F5"
+          ],
+          "answer": 2,
+          "explanation": "F12 opens Save As. F7 is spelling check and F5 is Go To."
+        },
+        {
+          "q": "Which shortcut selects the entire document?",
+          "choices": [
+            "Ctrl + A",
+            "Ctrl + S",
+            "Ctrl + E",
+            "Ctrl + W"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + A (All) selects everything."
+        },
+        {
+          "q": "What happens when you cut and then paste text?",
+          "choices": [
+            "The text is duplicated",
+            "The text is moved",
+            "The text is only deleted",
+            "The formatting is copied"
+          ],
+          "answer": 1,
+          "explanation": "Cutting removes the text from its original position and pasting moves it to the new one. Duplicating is copy (Ctrl + C)."
+        },
+        {
+          "q": "You want to print only pages 1–3 and page 5. What do you enter in the Pages box?",
+          "choices": [
+            "1-3,5",
+            "1~3+5",
+            "1/3/5",
+            "1:3,5"
+          ],
+          "answer": 0,
+          "explanation": "Use \"-\" for a range of pages and \",\" to separate individual pages."
+        },
+        {
+          "q": "Why is pressing the space bar repeatedly to line up text a bad idea?",
+          "choices": [
+            "The document can no longer be printed",
+            "Positions easily shift when you edit the text",
+            "The file can no longer be opened",
+            "Spaces cannot be typed"
+          ],
+          "answer": 1,
+          "explanation": "Spaces shift when the font or number of characters changes. Use alignment, indents and tabs instead."
+        },
+        {
+          "q": "What font size is typical for body text in business documents?",
+          "choices": [
+            "6–8 pt",
+            "10.5–12 pt",
+            "18–20 pt",
+            "28 pt or more"
+          ],
+          "answer": 1,
+          "explanation": "Body text is usually 10.5–12 pt. Word's default is also 10.5 or 11 pt."
+        },
+        {
+          "q": "You undid too many steps. Which shortcut redoes the action?",
+          "choices": [
+            "Ctrl + Z",
+            "Ctrl + Y",
+            "Ctrl + R",
+            "Ctrl + D"
+          ],
+          "answer": 1,
+          "explanation": "Ctrl + Y redoes (repeats) the action."
+        },
+        {
+          "q": "You type \"ぱそこん\" and press F7 before confirming. What do you get?",
+          "choices": [
+            "パソコン (full-width katakana)",
+            "ﾊﾟｿｺﾝ (half-width katakana)",
+            "pasokonn (half-width letters)",
+            "ぱそこん (hiragana)"
+          ],
+          "answer": 0,
+          "explanation": "F7 converts to full-width katakana, F8 to half-width katakana and F10 to half-width alphanumeric."
+        },
+        {
+          "q": "Which mouse action selects an entire paragraph at once?",
+          "choices": [
+            "Triple-click inside the paragraph",
+            "Double-click inside the paragraph",
+            "Right-click inside the paragraph",
+            "Single-click inside the paragraph"
+          ],
+          "answer": 0,
+          "explanation": "Double-click selects a word; triple-click selects a paragraph."
+        },
+        {
+          "q": "In a bulleted list, you want to go to the next line without adding a new bullet. Which key do you press?",
+          "choices": [
+            "Shift + Enter",
+            "Enter",
+            "Ctrl + Enter",
+            "Tab"
+          ],
+          "answer": 0,
+          "explanation": "Shift + Enter is a line break within the paragraph, so no new bullet is added. Ctrl + Enter is a page break."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Common Office Skills",
+      "summary": "Practical operations for quickly preparing internal and external documents in the expected format.",
+      "lessons": [
+        {
+          "id": "page-setup",
+          "title": "Page setup (paper, margins, characters and lines)",
+          "body": [
+            "Use Layout → Page Setup to set the paper size (A4, etc.), orientation (portrait/landscape) and margins.",
+            "In the Page Setup dialog, the Document Grid tab lets you specify the number of characters per line and lines per page. This is how you follow instructions such as \"40 characters × 30 lines\"."
+          ],
+          "points": [
+            "Decide on page setup before you start writing so the layout is less likely to break later",
+            "If your company has a set format (margins, characters per line), always check it"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "bullets",
+          "title": "Bullets and numbering",
+          "body": [
+            "The Bullets and Numbering buttons on the Home tab automatically add symbols or numbers to the start of each line.",
+            "With numbering, the numbers are updated automatically even when you add or delete items. It is much easier to manage than typing numbers by hand.",
+            "Press Tab to move an item down one level and Shift + Tab to move it up, creating a multi-level list."
+          ],
+          "points": [
+            "Switch between \"Restart at 1\" and \"Continue numbering\" from the right-click menu"
+          ],
+          "shortcuts": [
+            [
+              "Tab / Shift + Tab",
+              "Demote/promote a list item"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "table",
+          "title": "Creating and editing tables",
+          "body": [
+            "Use Insert → Table to insert a table by choosing the number of rows and columns.",
+            "When a table is selected, the Table Design and Layout tabs appear. Use them to add or delete rows and columns, merge or split cells, and set borders and shading.",
+            "Pressing Tab in the last cell of a table adds a new row."
+          ],
+          "points": [
+            "Double-click a column border to fit the width to its contents",
+            "For tables spanning several pages, set Repeat Header Rows to make them easier to read"
+          ],
+          "shortcuts": [
+            [
+              "Tab",
+              "Move to the next cell (adds a row in the last cell)"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Click where you want the table",
+                "Insert tab",
+                "Table",
+                "Choose rows and columns on the grid"
+              ],
+              "caption": "Steps for inserting a table"
+            }
+          ]
+        },
+        {
+          "id": "indent",
+          "title": "Aligning text with indents and tabs",
+          "body": [
+            "Indents adjust the left and right edges of a paragraph. There are first-line indents, hanging indents and left indents.",
+            "Show the ruler (View → Ruler) to adjust indents and tab stops by dragging.",
+            "Tabs line up text in the middle of a line. They align text far more neatly than spaces."
+          ],
+          "points": [
+            "To indent the first line of a paragraph, use a first-line indent instead of spaces"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + M",
+              "Increase left indent"
+            ],
+            [
+              "Ctrl + Shift + M",
+              "Decrease left indent"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "The training aims to help new employees learn the basic operations they need for their work.",
+                  "first": 1,
+                  "note": "First-line indent"
+                },
+                {
+                  "text": "",
+                  "align": "left"
+                },
+                {
+                  "text": "Notes: Bring writing materials and your employee ID. If you forget your ID, please tell the reception desk.",
+                  "indent": 5,
+                  "first": -5,
+                  "note": "Hanging indent"
+                },
+                {
+                  "text": "",
+                  "align": "left"
+                },
+                {
+                  "text": "Quotations and similar text are indented as a whole from the left.",
+                  "indent": 3,
+                  "note": "Left indent"
+                }
+              ],
+              "caption": "Three kinds of indent. Look at where the second and later lines start"
+            }
+          ]
+        },
+        {
+          "id": "header-footer",
+          "title": "Headers, footers and page numbers",
+          "body": [
+            "Insert → Header/Footer lets you add text to the top or bottom area shared by every page. Use it for the company name, document title, date and so on.",
+            "Insert → Page Number adds page numbers that increase automatically. You can also include the total, as in \"1/5\"."
+          ],
+          "points": [
+            "Never type page numbers by hand; always insert them with the feature (they update automatically when pages change)",
+            "To hide the page number on the cover only, use Different First Page"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Insert tab",
+                "Page Number",
+                "Bottom of Page",
+                "Choose a design"
+              ],
+              "caption": "Steps for inserting page numbers"
+            }
+          ]
+        },
+        {
+          "id": "business-doc",
+          "title": "Basic structure of a Japanese business document",
+          "body": [
+            "External business documents in Japan are generally laid out in this order: date (right) → recipient (left) → sender (right) → subject (center) → body → \"記\" section → \"以上\" (end).",
+            "The body opens with a salutation word such as \"拝啓\", followed by a seasonal greeting → main text → closing, and ends with a matching closing word such as \"敬具\". Opening and closing words always come in pairs (拝啓–敬具, 謹啓–謹白, 前略–草々).",
+            "Details such as date, time and place are not written into the body. They are listed under \"記\" (details) and the section ends with \"以上\" (end)."
+          ],
+          "points": [
+            "Internal documents usually omit the opening/closing words and seasonal greetings and get straight to the point",
+            "Japanese Word's Greeting feature (Insert tab) can insert seasonal greetings"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "Ref. No. 123",
+                  "align": "right"
+                },
+                {
+                  "text": "November 28, 2026",
+                  "align": "right",
+                  "note": "Date"
+                },
+                {
+                  "text": "ABC Trading Co., Ltd.",
+                  "align": "left"
+                },
+                {
+                  "text": "Mr. Taro Yamada, Sales Manager",
+                  "align": "left",
+                  "note": "Recipient"
+                },
+                {
+                  "text": "XYZ Corporation",
+                  "align": "right"
+                },
+                {
+                  "text": "Hanako Sato, General Affairs",
+                  "align": "right",
+                  "note": "Sender"
+                },
+                {
+                  "text": "Invitation to New Product Briefing",
+                  "align": "center",
+                  "bold": true,
+                  "note": "Subject"
+                },
+                {
+                  "text": "拝啓 (Dear Sir) — We hope this finds your company prospering in this late autumn season…",
+                  "align": "left",
+                  "note": "Salutation & greeting"
+                },
+                {
+                  "text": "敬具 (Sincerely)",
+                  "align": "right",
+                  "note": "Closing"
+                },
+                {
+                  "text": "記 (Details)",
+                  "align": "center",
+                  "note": "Details section"
+                },
+                {
+                  "text": "1. Date: Thursday, December 10, 2026, 14:00–16:00",
+                  "align": "left",
+                  "indent": 2
+                },
+                {
+                  "text": "2. Place: Head Office, Meeting Room 1",
+                  "align": "left",
+                  "indent": 2
+                },
+                {
+                  "text": "以上 (End)",
+                  "align": "right"
+                }
+              ],
+              "caption": "Basic layout of an external business document"
+            }
+          ]
+        },
+        {
+          "id": "find-replace",
+          "title": "Find and Replace",
+          "body": [
+            "Find searches the document for a word; Replace changes it to another word all at once.",
+            "For example, you can update a client's company name or fix inconsistent full-width/half-width characters in one go."
+          ],
+          "points": [
+            "Before clicking Replace All, use Find Next to make sure nothing unintended will be replaced"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + F",
+              "Find (Navigation Pane)"
+            ],
+            [
+              "Ctrl + H",
+              "Replace"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "proofing",
+          "title": "Spelling and grammar check",
+          "body": [
+            "Word shows red or blue wavy underlines where there may be typos or grammar mistakes.",
+            "Review → Spelling & Grammar (F7) checks the whole document in order.",
+            "Japanese Word's consistency check (表記ゆれチェック) finds inconsistent spellings such as \"サーバー\" vs \"サーバ\" or \"パソコン\" vs \"ﾊﾟｿｺﾝ\" so you can unify them."
+          ],
+          "points": [
+            "A wavy line is only a possible issue. If the wording is correct, you can choose Ignore",
+            "Adding proper nouns (company and personal names) to the dictionary reduces false alarms"
+          ],
+          "shortcuts": [
+            [
+              "F7",
+              "Spelling & Grammar"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "picture",
+          "title": "Inserting pictures and text wrapping",
+          "body": [
+            "Use Insert → Pictures to insert photos or illustrations from your computer.",
+            "Select the picture and use Layout Options (the button at the top right of the picture) to set text wrapping. \"In Line with Text\" treats it like a character, \"Square\" wraps text around it, and \"In Front of Text\"/\"Behind Text\" let you place it freely over the text.",
+            "To move a picture freely, change the wrapping to anything other than In Line with Text."
+          ],
+          "points": [
+            "If a picture won't move the way you want, check its text wrapping first",
+            "Drag the corner handles to resize while keeping the aspect ratio"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Select the picture",
+                "Layout Options (top right)",
+                "Choose Square, etc.",
+                "Drag to position"
+              ],
+              "caption": "Placing a picture beside the text"
+            }
+          ]
+        },
+        {
+          "id": "columns",
+          "title": "Columns and distributed alignment",
+          "body": [
+            "Layout → Columns splits text into two or three columns like a newspaper or newsletter. To use columns for part of the document only, select that part before applying.",
+            "Distributed alignment spreads characters evenly across a set width. It is used to line up the widths of labels such as \"日時\", \"場所\" and \"参加費\".",
+            "Select the text and use the Distributed button on the Home tab, specifying the number of characters."
+          ],
+          "points": [
+            "Distributed alignment holds its shape better than adding spaces between characters"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Shift + J",
+              "Distributed alignment (Japanese Word)"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "日　　時：12月10日（木）14:00〜",
+                  "note": "Distributed (4 chars)"
+                },
+                {
+                  "text": "場　　所：本社 第1会議室"
+                },
+                {
+                  "text": "参 加 費：無料"
+                }
+              ],
+              "caption": "Labels (Date / Place / Fee) aligned to a width of four characters"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "You are told to use \"40 characters × 30 lines per page\". Where do you set this?",
+          "choices": [
+            "Document Grid in Page Setup",
+            "Font dialog",
+            "Indents in the Paragraph dialog",
+            "Header & Footer"
+          ],
+          "answer": 0,
+          "explanation": "Set it on the Document Grid tab of Layout → Page Setup."
+        },
+        {
+          "q": "What is the best way to add page numbers?",
+          "choices": [
+            "Type a number at the bottom of each page",
+            "Use Insert → Page Number",
+            "Type numbers in text boxes",
+            "Insert a table and type numbers"
+          ],
+          "answer": 1,
+          "explanation": "With the Page Number feature, numbers update automatically when pages are added or removed."
+        },
+        {
+          "q": "In Japanese letters, which closing word goes with the opening word \"拝啓\"?",
+          "choices": [
+            "草々",
+            "敬具",
+            "謹白",
+            "以上"
+          ],
+          "answer": 1,
+          "explanation": "The pairs are 拝啓–敬具, 謹啓–謹白 and 前略–草々. \"以上\" ends the details section."
+        },
+        {
+          "q": "You want to change every \"ABC Inc.\" in a document to \"ABC Corporation\". Which feature is most efficient?",
+          "choices": [
+            "Find",
+            "Replace",
+            "Track Changes",
+            "Spelling check"
+          ],
+          "answer": 1,
+          "explanation": "Replace (Ctrl + H) changes all occurrences at once."
+        },
+        {
+          "q": "What happens when you press Tab with the cursor in the last cell of a Word table?",
+          "choices": [
+            "The table is deleted",
+            "A new row is added",
+            "A new column is added",
+            "The cursor leaves the table"
+          ],
+          "answer": 1,
+          "explanation": "Pressing Tab in the last cell adds a new row."
+        },
+        {
+          "q": "What is an advantage of automatic numbering?",
+          "choices": [
+            "The font automatically becomes bold",
+            "Numbers are renumbered automatically when items are added or deleted",
+            "The list is not printed",
+            "Characters are counted automatically"
+          ],
+          "answer": 1,
+          "explanation": "Numbering manages the numbers for you, making edits easier than typing numbers by hand."
+        },
+        {
+          "q": "In an external Japanese business document, what usually begins the section listing details such as date and place?",
+          "choices": [
+            "記",
+            "拝啓",
+            "追伸",
+            "敬具"
+          ],
+          "answer": 0,
+          "explanation": "Details are listed under \"記\" and the section ends with \"以上\"."
+        },
+        {
+          "q": "Which item belongs in position ① of the document shown?",
+          "choices": [
+            "Subject",
+            "Date",
+            "Salutation",
+            "Details section"
+          ],
+          "answer": 1,
+          "explanation": "The date goes at the top right. Below it come the recipient (left), sender (right) and subject (center).",
+          "figure": {
+            "type": "doc",
+            "lines": [
+              {
+                "text": "( ① )",
+                "align": "right",
+                "note": "①"
+              },
+              {
+                "text": "ABC Trading Co., Ltd.",
+                "align": "left"
+              },
+              {
+                "text": "XYZ Corporation, General Affairs",
+                "align": "right"
+              },
+              {
+                "text": "Invitation to New Product Briefing",
+                "align": "center",
+                "bold": true
+              }
+            ],
+            "caption": "The top of an external document"
+          }
+        },
+        {
+          "q": "Like the \"Notes:\" paragraph shown, which setting indents only the second and later lines?",
+          "choices": [
+            "First-line indent",
+            "Hanging indent",
+            "Right indent",
+            "Center"
+          ],
+          "answer": 1,
+          "explanation": "When lines after the first are indented more than the first line, it is a hanging indent. It is used to line up text after a label.",
+          "figure": {
+            "type": "doc",
+            "lines": [
+              {
+                "text": "Notes: Bring writing materials and your employee ID. If you forget your ID, please tell the reception desk.",
+                "indent": 5,
+                "first": -5
+              }
+            ],
+            "caption": "Look at where the second line starts"
+          }
+        },
+        {
+          "q": "Which closing word goes with the opening word \"前略\"?",
+          "choices": [
+            "敬具",
+            "謹白",
+            "草々",
+            "敬白"
+          ],
+          "answer": 2,
+          "explanation": "前略 (skipping the preliminaries) is closed with 草々."
+        },
+        {
+          "q": "When is Replace (Ctrl + H) the best choice?",
+          "choices": [
+            "To insert a table",
+            "To change every \"your firm\" to \"your company\"",
+            "To add page numbers",
+            "To print the document"
+          ],
+          "answer": 1,
+          "explanation": "Replace is handy for changing the same word to another word all at once."
+        },
+        {
+          "q": "What is an easy way to fit a table column's width to its contents?",
+          "choices": [
+            "Double-click the column border",
+            "Delete the table and start again",
+            "Make the font smaller",
+            "Press Enter"
+          ],
+          "answer": 0,
+          "explanation": "Double-clicking the right border of a column fits the width to its contents."
+        },
+        {
+          "q": "You don't want a page number on the cover (page 1). Which setting do you use?",
+          "choices": [
+            "Different First Page",
+            "Different Odd & Even Pages",
+            "Merge Cells",
+            "Columns"
+          ],
+          "answer": 0,
+          "explanation": "Check Different First Page in the header/footer to give page 1 different (empty) content."
+        },
+        {
+          "q": "What is typical for internal documents?",
+          "choices": [
+            "Omit opening/closing words and greetings and write concisely",
+            "Always start with 謹啓",
+            "Don't write the recipient",
+            "Don't write the date"
+          ],
+          "answer": 0,
+          "explanation": "Internal documents prioritize efficiency: ceremonial greetings are omitted and the point is stated concisely."
+        },
+        {
+          "q": "Which key at the start of a line moves a bullet item down one level?",
+          "choices": [
+            "Tab",
+            "Enter",
+            "Shift + Enter",
+            "Esc"
+          ],
+          "answer": 0,
+          "explanation": "Tab at the start of a line demotes the item; Shift + Tab promotes it."
+        },
+        {
+          "q": "Which feature helps unify inconsistent spellings such as \"サーバー\" and \"サーバ\" in a document?",
+          "choices": [
+            "Consistency check (表記ゆれチェック)",
+            "Columns",
+            "Mail Merge",
+            "Page Setup"
+          ],
+          "answer": 0,
+          "explanation": "Japanese Word's consistency check on the Review tab lists inconsistent spellings so you can fix them."
+        },
+        {
+          "q": "A picture you inserted can't be moved freely. What should you check first?",
+          "choices": [
+            "Text wrapping (is it In Line with Text?)",
+            "Font size",
+            "Page numbers",
+            "Styles"
+          ],
+          "answer": 0,
+          "explanation": "In Line with Text treats the picture like a character, so it can't move freely. Change it to Square or In Front of Text."
+        },
+        {
+          "q": "Which feature is best for lining up the widths of labels such as \"Date\", \"Place\" and \"Fee\"?",
+          "choices": [
+            "Distributed alignment",
+            "Columns",
+            "Page break",
+            "Replace"
+          ],
+          "answer": 0,
+          "explanation": "Distributed alignment spreads characters evenly across a set width."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Valuable Office Skills",
+      "summary": "Features for producing long documents and large numbers of documents efficiently and without mistakes.",
+      "lessons": [
+        {
+          "id": "styles",
+          "title": "Styles and headings",
+          "body": [
+            "A style is a named set of formatting such as font, size and paragraph settings. Examples include Heading 1, Heading 2 and Normal.",
+            "When headings use styles, changing the style updates every place that uses it at once.",
+            "Open View → Navigation Pane to jump around the document from the list of headings, or drag a heading to rearrange whole sections."
+          ],
+          "points": [
+            "Don't decorate headings by hand with bold and large text; use heading styles. They are also what the table of contents is built from"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Alt + 1 / 2 / 3",
+              "Apply Heading 1 / 2 / 3"
+            ],
+            [
+              "Ctrl + Shift + N",
+              "Apply the Normal style"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "toc",
+          "title": "Creating a table of contents automatically",
+          "body": [
+            "If you have applied heading styles, References → Table of Contents creates a table of contents automatically.",
+            "When you edit the body and page numbers or headings change, select the table of contents and click Update Table."
+          ],
+          "points": [
+            "The table of contents does not update by itself. Always update it before printing or submitting"
+          ],
+          "shortcuts": [
+            [
+              "F9",
+              "Update the selected field (such as a table of contents)"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Apply Heading 1 / Heading 2 to headings",
+                "Click where the TOC should go",
+                "References tab",
+                "Table of Contents",
+                "Choose an automatic table"
+              ],
+              "caption": "Creating a table of contents. Heading styles come first"
+            }
+          ]
+        },
+        {
+          "id": "mail-merge",
+          "title": "Mail merge",
+          "body": [
+            "Mail merge combines one template document with data from a list, such as an Excel address list (names, addresses, etc.), to produce many documents at once.",
+            "Go to Mailings → Start Mail Merge → Select Recipients, choose the Excel list, then use Insert Merge Field to decide where the data goes.",
+            "It is ideal for invitations, address labels and printing envelopes."
+          ],
+          "points": [
+            "In the Excel list, put headings (Name, Address, etc.) in row 1 and one record per row from row 2",
+            "Use Preview Results to check the merged output before printing"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "A1",
+              "range": [
+                "A1:D1"
+              ],
+              "rows": [
+                [
+                  "Name",
+                  "Company",
+                  "Postcode",
+                  "Address"
+                ],
+                [
+                  "Taro Yamada",
+                  "ABC Trading",
+                  "100-0001",
+                  "Chiyoda, Tokyo…"
+                ],
+                [
+                  "Hanako Sato",
+                  "XYZ Bussan",
+                  "530-0001",
+                  "Kita, Osaka…"
+                ],
+                [
+                  "Ichiro Suzuki",
+                  "DEF Industries",
+                  "460-0001",
+                  "Naka, Nagoya…"
+                ]
+              ],
+              "caption": "An Excel list for mail merge. The headings in row 1 become the merge field names"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Mailings tab",
+                "Start Mail Merge (Letters, etc.)",
+                "Select Recipients (choose the Excel file)",
+                "Insert Merge Field",
+                "Preview Results",
+                "Finish & Merge"
+              ],
+              "caption": "Mail merge steps"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "title": "Track Changes and comments",
+          "body": [
+            "Turn on Review → Track Changes to record who added or deleted what, and where.",
+            "The recipient can Accept or Reject (Undo) each change one by one.",
+            "New Comment lets you add questions or remarks without changing the text. It is used when a manager checks a document or several people write one together."
+          ],
+          "points": [
+            "Before sending a document outside the company, always check that no tracked changes or comments remain (Inspect Document helps)"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Shift + E",
+              "Turn Track Changes on/off"
+            ]
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Review tab",
+                "Turn on Track Changes",
+                "Edit the document",
+                "The recipient chooses Accept or Reject"
+              ],
+              "caption": "Reviewing with Track Changes"
+            }
+          ]
+        },
+        {
+          "id": "breaks",
+          "title": "Page breaks and section breaks",
+          "body": [
+            "To make the next content always start on a new page, insert a page break instead of pressing Enter repeatedly.",
+            "Section breaks let you change page orientation (portrait/landscape), margins or page numbering for part of a document."
+          ],
+          "points": [
+            "Showing formatting marks (the ¶ button on the Home tab) reveals where breaks are, making problems easier to find"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Enter",
+              "Insert a page break"
+            ],
+            [
+              "Ctrl + Shift + 8",
+              "Show/hide formatting marks"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "format-painter",
+          "title": "Copying formatting (Format Painter)",
+          "body": [
+            "The brush button on the Home tab, Format Painter, copies only the formatting of one place to another.",
+            "Double-click the button to paint the formatting onto several places in a row. Press Esc to stop."
+          ],
+          "points": [
+            "For formatting you use repeatedly, registering a style is more efficient than Format Painter"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Shift + C",
+              "Copy formatting"
+            ],
+            [
+              "Ctrl + Shift + V",
+              "Paste formatting"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "pdf",
+          "title": "Saving and sharing as PDF",
+          "body": [
+            "Use File → Export → Create PDF/XPS, or choose PDF as the file type in Save As, to save as a PDF.",
+            "PDFs keep their layout regardless of the recipient's environment and are hard to edit, making them suitable for sending outside the company."
+          ],
+          "points": [
+            "Send .docx if you want the recipient to edit it; send PDF if they only need to read it"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "autocorrect",
+          "title": "Controlling AutoCorrect and AutoFormat",
+          "body": [
+            "When typing \"1.\" and pressing Enter automatically creates numbering, or \"(c)\" turns into \"©\", that is AutoCorrect/AutoFormat at work.",
+            "To undo an automatic change, press Ctrl + Z right after it happens. Only that automatic change is undone.",
+            "If you never want it, turn the feature off in File → Options → Proofing → AutoCorrect Options."
+          ],
+          "points": [
+            "Most cases of \"numbers appearing by themselves\" or \"text turning into symbols\" are caused by AutoFormat",
+            "You can also register a short abbreviation that expands into a long phrase you use often"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "quick-parts",
+          "title": "Saving frequently used text (Quick Parts)",
+          "body": [
+            "Text you type again and again, such as the company address, a signature or standard greetings, can be saved in Quick Parts and inserted instantly.",
+            "Select the text, then choose Insert → Quick Parts → Save Selection to Quick Part Gallery.",
+            "To insert it, pick it from the Quick Parts list, or type its name and press F3."
+          ],
+          "points": [
+            "Formatting (bold, tables, etc.) is saved too, so you can store standard text laid out in a table"
+          ],
+          "shortcuts": [
+            [
+              "F3",
+              "Insert the AutoText entry whose name you typed"
+            ],
+            [
+              "Alt + F3",
+              "Save the selection as an entry"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "smartart",
+          "title": "Making diagrams with SmartArt",
+          "body": [
+            "SmartArt creates diagrams such as processes, organization charts and relationship charts just by typing text. Choose a type from Insert → SmartArt.",
+            "Type a bulleted list in the text pane on the left and the shapes are added and arranged automatically. Press Tab to demote an item, which becomes a lower shape such as a subordinate in an org chart.",
+            "The SmartArt Design tab changes colors and styles all at once."
+          ],
+          "points": [
+            "Procedures and workflows are easier to understand as a diagram than as text alone"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Create the request form",
+                "Manager approves",
+                "General Affairs receives",
+                "Notify when complete"
+              ],
+              "caption": "A process diagram like the one made with SmartArt's Basic Process"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "To create a table of contents automatically in Word, what should be applied to the headings first?",
+          "choices": [
+            "Bold and underline",
+            "Heading styles",
+            "A header",
+            "Comments"
+          ],
+          "answer": 1,
+          "explanation": "The table of contents feature is built from styles such as Heading 1 and Heading 2."
+        },
+        {
+          "q": "After editing the body, how do you correct the page numbers in the table of contents?",
+          "choices": [
+            "Rewrite the table of contents by hand",
+            "Select it and click Update Table",
+            "Save the document again",
+            "Open Print Preview"
+          ],
+          "answer": 1,
+          "explanation": "The table of contents does not update automatically, so you need Update Table (or F9)."
+        },
+        {
+          "q": "You want to create 100 invitations that differ only in the recipient, using an Excel customer list. Which feature do you use?",
+          "choices": [
+            "Track Changes",
+            "Mail Merge",
+            "Section break",
+            "Styles"
+          ],
+          "answer": 1,
+          "explanation": "Mail merge creates documents with each record from the list merged in, all at once."
+        },
+        {
+          "q": "Which feature records who changed what while you edit a document?",
+          "choices": [
+            "Track Changes",
+            "Format Painter",
+            "Navigation Pane",
+            "Page Setup"
+          ],
+          "answer": 0,
+          "explanation": "Turn on Track Changes on the Review tab to record insertions and deletions."
+        },
+        {
+          "q": "You want the next content to start on a new page. What is the best way?",
+          "choices": [
+            "Press Enter repeatedly",
+            "Insert a page break with Ctrl + Enter",
+            "Increase the font size",
+            "Widen the margins"
+          ],
+          "answer": 1,
+          "explanation": "Pressing Enter repeatedly causes things to shift when earlier content changes. Use a page break."
+        },
+        {
+          "q": "You want only a few pages in the middle of a document to be landscape. What do you need?",
+          "choices": [
+            "Section breaks",
+            "Line breaks",
+            "Tabs",
+            "Numbering"
+          ],
+          "answer": 0,
+          "explanation": "Section breaks let you change orientation and margins for each section."
+        },
+        {
+          "q": "What happens when you double-click the Format Painter button?",
+          "choices": [
+            "All formatting is cleared",
+            "You can paste the formatting to several places in a row",
+            "The document becomes a PDF",
+            "Styles are deleted"
+          ],
+          "answer": 1,
+          "explanation": "Double-clicking keeps Format Painter on, so you can paste repeatedly until you press Esc."
+        },
+        {
+          "q": "When using the Excel list shown for a mail merge, what are the headings in row 1 such as \"Name\" and \"Company\" used as?",
+          "choices": [
+            "Merge field names",
+            "File names",
+            "Page numbers to print",
+            "Style names"
+          ],
+          "answer": 0,
+          "explanation": "The headings in row 1 become the items you choose in Word's Insert Merge Field. That's why a heading row is essential.",
+          "figure": {
+            "type": "sheet",
+            "active": "A1",
+            "range": [
+              "A1:C1"
+            ],
+            "rows": [
+              [
+                "Name",
+                "Company",
+                "Address"
+              ],
+              [
+                "Taro Yamada",
+                "ABC Trading",
+                "Tokyo…"
+              ],
+              [
+                "Hanako Sato",
+                "XYZ Bussan",
+                "Osaka…"
+              ]
+            ],
+            "caption": "A recipient list for mail merge"
+          }
+        },
+        {
+          "q": "What is the correct order of mail merge steps?",
+          "choices": [
+            "Select Recipients → Insert Merge Field → Preview Results → Finish & Merge",
+            "Finish & Merge → Select Recipients → Preview Results",
+            "Insert Merge Field → Select Recipients → Finish & Merge",
+            "Preview Results → Select Recipients → Insert Merge Field"
+          ],
+          "answer": 0,
+          "explanation": "You can't insert fields until the data (recipients) is selected. Preview before finishing."
+        },
+        {
+          "q": "Which shortcut applies the Heading 1 style?",
+          "choices": [
+            "Ctrl + Alt + 1",
+            "Ctrl + 1",
+            "Alt + 1",
+            "Ctrl + Shift + 1"
+          ],
+          "answer": 0,
+          "explanation": "Ctrl + Alt + 1 / 2 / 3 apply Heading 1 / 2 / 3."
+        },
+        {
+          "q": "What can you do with the list of headings in the Navigation Pane?",
+          "choices": [
+            "Drag a heading to reorder whole sections",
+            "Convert the document to PDF",
+            "Run a mail merge",
+            "Set a password"
+          ],
+          "answer": 0,
+          "explanation": "Dragging a heading moves it together with the text under it, which is handy for restructuring long documents."
+        },
+        {
+          "q": "Which feature checks for leftover tracked changes, comments, author information and so on before sending a document outside the company?",
+          "choices": [
+            "Inspect Document",
+            "Spelling check",
+            "Word Count",
+            "Print Preview"
+          ],
+          "answer": 0,
+          "explanation": "File → Info → Check for Issues → Inspect Document lets you find and remove hidden information."
+        },
+        {
+          "q": "What happens when you choose Accept on a tracked change?",
+          "choices": [
+            "The change is applied and becomes normal text",
+            "The change is reversed",
+            "A comment is added",
+            "The document is protected"
+          ],
+          "answer": 0,
+          "explanation": "Accepting applies and finalizes the change. To cancel it, choose Reject (Undo)."
+        },
+        {
+          "q": "You want to send a document to a client so the layout doesn't break and it is hard to edit. Which format is suitable?",
+          "choices": [
+            "PDF",
+            ".docx",
+            ".txt",
+            ".docm"
+          ],
+          "answer": 0,
+          "explanation": "PDFs look the same in any environment and are hard to edit."
+        },
+        {
+          "q": "What is the biggest advantage of using styles?",
+          "choices": [
+            "Changing a style updates every place that uses it at once",
+            "The file size always gets smaller",
+            "Text is translated automatically",
+            "Printing becomes faster"
+          ],
+          "answer": 0,
+          "explanation": "Managing formatting with styles means one edit fixes everything, and styles also power the automatic table of contents."
+        },
+        {
+          "q": "Typing \"1.\" and pressing Enter automatically created numbering. How do you cancel it right away?",
+          "choices": [
+            "Press Ctrl + Z immediately",
+            "Close the document",
+            "Press F7",
+            "Press Ctrl + B"
+          ],
+          "answer": 0,
+          "explanation": "Pressing Ctrl + Z right after an automatic change undoes just that change."
+        },
+        {
+          "q": "Which feature lets you save text you use often, such as the company address or signature, and insert it later?",
+          "choices": [
+            "Quick Parts (AutoText)",
+            "Track Changes",
+            "Columns",
+            "Inspect Document"
+          ],
+          "answer": 0,
+          "explanation": "Saved Quick Parts can be inserted from the list or with the F3 key."
+        },
+        {
+          "q": "Which feature creates process diagrams or org charts just by typing a bulleted list?",
+          "choices": [
+            "SmartArt",
+            "WordArt",
+            "Text box",
+            "Table"
+          ],
+          "answer": 0,
+          "explanation": "SmartArt arranges shapes automatically to match the text you type."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Advanced Know-how",
+      "summary": "Advanced features you may rarely use, but simply knowing \"Word can do this\" sets you apart.",
+      "lessons": [
+        {
+          "id": "template",
+          "title": "Creating templates",
+          "body": [
+            "Documents with a format you use often (invoices, reports, etc.) can be saved as templates: in Save As, choose the file type Word Template (*.dotx).",
+            "When you create a new document from a template, a copy opens and the original template stays unchanged."
+          ],
+          "points": [
+            "Useful for standardizing formats across a department. It also prevents accidentally overwriting the original file"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "footnote",
+          "title": "Footnotes, captions and cross-references",
+          "body": [
+            "References → Insert Footnote adds a supplementary note at the bottom of the page. To collect notes at the end of the document, use Endnotes.",
+            "Insert Caption adds automatic sequential labels such as \"Figure 1\" and \"Table 1\".",
+            "Cross-references let in-text references such as \"see Figure 3\" update automatically when figures are added or removed."
+          ],
+          "points": [
+            "Especially effective in long documents with many figures and tables, such as manuals and reports"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Alt + F",
+              "Insert a footnote"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "protect",
+          "title": "Protecting documents and restricting editing",
+          "body": [
+            "Review → Restrict Editing lets you prevent formatting changes or allow editing only in form fields.",
+            "File → Info → Protect Document → Encrypt with Password sets a password required to open the document."
+          ],
+          "points": [
+            "If you forget the password, you can't open the file, so decide how passwords will be managed before using this"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "File tab",
+                "Info",
+                "Protect Document",
+                "Encrypt with Password"
+              ],
+              "caption": "Setting a password to open the document"
+            }
+          ]
+        },
+        {
+          "id": "field",
+          "title": "Field codes",
+          "body": [
+            "Parts that change automatically, such as page numbers, dates, tables of contents and merge fields, are actually fields.",
+            "Alt + F9 switches between showing field results and field codes (such as { PAGE }).",
+            "Fields don't always update automatically, so press F9 to update them."
+          ],
+          "points": [
+            "If a date keeps changing on its own, check whether Update automatically is on for the date field"
+          ],
+          "shortcuts": [
+            [
+              "Alt + F9",
+              "Toggle field codes"
+            ],
+            [
+              "F9",
+              "Update fields"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "compare",
+          "title": "Comparing documents",
+          "body": [
+            "Review → Compare shows the differences between two documents (original and revised) as tracked changes.",
+            "You can see what changed even in a document that was edited without Track Changes."
+          ],
+          "points": [
+            "Helpful for checking documents where every character matters, such as contracts and regulations"
+          ],
+          "shortcuts": [],
+          "figures": []
+        },
+        {
+          "id": "macro",
+          "title": "Automating with macros",
+          "body": [
+            "A macro records or programs (in VBA) a series of operations so you can repeat them with one button. Record one with View → Macros → Record Macro.",
+            "Documents containing macros must be saved as Word Macro-Enabled Document (*.docm). Macros are not saved in .docx files."
+          ],
+          "points": [
+            "Never enable macros in files from unknown sources (they can spread viruses)"
+          ],
+          "shortcuts": [
+            [
+              "Alt + F8",
+              "List macros"
+            ],
+            [
+              "Alt + F11",
+              "Open the VBA editor"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "outline",
+          "title": "Building a document's skeleton in Outline view",
+          "body": [
+            "Switch to View → Outline to show only the heading levels, so you can review and edit the structure of the document.",
+            "You can promote or demote headings and move a heading up or down together with its text. It is handy for drafting the \"skeleton\" of a long report or manual first.",
+            "Levels set in Outline view are linked to heading styles."
+          ],
+          "points": [
+            "Writing the headings first and the body later keeps even long documents logically organized"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Shift + ← / →",
+              "Promote/demote a heading"
+            ],
+            [
+              "Alt + Shift + ↑ / ↓",
+              "Move a paragraph up/down"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "table-calc",
+          "title": "Calculating in Word tables",
+          "body": [
+            "Word tables can do simple calculations. Select the cell for the result and choose Table Layout → Formula.",
+            "=SUM(ABOVE) totals the cells above, and =SUM(LEFT) totals the cells to the left.",
+            "The result is a field, so after changing numbers, select the result and press F9 to update it."
+          ],
+          "points": [
+            "For serious calculations or tables whose numbers change often, it's safer to build them in Excel and paste them in"
+          ],
+          "shortcuts": [
+            [
+              "F9",
+              "Update the result (field)"
+            ]
+          ],
+          "figures": []
+        },
+        {
+          "id": "vertical",
+          "title": "Vertical text, ruby (furigana) and enclosed characters",
+          "body": [
+            "Layout → Text Direction makes the document vertical (a traditional Japanese layout). In vertical text, half-width numbers may lie sideways, so use Horizontal in Vertical (縦中横) to set two-digit numbers side by side.",
+            "Home → Phonetic Guide (ruby) adds furigana readings above kanji. Use it for personal and place names that are easy to misread.",
+            "Enclose Characters puts a character inside a circle or square, like ㊙."
+          ],
+          "points": [
+            "You may need these for vertical invitations or documents for ceremonies"
+          ],
+          "shortcuts": [],
+          "figures": []
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the extension when saving as a Word template?",
+          "choices": [
+            ".docx",
+            ".dotx",
+            ".docm",
+            ".pdf"
+          ],
+          "answer": 1,
+          "explanation": "Templates are .dotx (macro-enabled templates are .dotm)."
+        },
+        {
+          "q": "Which format do you use to save a Word document containing macros?",
+          "choices": [
+            ".docx",
+            ".docm",
+            ".txt",
+            ".rtf"
+          ],
+          "answer": 1,
+          "explanation": "Macros are not saved in .docx. Save as a macro-enabled document (.docm)."
+        },
+        {
+          "q": "Which key toggles between showing field codes and field results?",
+          "choices": [
+            "F9",
+            "Alt + F9",
+            "F12",
+            "Ctrl + F9"
+          ],
+          "answer": 1,
+          "explanation": "Alt + F9 toggles; F9 updates fields (Ctrl + F9 inserts an empty field)."
+        },
+        {
+          "q": "How do you check the differences between an original and a version edited without Track Changes?",
+          "choices": [
+            "Compare on the Review tab",
+            "Find and Replace",
+            "Print Preview",
+            "Navigation Pane"
+          ],
+          "answer": 0,
+          "explanation": "Compare shows the differences between two documents as tracked changes."
+        },
+        {
+          "q": "You want automatic numbering like \"Figure 1\", \"Figure 2\" that updates when figures are added. Which feature?",
+          "choices": [
+            "Numbering",
+            "Insert Caption",
+            "Footnotes",
+            "Header"
+          ],
+          "answer": 1,
+          "explanation": "Insert Caption on the References tab adds automatic sequential numbers."
+        },
+        {
+          "q": "A Word file attached to an email from an unknown sender asks you to Enable Content (macros). What should you do?",
+          "choices": [
+            "Enable it right away",
+            "Don't enable it; check with the sender or follow company rules",
+            "Set a password",
+            "Save as PDF and then enable it"
+          ],
+          "answer": 1,
+          "explanation": "Macros can be a route for viruses. The rule is never to enable macros in suspicious files."
+        },
+        {
+          "q": "What is the difference between footnotes and endnotes?",
+          "choices": [
+            "Footnotes appear at the bottom of each page; endnotes at the end of the document (or section)",
+            "Footnotes are images; endnotes are tables",
+            "Footnotes are not printed",
+            "There is no difference"
+          ],
+          "answer": 0,
+          "explanation": "Footnotes appear at the bottom of the page; endnotes are collected at the end of the document."
+        },
+        {
+          "q": "What is an advantage of cross-references?",
+          "choices": [
+            "In-text references such as \"see Figure 3\" follow changes to figure and table numbers",
+            "The document is saved automatically",
+            "Characters can be counted",
+            "Macros can be run"
+          ],
+          "answer": 0,
+          "explanation": "A cross-reference is a field that refers to a caption or heading and follows number changes when updated."
+        },
+        {
+          "q": "What can Restrict Editing do?",
+          "choices": [
+            "Prevent editing outside specified parts",
+            "Prevent the document from being opened",
+            "Translate the document automatically",
+            "Change all fonts at once"
+          ],
+          "answer": 0,
+          "explanation": "Restrict Editing can block formatting changes or allow editing only in certain areas. Preventing opening is done by encrypting with a password."
+        },
+        {
+          "q": "What is the correct way to set a password to open a document?",
+          "choices": [
+            "File → Info → Protect Document → Encrypt with Password",
+            "Home → Font → Password",
+            "Insert → Password",
+            "View → Ruler → Protect"
+          ],
+          "answer": 0,
+          "explanation": "Choose encryption from Protect Document and set a password."
+        },
+        {
+          "q": "What happens when you double-click a template (.dotx) to open it?",
+          "choices": [
+            "A new document based on the template opens; the template itself is unchanged",
+            "The template itself is edited",
+            "It is converted to PDF",
+            "An error occurs"
+          ],
+          "answer": 0,
+          "explanation": "A template creates a new document, so there's no risk of accidentally overwriting the original."
+        },
+        {
+          "q": "The date on an invoice changes to today's date every time it's opened. What is the likely cause?",
+          "choices": [
+            "Update automatically is on for the date field",
+            "The font",
+            "Page Setup",
+            "Spelling check"
+          ],
+          "answer": 0,
+          "explanation": "If Update automatically was checked when inserting Date and Time, the date updates each time. Uncheck it to keep the date fixed."
+        },
+        {
+          "q": "Which shortcut opens the VBA editor in Word?",
+          "choices": [
+            "Alt + F11",
+            "Alt + F9",
+            "Ctrl + F11",
+            "Shift + F11"
+          ],
+          "answer": 0,
+          "explanation": "Alt + F11 opens the VBA editor (VBE). Alt + F9 toggles field codes."
+        },
+        {
+          "q": "What does the Index feature do?",
+          "choices": [
+            "Automatically creates a list of key terms and the pages they appear on",
+            "Automatically creates a list of headings",
+            "Creates a list of changes",
+            "Merges recipient names"
+          ],
+          "answer": 0,
+          "explanation": "An index lists marked entries with page numbers and is used in manuals and similar documents. A list of headings is a table of contents."
+        },
+        {
+          "q": "Which view shows only heading levels, making it easy to review and rearrange the document structure?",
+          "choices": [
+            "Outline view",
+            "Print Layout",
+            "Read Mode",
+            "Web Layout"
+          ],
+          "answer": 0,
+          "explanation": "In Outline view you can easily change heading levels and move headings together with their text."
+        },
+        {
+          "q": "Which formula in a Word table totals the numbers above?",
+          "choices": [
+            "=SUM(ABOVE)",
+            "=SUM(LEFT)",
+            "=SUM(A1:A5)",
+            "=TOTAL(UP)"
+          ],
+          "answer": 0,
+          "explanation": "ABOVE means the cells above; LEFT, RIGHT and BELOW mean the cells to the left, right and below."
+        },
+        {
+          "q": "In vertical text, which feature sets the two-digit number \"12\" side by side so it's easier to read?",
+          "choices": [
+            "Horizontal in Vertical (縦中横)",
+            "Phonetic Guide (ruby)",
+            "Distributed alignment",
+            "Enclose Characters"
+          ],
+          "answer": 0,
+          "explanation": "Horizontal in Vertical displays numbers and similar characters horizontally within vertical text."
+        }
+      ]
+    }
+  ]
+}

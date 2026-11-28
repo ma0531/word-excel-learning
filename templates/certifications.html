@@ -1,28 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Word・Excel関連の資格一覧{% endblock %}
+{% block title %}{{ t('cert_title') }}{% endblock %}
 {% block content %}
-<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › 資格一覧</nav>
-<h1 class="page-title">Word・Excel関連の資格一覧</h1>
-<p class="lead">スキルを客観的に証明できる資格を比較できます。資格名を選ぶと詳細が表示されます。</p>
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › {{ t('cert_crumb') }}</nav>
+<h1 class="page-title">{{ t('cert_title') }}</h1>
+<p class="lead">{{ t('cert_lead') }}</p>
 <p class="notice">{{ data.note }}</p>
 
 <div class="table-wrap">
 <table class="cert-table">
   <thead>
-    <tr><th>資格名</th><th>対象</th><th>レベル・級</th><th>難易度</th><th>こんな人におすすめ</th></tr>
+    <tr><th>{{ t('cert_col_name') }}</th><th>{{ t('cert_col_target') }}</th><th>{{ t('cert_col_levels') }}</th><th>{{ t('cert_col_difficulty') }}</th><th>{{ t('cert_col_for') }}</th></tr>
   </thead>
   <tbody>
     {% for c in data["items"] %}
     <tr>
-      <td><a href="{{ url_for('certification_detail', cert_id=c.id) }}">{{ c.name }}</a></td>
-      <td>{{ c.target | join('、') }}</td>
+      <td><a href="{{ lurl('certification_detail', cert_id=c.id) }}">{{ c.name }}</a></td>
+      <td>{{ c.target | join(t('list_sep')) }}</td>
       <td>{{ c.levels }}</td>
-      <td class="stars" aria-label="難易度{{ c.difficulty }}">{{ '★' * c.difficulty }}{{ '☆' * (5 - c.difficulty) }}</td>
+      <td class="stars" aria-label="{{ t('cert_col_difficulty') }} {{ c.difficulty }}">{{ '★' * c.difficulty }}{{ '☆' * (5 - c.difficulty) }}</td>
       <td>{{ c.recommended_for }}</td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
 </div>
-<p class="meta">難易度は、本サイトでの学習目安として相対的に付けたものです。</p>
+<p class="meta">{{ t('cert_difficulty_note') }}</p>
 {% endblock %}
