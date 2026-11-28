@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.4 滅多に使わないが覚えておくとよい知識 | Word、Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word、Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">資格</a>
+          <a href="../../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../../en/excel/level/4/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a> › <a href="../../index.html">Excel</a> › Lv.4</nav>
+<div class="level-head">
+  <span class="lv-badge lv-4">Lv.4</span>
+  <h1 class="page-title">滅多に使わないが覚えておくとよい知識</h1>
+</div>
+<p class="lead">知っていると作業時間を大きく減らせる、応用・自動化の機能です。</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#index-match">INDEX関数とMATCH関数</a></li>
+      
+      <li><a href="#spill">スピルと動的配列関数（FILTER・UNIQUE・SORT）</a></li>
+      
+      <li><a href="#what-if">ゴールシーク・What-If分析</a></li>
+      
+      <li><a href="#protect">シートとブックの保護</a></li>
+      
+      <li><a href="#power-query">Power Query でデータを取り込み・整形する</a></li>
+      
+      <li><a href="#macro">マクロとVBA</a></li>
+      
+      <li><a href="#name">名前の定義</a></li>
+      
+      <li><a href="#3d-sum">複数シートをまとめて集計（3D参照）</a></li>
+      
+      <li><a href="#let-lambda">LET関数・LAMBDA関数</a></li>
+      
+      <li><a href="#links">ハイパーリンクと外部参照の注意点</a></li>
+      
+      <li><a href="#indirect">INDIRECT関数</a></li>
+      
+      <li><a href="#switch-choose">SWITCH関数・CHOOSE関数</a></li>
+      
+      <li><a href="#sortby-sequence">SORTBY・SEQUENCE関数</a></li>
+      
+      <li><a href="#data-table">データテーブル（What-If分析）</a></li>
+      
+      <li><a href="#forecast">予測シートとFORECAST関数</a></li>
+      
+      <li><a href="#power-pivot">Power Pivotとデータモデル</a></li>
+      
+      <li><a href="#vba-basics">VBAの基本構文</a></li>
+      
+      <li><a href="#macro-button">マクロをボタンに登録・個人用マクロブック</a></li>
+      
+      <li><a href="#textjoin-split">TEXTJOIN・TEXTSPLIT関数</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-4" data-total="19"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="index-match">
+      <h2><span class="lesson-no">1</span>INDEX関数とMATCH関数</h2>
+      <p>MATCH関数は、検索値が範囲の何番目にあるかを返します。=MATCH(検索値, 範囲, 0)（0は完全一致）</p><p>INDEX関数は、範囲の中の指定した行・列の位置にある値を返します。=INDEX(範囲, 行番号, 列番号)</p><p>組み合わせると、=INDEX(C2:C100, MATCH(F1, A2:A100, 0)) のように、VLOOKUPでは難しい「検索列より左の値を取り出す」検索ができます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=INDEX(A2:A4,MATCH(E2,C2:C4,0))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">商品コード</td><td class="th">商品名</td><td class="th">単価</td><td class="th"></td><td class="th">単価</td><td class="th">商品コード</td></tr>
+        
+        <tr><th>2</th><td class="">A001</td><td class="">ボールペン</td><td class="num sel">120</td><td class=""></td><td class="num">250</td><td class="active">A002</td></tr>
+        
+        <tr><th>3</th><td class="hl">A002</td><td class="">ノート</td><td class="num sel hl">250</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">A003</td><td class="">ファイル</td><td class="num sel">180</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>MATCH で 250 が C列の2番目と分かり、INDEX で A列の2番目「A002」を取り出す（VLOOKUPではできない左方向の検索）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>XLOOKUPが使えない古いバージョンのExcelでも使えるため、他人が作ったファイルで見かけることが多い</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-index-match"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="spill">
+      <h2><span class="lesson-no">2</span>スピルと動的配列関数（FILTER・UNIQUE・SORT）</h2>
+      <p>Microsoft 365 や Excel 2021 以降では、1つのセルに入れた数式の結果が、隣接するセルに自動で広がって表示されます。これを「スピル」と呼びます。</p><p>UNIQUE関数は重複を除いた一覧、SORT関数は並べ替えた結果、FILTER関数は条件に合う行だけを抽出した結果を返します。</p><p>例：=FILTER(A2:D100, B2:B100=&#34;東京&#34;) … 東京の行だけを抽出</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=UNIQUE(A2:A6)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">支店</td><td class="th"></td><td class="th">支店一覧</td></tr>
+        
+        <tr><th>2</th><td class="">東京</td><td class=""></td><td class="sel active">東京</td></tr>
+        
+        <tr><th>3</th><td class="">大阪</td><td class=""></td><td class="sel">大阪</td></tr>
+        
+        <tr><th>4</th><td class="">東京</td><td class=""></td><td class="sel">名古屋</td></tr>
+        
+        <tr><th>5</th><td class="">名古屋</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>6</th><td class="">大阪</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>C2 に数式を1つ入れるだけで、結果が C2:C4 に自動で広がる（スピル）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>スピルする範囲に別のデータがあると #SPILL! エラーになる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-spill"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="what-if">
+      <h2><span class="lesson-no">3</span>ゴールシーク・What-If分析</h2>
+      <p>「データ」タブ →「What-If 分析」→「ゴールシーク」で、数式の結果を目標値にするために、元の値をいくつにすればよいかを逆算できます。</p><p>例：「利益を100万円にするには、販売数がいくつ必要か」を求められます。</p><p>複数の条件を組み合わせて最適な値を探すには、アドインの「ソルバー」を使います。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>予算作成や目標設定の資料作りで「逆算」が必要なときに便利</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-what-if"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="protect">
+      <h2><span class="lesson-no">4</span>シートとブックの保護</h2>
+      <p>「校閲」タブ →「シートの保護」で、数式などを誤って消されないように編集を禁止できます。</p><p>入力欄だけを編集可能にしたい場合は、先にそのセルの「セルの書式設定」→「保護」で「ロック」のチェックを外してから、シートを保護します。</p><p>「ブックの保護」では、シートの追加・削除・名前の変更などのシート構成を保護できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>テンプレートとして配る集計表は、数式セルを保護しておくと壊されにくい</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-protect"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="power-query">
+      <h2><span class="lesson-no">5</span>Power Query でデータを取り込み・整形する</h2>
+      <p>Power Query は「データ」タブ →「データの取得と変換」にある機能で、CSVファイルやフォルダー内の複数ファイル、Webなどからデータを取り込み、整形できます。</p><p>不要な列の削除、空白の除去、列の分割、複数ファイルの結合などの手順が記録され、次回からは「更新」だけで同じ処理を再実行できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>毎月同じ形式のCSVを加工しているなら、Power Query化でその作業が「更新」ボタン1つになる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-power-query"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="macro">
+      <h2><span class="lesson-no">6</span>マクロとVBA</h2>
+      <p>マクロは、一連の操作を記録し、ボタン1つで再実行できる機能です。「表示」タブ →「マクロ」→「マクロの記録」で操作を記録できます。</p><p>記録されたマクロの中身は VBA（Visual Basic for Applications）というプログラミング言語で書かれており、VBEエディター（Alt + F11）で編集できます。</p><p>マクロを含むブックは「Excel マクロ有効ブック（*.xlsm）」で保存します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>出所の分からないファイルのマクロは有効にしない</li><li>「開発」タブは「ファイル」→「オプション」→「リボンのユーザー設定」で表示できる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F8</kbd></td><td>マクロの一覧</td></tr>
+          
+          <tr><td><kbd>Alt + F11</kbd></td><td>VBE（VBAエディター）を開く</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-macro"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="name">
+      <h2><span class="lesson-no">7</span>名前の定義</h2>
+      <p>セルや範囲に「税率」「商品一覧」などの名前を付けると、数式の中でセル番地の代わりに名前を使えます。例：=B2*税率</p><p>名前ボックスに名前を入力して Enter、または「数式」タブ →「名前の定義」で設定します。名前を付けたセルは自動的に絶対参照として扱われます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>数式の意味が読みやすくなり、他の人への引き継ぎもしやすくなる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + F3</kbd></td><td>名前の管理</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-name"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="3d-sum">
+      <h2><span class="lesson-no">8</span>複数シートをまとめて集計（3D参照）</h2>
+      <p>「4月」「5月」「6月」のように同じ形式のシートが並んでいるとき、=SUM(&#39;4月:6月&#39;!B2) と書くと、3つのシートの B2 をまとめて合計できます。これを「3D参照」と呼びます。</p><p>SUM関数を入力中に、最初のシート見出しをクリックし、Shift を押しながら最後のシート見出しをクリックして、セルを選ぶと入力できます。</p><p>形式がバラバラな表をまとめるときは、「データ」タブの「統合」機能を使うと、項目名をもとに集計できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>3D参照は、シートの並び順の間にあるシートがすべて対象になる。途中に関係ないシートを置かないこと</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-3d-sum"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="let-lambda">
+      <h2><span class="lesson-no">9</span>LET関数・LAMBDA関数</h2>
+      <p>LET関数は、数式の中で途中の計算結果に名前を付けて再利用できる関数です（Microsoft 365・Excel 2021 以降）。</p><p>例：=LET(税抜, B2*C2, 税抜*1.1) … 「税抜」という名前で途中の計算結果を使い回せるため、長い数式が読みやすくなります。</p><p>LAMBDA関数（Microsoft 365）を「名前の定義」と組み合わせると、自分専用の関数を作れます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>同じ計算を数式の中で何度も書いているなら、LET で整理できる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-let-lambda"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="links">
+      <h2><span class="lesson-no">10</span>ハイパーリンクと外部参照の注意点</h2>
+      <p>「挿入」タブ →「リンク」（Ctrl + K）で、Webページや他のファイル、同じブック内のシートへのリンクを作れます。目次シートを作るときに便利です。</p><p>他のブックのセルを参照する数式（外部参照）は、参照先のファイルを移動・名前変更するとリンクが切れてしまいます。</p><p>「データ」タブ →「リンクの編集」（ブックのリンク）で、外部参照の一覧の確認、参照先の変更、リンクの解除ができます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ファイルを開いたときに「リンクの更新」のメッセージが出たら、外部参照があるサイン</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + K</kbd></td><td>ハイパーリンクの挿入</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-links"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="indirect">
+      <h2><span class="lesson-no">11</span>INDIRECT関数</h2>
+      <p>INDIRECT関数は、文字列で指定したセル番地やシート名を、実際の参照に変換します。例：A1 に「4月」と入力し、=INDIRECT(A1&amp;&#34;!B2&#34;) とすると、「4月」シートの B2 を参照できます。</p><p>入力規則のリストと組み合わせると、「大分類を選ぶと小分類の選択肢が変わる」連動ドロップダウンリストを作れます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>INDIRECTは参照先の変更に追従しにくく、計算も重くなりがち。使いすぎに注意</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-indirect"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="switch-choose">
+      <h2><span class="lesson-no">12</span>SWITCH関数・CHOOSE関数</h2>
+      <p>SWITCH関数（Excel 2019 以降）は、値に応じて結果を切り替えます。例：=SWITCH(A2,1,&#34;S&#34;,2,&#34;M&#34;,3,&#34;L&#34;,&#34;不明&#34;) は、1なら S、2なら M…となります。</p><p>CHOOSE関数は、番号に応じてリストの中から値を選びます。例：=CHOOSE(WEEKDAY(A2),&#34;日&#34;,&#34;月&#34;,&#34;火&#34;,&#34;水&#34;,&#34;木&#34;,&#34;金&#34;,&#34;土&#34;)</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>IFを何重にも入れ子にする前に、SWITCHやIFSで書けないか考える</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-switch-choose"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="sortby-sequence">
+      <h2><span class="lesson-no">13</span>SORTBY・SEQUENCE関数</h2>
+      <p>SORTBY関数は、別の列の値を基準に並べ替えた結果を返します。例：=SORTBY(A2:A10,B2:B10,-1) で、売上の大きい順に支店名を並べられます。元の表は変わりません。</p><p>SEQUENCE関数は連続番号を作ります。=SEQUENCE(10) で 1〜10 の番号が縦にスピルします。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>元データを並べ替えずに「ランキング表」を作れる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-sortby-sequence"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="data-table">
+      <h2><span class="lesson-no">14</span>データテーブル（What-If分析）</h2>
+      <p>「データ」タブ →「What-If 分析」→「データ テーブル」で、1つまたは2つの値を変えたときの計算結果を一覧表にできます。</p><p>例えば、単価と販売数を縦横に並べて、それぞれの組み合わせの利益を一度に計算できます。ローンの金利と返済期間の組み合わせの比較にも使えます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ゴールシークは「答えから1つの値を逆算」、データテーブルは「複数のパターンを一覧比較」</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-data-table"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="forecast">
+      <h2><span class="lesson-no">15</span>予測シートとFORECAST関数</h2>
+      <p>日付と実績値の表を選択して「データ」タブ →「予測シート」を使うと、過去の傾向から将来の値を予測したグラフと表が自動で作られます。</p><p>FORECAST.LINEAR関数は、過去のデータから直線の傾向で将来の値を求めます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>予測はあくまで過去の傾向の延長。説明するときは前提条件も添える</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-forecast"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="power-pivot">
+      <h2><span class="lesson-no">16</span>Power Pivotとデータモデル</h2>
+      <p>Power Pivot を使うと、複数の表を「リレーションシップ」で結び付けて、VLOOKUP を使わずに1つのピボットテーブルで集計できます。</p><p>数百万行のような、通常のシートでは扱いにくい大量のデータも高速に集計できます。DAX という数式言語で独自の集計方法（メジャー）も作れます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「売上明細」と「商品マスタ」のように、明細とマスタを分けて管理する考え方が身に付く</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-power-pivot"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="vba-basics">
+      <h2><span class="lesson-no">17</span>VBAの基本構文</h2>
+      <p>VBA のプログラムは「Sub マクロ名() 〜 End Sub」の中に書きます。Range(&#34;A1&#34;).Value = &#34;こんにちは&#34; と書くと、A1 セルに文字が入力されます。</p><p>For 〜 Next で処理を繰り返し、If 〜 Then 〜 End If で条件分岐します。この3つ（セル操作・繰り返し・条件分岐）で多くの定型作業を自動化できます。</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">Sub 連番を入れる()</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">Dim i As Long</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">For i = 1 To 10</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:4em;">
+      <span class="pl-text">Cells(i, 1).Value = i</span><span class="pl-note">A1〜A10 に 1〜10</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">Next i</span>
+    </div>
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">End Sub</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>A列に1〜10の連番を入力するマクロ</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>まず「マクロの記録」でコードを作り、それを読んで直すのが上達の近道</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-vba-basics"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="macro-button">
+      <h2><span class="lesson-no">18</span>マクロをボタンに登録・個人用マクロブック</h2>
+      <p>「挿入」タブ →「図形」で作った図形を右クリック →「マクロの登録」を選ぶと、図形をクリックするだけでマクロを実行できます。マクロを知らない人でも使いやすくなります。</p><p>マクロの記録で保存先を「個人用マクロブック」にすると、どのブックを開いていてもそのマクロを使えます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ボタンの文字は「集計を実行」のように、押すと何が起きるかが分かる言葉にする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-macro-button"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="textjoin-split">
+      <h2><span class="lesson-no">19</span>TEXTJOIN・TEXTSPLIT関数</h2>
+      <p>TEXTJOIN関数（Excel 2019 以降）は、範囲の文字列を区切り文字を入れて連結します。例：=TEXTJOIN(&#34;、&#34;,TRUE,A2:A6) で、空白を除いて「東京、大阪、名古屋」のようにつなげられます。</p><p>TEXTSPLIT関数（Microsoft 365）は逆に、区切り文字で文字列を複数のセルに分割します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=TEXTJOIN(&#34;、&#34;,TRUE,A2:A5)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">支店</td><td class="th"></td><td class="th">一覧</td></tr>
+        
+        <tr><th>2</th><td class="sel">東京</td><td class=""></td><td class="active">東京、大阪、名古屋</td></tr>
+        
+        <tr><th>3</th><td class="sel">大阪</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="sel"></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="sel">名古屋</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>第2引数を TRUE にすると空白セルは無視される</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「&amp;」で1つずつつなぐより、範囲指定できるTEXTJOINのほうが速くて間違いが少ない</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-textjoin-split"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
+      <a class="btn" href="quiz/index.html">Lv.4 のクイズに挑戦</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

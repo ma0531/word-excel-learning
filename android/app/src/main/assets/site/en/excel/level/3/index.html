@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.3 Valuable Office Skills | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="stylesheet" href="../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">Certifications</a>
+          <a href="../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../excel/level/3/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Excel</a> › Lv.3</nav>
+<div class="level-head">
+  <span class="lv-badge lv-3">Lv.3</span>
+  <h1 class="page-title">Valuable Office Skills</h1>
+</div>
+<p class="lead">Features for analyzing and visualizing large amounts of data and building tables that resist mistakes.</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#pivot">Summarizing with PivotTables</a></li>
+      
+      <li><a href="#conditional">Conditional formatting</a></li>
+      
+      <li><a href="#validation">Data validation (drop-down lists)</a></li>
+      
+      <li><a href="#table">Excel Tables</a></li>
+      
+      <li><a href="#chart">Creating charts</a></li>
+      
+      <li><a href="#functions">Useful functions for work (dates, text, error handling)</a></li>
+      
+      <li><a href="#flash-fill">Reshaping text with Flash Fill</a></li>
+      
+      <li><a href="#csv">Working with CSV files</a></li>
+      
+      <li><a href="#subtotal">Totaling only filtered rows with SUBTOTAL</a></li>
+      
+      <li><a href="#averageifs">AVERAGEIFS, MAXIFS and MINIFS</a></li>
+      
+      <li><a href="#workdays">Business-day calculations (WORKDAY, NETWORKDAYS, WEEKDAY)</a></li>
+      
+      <li><a href="#sumproduct">SUMPRODUCT</a></li>
+      
+      <li><a href="#slicer">Slicers and timelines</a></li>
+      
+      <li><a href="#pivot-group">Grouping in PivotTables and PivotCharts</a></li>
+      
+      <li><a href="#sparkline">Sparklines</a></li>
+      
+      <li><a href="#combo-chart">Combo charts and secondary axes</a></li>
+      
+      <li><a href="#custom-sort">Sorting with custom lists</a></li>
+      
+      <li><a href="#formula-audit">Auditing formulas (trace and show formulas)</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-3" data-total="18"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="pivot">
+      <h2><span class="lesson-no">1</span>Summarizing with PivotTables</h2>
+      <p>A PivotTable summarizes and analyzes large amounts of data using only drag and drop, with no formulas.</p><p>Select a cell in the table and choose Insert → PivotTable. Place fields in the Rows, Columns, Values and Filters areas to build the summary.</p><p>For example, put Branch in Rows, Month in Columns and Sales in Values, and a sales summary by branch and month is ready in an instant.</p><p>After changing the source data, select the PivotTable and click Refresh.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Select a cell in the table</span></li><li><span class="step-no">2</span><span class="step-text">Insert tab → PivotTable</span></li><li><span class="step-no">3</span><span class="step-text">Branch to Rows</span></li><li><span class="step-no">4</span><span class="step-text">Month to Columns</span></li><li><span class="step-no">5</span><span class="step-text">Sales to Values</span></li>
+  </ol>
+  
+  <figcaption>Creating a PivotTable</figcaption>
+</figure>
+
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">A1</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th active">Sum of Sales</td><td class="th">Apr</td><td class="th">May</td><td class="th">Total</td></tr>
+        
+        <tr><th>2</th><td class="">Tokyo</td><td class="num">270</td><td class="num">300</td><td class="num">570</td></tr>
+        
+        <tr><th>3</th><td class="">Osaka</td><td class="num">190</td><td class="num">210</td><td class="num">400</td></tr>
+        
+        <tr><th>4</th><td class="">Total</td><td class="num">460</td><td class="num">510</td><td class="num">970</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The result: a sales summary by branch (rows) × month (columns)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Keep the source data in database form: headings in row 1, one record per row, no blank rows</li><li>You can change how a value field is summarized: Sum, Count, Average and so on</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F5</kbd></td><td>Refresh the PivotTable</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-pivot"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="conditional">
+      <h2><span class="lesson-no">2</span>Conditional formatting</h2>
+      <p>Conditional formatting automatically applies formatting such as color to cells that meet a condition. Set it from Home → Conditional Formatting.</p><p>Besides rules such as Greater Than, Top 10 Items and Duplicate Values, Data Bars, Color Scales and Icon Sets visualize the size of numbers.</p><p>Rules based on formulas allow flexible settings such as &#34;color the whole row red if the deadline is before today&#34;.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">A1</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th active">No.</td><td class="th">Customer code</td><td class="th">Name</td></tr>
+        
+        <tr><th>2</th><td class="num">1</td><td class="">C-101</td><td class="">Yamada</td></tr>
+        
+        <tr><th>3</th><td class="num">2</td><td class="hl">C-205</td><td class="">Sato</td></tr>
+        
+        <tr><th>4</th><td class="num">3</td><td class="">C-118</td><td class="">Suzuki</td></tr>
+        
+        <tr><th>5</th><td class="num">4</td><td class="hl">C-205</td><td class="">Sato</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The Duplicate Values rule automatically colors the repeated customer code</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Useful for reducing errors from visual checks, such as finding duplicates or overdue items</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-conditional"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="validation">
+      <h2><span class="lesson-no">3</span>Data validation (drop-down lists)</h2>
+      <p>Data → Data Validation restricts what can be entered in a cell.</p><p>Choose List to let people pick from a drop-down list. This prevents inconsistent entries (Tokyo / Tokyo-to / tokyo).</p><p>You can also restrict numeric ranges, dates or text length, and show an input message or error message.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Select the input range</span></li><li><span class="step-no">2</span><span class="step-text">Data tab</span></li><li><span class="step-no">3</span><span class="step-text">Data Validation</span></li><li><span class="step-no">4</span><span class="step-text">Allow: List</span></li><li><span class="step-no">5</span><span class="step-text">Source: Tokyo,Osaka,Nagoya</span></li>
+  </ol>
+  
+  <figcaption>Setting up a drop-down list (separate the source values with commas)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Setting validation on tables that several people fill in makes later summaries much easier</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + ↓</kbd></td><td>Open the drop-down list</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-validation"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="table">
+      <h2><span class="lesson-no">4</span>Excel Tables</h2>
+      <p>Select a cell in a range and press Ctrl + T to convert it into a Table.</p><p>Tables automatically get banded formatting and filters, and when you add rows, the table&#39;s range, formatting and formulas extend automatically.</p><p>PivotTables and charts based on a Table follow the data as it grows.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Turn lists that grow every month into Tables so you never have to reset ranges</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + T</kbd></td><td>Create a Table</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-table"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="chart">
+      <h2><span class="lesson-no">5</span>Creating charts</h2>
+      <p>Select the range you want to chart and create one from Insert → Recommended Charts and so on.</p><p>Choosing a chart that fits the purpose is key. Bar/column charts compare amounts, line charts show trends over time, and pie charts or 100% stacked bars show proportions.</p><p>When a chart is selected, the Chart Design and Format tabs appear, letting you add a chart title, axis titles, a legend, data labels and more.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Always include a chart title and units (e.g. ¥10,000s, cases)</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F1</kbd></td><td>Create the default chart from the selection</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-chart"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="functions">
+      <h2><span class="lesson-no">6</span>Useful functions for work (dates, text, error handling)</h2>
+      <p>SUMIFS and COUNTIFS total or count with multiple conditions. Example: =SUMIFS(D:D,B:B,&#34;Tokyo&#34;,C:C,&#34;Apr&#34;)</p><p>TODAY returns today&#39;s date. EDATE gives the date N months later, and EOMONTH the end of the month N months later. DATEDIF calculates age or years of service.</p><p>LEFT, RIGHT and MID extract part of a text string, and the &amp; operator or CONCAT joins strings. TEXT converts numbers and dates into text in a specified format.</p><p>IFERROR shows an alternative value when a formula returns an error. Example: =IFERROR(VLOOKUP(…),&#34;Not found&#34;)</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>IFERROR hides errors, so be careful not to hide errors you should actually fix</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + ;</kbd></td><td>Enter today&#39;s date (fixed value)</td></tr>
+          
+          <tr><td><kbd>Ctrl + :</kbd></td><td>Enter the current time (fixed value)</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-functions"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="flash-fill">
+      <h2><span class="lesson-no">7</span>Reshaping text with Flash Fill</h2>
+      <p>Flash Fill reads a pattern from your example and fills in the remaining cells automatically (Excel 2013 and later).</p><p>For example, next to a column of &#34;Taro Yamada&#34;, type just &#34;Yamada&#34; once and press Ctrl + E: the surnames are filled into the remaining rows automatically.</p><p>Without any functions, you can split names, extract the part of an email address before @, standardize phone number formats and more.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B3</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Name</td><td class="th">Surname</td></tr>
+        
+        <tr><th>2</th><td class="">Taro Yamada</td><td class="">Yamada</td></tr>
+        
+        <tr><th>3</th><td class="">Hanako Sato</td><td class="sel active">Sato</td></tr>
+        
+        <tr><th>4</th><td class="">Ichiro Suzuki</td><td class="sel">Suzuki</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Type &#34;Yamada&#34; in B2 and press Ctrl + E: B3:B4 are filled in automatically</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>The results are values, not formulas, so they don&#39;t update automatically if the source data changes</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + E</kbd></td><td>Flash Fill</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-flash-fill"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="csv">
+      <h2><span class="lesson-no">8</span>Working with CSV files</h2>
+      <p>CSV is a text file format with data separated by commas. It is often used for exporting data from business systems.</p><p>Opening a CSV by double-clicking can trigger automatic conversions: leading zeros disappear (00123 → 123), long numbers turn into scientific notation, date formats change and so on.</p><p>To prevent this, import it with Data → From Text/CSV and set the column&#39;s data type to Text.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Saving as CSV discards formatting, formulas and extra sheets. Save your working file as .xlsx</li><li>If characters are garbled, specify the encoding (UTF-8 / Shift-JIS) when importing</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-csv"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="subtotal">
+      <h2><span class="lesson-no">9</span>Totaling only filtered rows with SUBTOTAL</h2>
+      <p>Even when a filter hides rows, SUM still includes the hidden rows. To total only the visible rows, use SUBTOTAL.</p><p>Syntax: =SUBTOTAL(function_num, range). function_num 9 is sum, 1 is average and 3 is count (COUNTA).</p><p>A Table&#39;s Total Row also uses SUBTOTAL, so it follows the filter.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUBTOTAL(9,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Branch ▼</td><td class="th">Sales</td></tr>
+        
+        <tr><th>2</th><td class="">4/1</td><td class="">Tokyo</td><td class="num">120</td></tr>
+        
+        <tr><th>3</th><td class="">4/2</td><td class="">Tokyo</td><td class="num">150</td></tr>
+        
+        <tr><th>4</th><td class="">4/3</td><td class="">Tokyo</td><td class="num">90</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class="">Visible total</td><td class="num hl active">360</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Filtered to Branch = &#34;Tokyo&#34;. SUBTOTAL totals only the visible rows</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Use SUBTOTAL instead of SUM for the total of any table you filter</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-subtotal"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="averageifs">
+      <h2><span class="lesson-no">10</span>AVERAGEIFS, MAXIFS and MINIFS</h2>
+      <p>AVERAGEIFS averages data that meets several conditions. Syntax: =AVERAGEIFS(average_range, criteria_range1, criteria1, …)</p><p>MAXIFS and MINIFS (Excel 2019 and later) find the largest and smallest values that meet conditions. Example: =MAXIFS(C:C,B:B,&#34;Tokyo&#34;) gives the Tokyo branch&#39;s highest sale.</p><p>Conditions can be comparisons such as &#34;&gt;=100&#34; or wildcards such as &#34;*Store&#34;.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>They take arguments in the same order as SUMIFS and COUNTIFS, so learn them together</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-averageifs"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="workdays">
+      <h2><span class="lesson-no">11</span>Business-day calculations (WORKDAY, NETWORKDAYS, WEEKDAY)</h2>
+      <p>WORKDAY returns the date N business days later, skipping weekends (and holidays you list). Example: =WORKDAY(A2,5,Holidays) gives a due date 5 business days later.</p><p>NETWORKDAYS counts the business days between two dates. WEEKDAY returns the day of the week as a number (Sunday = 1, etc.).</p><p>If your days off aren&#39;t Saturday and Sunday, use WORKDAY.INTL and NETWORKDAYS.INTL.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Keep holidays in a list on a sheet, give it a name and pass it as the argument</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-workdays"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sumproduct">
+      <h2><span class="lesson-no">12</span>SUMPRODUCT</h2>
+      <p>SUMPRODUCT multiplies values in the same positions of several ranges and totals the results. Example: =SUMPRODUCT(B2:B4,C2:C4) calculates the total of price × quantity in one go.</p><p>Combined with conditions, it can also handle complex conditional totals.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:B4,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Price</td><td class="th">Qty</td></tr>
+        
+        <tr><th>2</th><td class="">Apples</td><td class="num sel">150</td><td class="num sel">4</td></tr>
+        
+        <tr><th>3</th><td class="">Oranges</td><td class="num sel">80</td><td class="num sel">10</td></tr>
+        
+        <tr><th>4</th><td class="">Grapes</td><td class="num sel">400</td><td class="num sel">2</td></tr>
+        
+        <tr><th>5</th><td class="">Total</td><td class="num active">2200</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>150×4 + 80×10 + 400×2 = 2,200</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>You get the grand total without a separate Amount column</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-sumproduct"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="slicer">
+      <h2><span class="lesson-no">13</span>Slicers and timelines</h2>
+      <p>Select a PivotTable or Table and choose Insert → Slicer to add a panel of buttons that filter with a click.</p><p>A Timeline is a slicer for dates, filtering periods by year, quarter, month or day.</p><p>Connect one slicer to several PivotTables to filter them all together.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>A basic building block for dashboards that even non-experts can use</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-slicer"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="pivot-group">
+      <h2><span class="lesson-no">14</span>Grouping in PivotTables and PivotCharts</h2>
+      <p>Right-click a date field in a PivotTable → Group to roll daily data up into months, quarters or years. Numbers can be grouped into ranges such as 0–99 and 100–199.</p><p>PivotTable Analyze → PivotChart creates a chart linked to the PivotTable. Rearrange fields and the chart changes too.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Value Field Settings → Show Values As can display shares of total or month-over-month changes</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-pivot-group"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sparkline">
+      <h2><span class="lesson-no">15</span>Sparklines</h2>
+      <p>Sparklines are tiny charts inside a single cell. Choose Line, Column or Win/Loss from Insert → Sparklines.</p><p>Placed next to a table, they show at a glance whether each row&#39;s numbers are rising or falling.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Coloring only the high and low points makes the message clearer</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-sparkline"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="combo-chart">
+      <h2><span class="lesson-no">16</span>Combo charts and secondary axes</h2>
+      <p>To show data with different units or scales in one chart, such as sales (amount) and year-over-year growth (%), use a combo chart.</p><p>Change Chart Type → Combo lets you pick Clustered Column, Line and so on per series; check Secondary Axis for the % series.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>With two axes, always add axis titles so readers know which axis each series uses</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-combo-chart"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="custom-sort">
+      <h2><span class="lesson-no">17</span>Sorting with custom lists</h2>
+      <p>To sort department names or job titles in a fixed order rather than alphabetically, choose Custom List in the Sort dialog&#39;s Order box and register the order, such as &#34;General Affairs, Sales, Manufacturing&#34;.</p><p>Registered lists also work with AutoFill, making it easy to type department names in order.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Register orders you use often (branch order, job title order) to stop sorting by hand</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-custom-sort"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="formula-audit">
+      <h2><span class="lesson-no">18</span>Auditing formulas (trace and show formulas)</h2>
+      <p>Formulas → Trace Precedents draws arrows to the cells a formula refers to; Trace Dependents shows which formulas use the selected cell.</p><p>Ctrl + ` shows formulas instead of results across the sheet (Ctrl + Shift + @ on Japanese keyboards). Press again to switch back.</p><p>Evaluate Formula steps through a calculation so you can see where the result goes wrong.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>When you inherit someone else&#39;s workbook, start by showing formulas to see how it works</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + `</kbd></td><td>Show/hide formulas</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-formula-audit"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you finish studying, check your understanding with the quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the Lv.3 quiz</a>
+      
+      <a class="btn btn-outline" href="../4/index.html">Next level</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../static/js/progress.js"></script>
+  
+</body>
+</html>

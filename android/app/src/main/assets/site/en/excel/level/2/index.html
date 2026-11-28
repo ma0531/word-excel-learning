@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.2 Common Office Skills | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="stylesheet" href="../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">Certifications</a>
+          <a href="../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../excel/level/2/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Excel</a> › Lv.2</nav>
+<div class="level-head">
+  <span class="lv-badge lv-2">Lv.2</span>
+  <h1 class="page-title">Common Office Skills</h1>
+</div>
+<p class="lead">Building, searching and printing summary tables and lists correctly: the core of daily office work.</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#reference">Relative and absolute references</a></li>
+      
+      <li><a href="#if">Changing results by condition with IF</a></li>
+      
+      <li><a href="#count">COUNT functions and SUMIF</a></li>
+      
+      <li><a href="#sort-filter">Sort and Filter</a></li>
+      
+      <li><a href="#lookup">VLOOKUP and XLOOKUP</a></li>
+      
+      <li><a href="#round">Handling fractions with the ROUND functions</a></li>
+      
+      <li><a href="#print-setup">Print settings and Freeze Panes</a></li>
+      
+      <li><a href="#paste-special">Paste Special (pasting values, etc.)</a></li>
+      
+      <li><a href="#date-time">How dates and times work</a></li>
+      
+      <li><a href="#jump">Selecting all blank cells with Go To Special</a></li>
+      
+      <li><a href="#custom-format">Custom number formats</a></li>
+      
+      <li><a href="#rank">Ranking with RANK.EQ</a></li>
+      
+      <li><a href="#date-parts">Functions that split and build dates</a></li>
+      
+      <li><a href="#text-clean">Cleaning text (TRIM, SUBSTITUTE, ASC)</a></li>
+      
+      <li><a href="#remove-duplicates">Remove Duplicates</a></li>
+      
+      <li><a href="#text-to-columns">Splitting columns with Text to Columns</a></li>
+      
+      <li><a href="#excel-header-footer">Headers, footers and page numbers in Excel</a></li>
+      
+      <li><a href="#excel-pdf">Saving Excel as PDF</a></li>
+      
+      <li><a href="#hide-group">Hiding and grouping rows and columns</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-2" data-total="19"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="reference">
+      <h2><span class="lesson-no">1</span>Relative and absolute references</h2>
+      <p>When you copy a formula, the cell addresses it refers to shift automatically. This is a relative reference (e.g. =B2*C2 copied down becomes =B3*C3).</p><p>To always refer to the same cell, such as a tax rate, add &#34;$&#34; to make an absolute reference (e.g. =B2*$F$1).</p><p>Press F4 right after typing a cell address to cycle $F$1 → F$1 → $F1 → F1. Fixing only one part, as in F$1, is a mixed reference.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D3</span><span class="xl-fx">fx</span><span class="xl-formula">=B3*C3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Price</td><td class="th">Qty</td><td class="th">Amount</td></tr>
+        
+        <tr><th>2</th><td class="">Apples</td><td class="num">150</td><td class="num">4</td><td class="num">600</td></tr>
+        
+        <tr><th>3</th><td class="">Oranges</td><td class="num sel">80</td><td class="num sel">10</td><td class="num active">800</td></tr>
+        
+        <tr><th>4</th><td class="">Grapes</td><td class="num">400</td><td class="num">2</td><td class="num">800</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Relative reference: copying =B2*C2 from D2 down shifts it to =B3*C3 in D3</figcaption>
+</figure>
+
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C3</span><span class="xl-fx">fx</span><span class="xl-formula">=B3*(1+$E$2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Net</td><td class="th">Gross</td><td class="th"></td><td class="th">Tax rate</td></tr>
+        
+        <tr><th>2</th><td class="">A</td><td class="num">1000</td><td class="num">1100</td><td class=""></td><td class="num hl">0.1</td></tr>
+        
+        <tr><th>3</th><td class="">B</td><td class="num">2000</td><td class="num active">2200</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Absolute reference: making the tax-rate cell $E$2 keeps it pointing to E2 when copied</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If copied formulas give odd results or errors, first suspect a missing absolute reference</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F4</kbd></td><td>Cycle the reference type (while entering a formula)</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-reference"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="if">
+      <h2><span class="lesson-no">2</span>Changing results by condition with IF</h2>
+      <p>IF means &#34;if this, then A; otherwise B&#34;. Syntax: =IF(logical_test, value_if_true, value_if_false)</p><p>Example: =IF(C2&gt;=80,&#34;Pass&#34;,&#34;Fail&#34;) … &#34;Pass&#34; if C2 is 80 or more, otherwise &#34;Fail&#34;</p><p>The comparison operators are =, &lt;&gt; (not equal), &gt;, &gt;=, &lt; and &lt;=. Wrap text results in &#34; &#34;.</p><p>Combine with AND to check that all conditions are met, or OR to check that at least one is met.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(B2&gt;=80,&#34;Pass&#34;,&#34;Fail&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Name</td><td class="th">Score</td><td class="th">Result</td></tr>
+        
+        <tr><th>2</th><td class="">Tanaka</td><td class="num">85</td><td class="active">Pass</td></tr>
+        
+        <tr><th>3</th><td class="">Suzuki</td><td class="num">72</td><td class="">Fail</td></tr>
+        
+        <tr><th>4</th><td class="">Takahashi</td><td class="num">80</td><td class="">Pass</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>80 or more is &#34;Pass&#34;, otherwise &#34;Fail&#34;. Exactly 80 passes because the test is &#34;or more&#34;</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>When there are three or more outcomes, IFS (Excel 2019 and later) keeps the formula tidy</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-if"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="count">
+      <h2><span class="lesson-no">3</span>COUNT functions and SUMIF</h2>
+      <p>COUNT counts cells containing numbers, COUNTA counts non-empty cells and COUNTBLANK counts blank cells.</p><p>COUNTIF counts cells that meet a condition. Example: =COUNTIF(B2:B100,&#34;Tokyo&#34;)</p><p>SUMIF totals only the numbers in rows that meet a condition. Syntax: =SUMIF(range, criteria, sum_range)</p><p>Example: =SUMIF(B2:B100,&#34;Tokyo&#34;,D2:D100) … totals only the Tokyo branch&#39;s sales</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIF(B2:B7,&#34;Tokyo&#34;,C2:C7)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Branch</td><td class="th">Sales</td><td class="th"></td><td class="th">Tokyo total</td></tr>
+        
+        <tr><th>2</th><td class="">4/1</td><td class="sel">Tokyo</td><td class="num hl">120</td><td class=""></td><td class="num active">360</td></tr>
+        
+        <tr><th>3</th><td class="">4/1</td><td class="sel">Osaka</td><td class="num">80</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">4/2</td><td class="sel">Tokyo</td><td class="num hl">150</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">4/2</td><td class="sel">Nagoya</td><td class="num">60</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>6</th><td class="">4/3</td><td class="sel">Tokyo</td><td class="num hl">90</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>7</th><td class="">4/3</td><td class="sel">Osaka</td><td class="num">110</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Totals only the sales of rows where column B is &#34;Tokyo&#34; (yellow): 120 + 150 + 90 = 360</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>To count cells containing text too, use COUNTA instead of COUNT</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-count"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sort-filter">
+      <h2><span class="lesson-no">4</span>Sort and Filter</h2>
+      <p>Data → Sort sorts the table by a chosen column in ascending or descending order. You can also use multiple keys (by branch, then by amount descending, etc.).</p><p>Turning on Filter adds ▼ buttons to the headings so you can show only the rows that meet a condition.</p><p>Before sorting, check that the table has no blank rows or columns in the middle. Otherwise only part of the table may be sorted and the data can get scrambled.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Add a &#34;No.&#34; column before sorting so you can always return to the original order</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Shift + L</kbd></td><td>Turn Filter on/off</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-sort-filter"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="lookup">
+      <h2><span class="lesson-no">5</span>VLOOKUP and XLOOKUP</h2>
+      <p>VLOOKUP searches the leftmost column of a table for a value and returns the value from a specified column in the same row. Syntax: =VLOOKUP(lookup_value, table, column_number, match_type)</p><p>Example: =VLOOKUP(A2,Products!$A$2:$C$100,3,FALSE) … gets the price from a product code</p><p>For an exact match, specify FALSE (or 0). If you omit it, Excel uses approximate match, which may return an unintended value.</p><p>Microsoft 365 and Excel 2021 or later have XLOOKUP. Write =XLOOKUP(lookup_value, lookup_array, return_array); it works even if the lookup column isn&#39;t the leftmost one.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=VLOOKUP(E2,$A$2:$C$4,3,FALSE)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Code</td><td class="th">Product</td><td class="th">Price</td><td class="th"></td><td class="th">Order code</td><td class="th">Price</td></tr>
+        
+        <tr><th>2</th><td class="sel">A001</td><td class="sel">Ballpoint pen</td><td class="num sel">120</td><td class=""></td><td class="">A002</td><td class="num active">250</td></tr>
+        
+        <tr><th>3</th><td class="sel hl">A002</td><td class="sel">Notebook</td><td class="num sel hl">250</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="sel">A003</td><td class="sel">File folder</td><td class="num sel">180</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Looks up &#34;A002&#34; from E2 in the leftmost column of the product table and returns the 3rd column (price) from the same row: 250</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Make the table range absolute before copying</li><li>If nothing is found you get #N/A. Combine with IFERROR to tidy the display</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-lookup"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="round">
+      <h2><span class="lesson-no">6</span>Handling fractions with the ROUND functions</h2>
+      <p>ROUND rounds, ROUNDDOWN rounds down and ROUNDUP rounds up. Syntax: =ROUND(number, num_digits)</p><p>num_digits 0 gives a whole number, 1 gives one decimal place, and -1 rounds to the tens (dealing with the ones digit).</p><p>Hiding decimals with a number format still leaves them in the value. That can make totals look off, so round with functions in money calculations.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Sales tax fractions are often rounded down, but check your company&#39;s rules</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-round"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="print-setup">
+      <h2><span class="lesson-no">7</span>Print settings and Freeze Panes</h2>
+      <p>The Page Layout tab sets the print area, orientation and scaling (such as Fit All Columns on One Page).</p><p>Set Print Titles to print the heading row on page 2 and later too.</p><p>View → Page Break Preview lets you adjust page breaks by dragging the blue lines.</p><p>View → Freeze Panes keeps heading rows and columns visible while you scroll.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>For long lists, setting both Print Titles and Freeze Panes makes them easy to read on screen and on paper</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-print-setup"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="paste-special">
+      <h2><span class="lesson-no">8</span>Paste Special (pasting values, etc.)</h2>
+      <p>Copying and pasting a cell with a formula pastes the formula too. To paste only the resulting value, use Paste Special.</p><p>Right-click → the Values icon under Paste Options, or press Ctrl + Alt + V to open Paste Special and choose Values.</p><p>Check Transpose in the same dialog to paste with rows and columns swapped.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Paste summary results you hand to others as values so they don&#39;t break if the source disappears</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Alt + V</kbd></td><td>Paste Special</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-paste-special"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="date-time">
+      <h2><span class="lesson-no">9</span>How dates and times work</h2>
+      <p>Excel stores dates as numbers called serial values. January 1, 1900 is 1, and each day adds 1. That&#39;s why subtracting dates gives the number of days.</p><p>Times are stored as fractions of a day, where one day is 1. 12:00 is 0.5.</p><p>When total working hours exceed 24, the normal format shows &#34;25:00&#34; as &#34;1:00&#34;. Use the number format [h]:mm to display times over 24 hours correctly.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=B2-A2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Start</td><td class="th">End</td><td class="th">Days</td></tr>
+        
+        <tr><th>2</th><td class="">2026/4/1</td><td class="">2026/4/30</td><td class="num active">29</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Dates are numbers, so subtracting them gives the number of days</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If a date shows as a number like &#34;45000&#34;, just change the number format to Date</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + ;</kbd></td><td>Enter today&#39;s date</td></tr>
+          
+          <tr><td><kbd>Ctrl + :</kbd></td><td>Enter the current time</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-date-time"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="jump">
+      <h2><span class="lesson-no">10</span>Selecting all blank cells with Go To Special</h2>
+      <p>Press F5 (or Ctrl + G) to open Go To, then click Special to select cells by condition, such as blanks, formulas or constants.</p><p>For example, select just the blank cells in a table, type &#34;0&#34; and press Ctrl + Enter to fill every blank cell with 0 at once.</p><p>Choose Formulas to select only cells containing formulas, so you can check them or color them.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Also useful for spotting missing entries in large tables</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F5 / Ctrl + G</kbd></td><td>Go To</td></tr>
+          
+          <tr><td><kbd>Ctrl + Enter</kbd></td><td>Enter the same value in all selected cells</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-jump"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="custom-format">
+      <h2><span class="lesson-no">11</span>Custom number formats</h2>
+      <p>Format Cells → Number → Custom lets you create your own formats. The value stays the same; only the appearance changes.</p><p>Examples: #,##0&#34;円&#34; shows 1,500円; 0000 shows 0012; yyyy/mm/dd(aaa) shows 2026/11/28(土) (aaa = Japanese weekday; use ddd for Sat).</p><p>Typing 円 as text breaks calculations, but adding it with a number format keeps the value numeric.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Value entered</td><td class="th">Format</td><td class="th">Display</td></tr>
+        
+        <tr><th>2</th><td class="num">1500</td><td class="">#,##0&#34;円&#34;</td><td class="active">1,500円</td></tr>
+        
+        <tr><th>3</th><td class="num">12</td><td class="">0000</td><td class="">0012</td></tr>
+        
+        <tr><th>4</th><td class="">2026/11/28</td><td class="">yyyy/mm/dd(ddd)</td><td class="">2026/11/28(Sat)</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The same value looks different depending on its number format</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>The golden rule: don&#39;t type units, add them with number formats</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-custom-format"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="rank">
+      <h2><span class="lesson-no">12</span>Ranking with RANK.EQ</h2>
+      <p>RANK.EQ returns the position of a number within a range. Syntax: =RANK.EQ(number, ref, order)</p><p>Order 0 (or omitted) ranks largest first; 1 ranks smallest first. Equal values get the same rank.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=RANK.EQ(B2,$B$2:$B$4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Branch</td><td class="th">Sales</td><td class="th">Rank</td></tr>
+        
+        <tr><th>2</th><td class="">Tokyo</td><td class="num">360</td><td class="num active">1</td></tr>
+        
+        <tr><th>3</th><td class="">Osaka</td><td class="num">190</td><td class="num">3</td></tr>
+        
+        <tr><th>4</th><td class="">Nagoya</td><td class="num">240</td><td class="num">2</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Enter =RANK.EQ(B2,$B$2:$B$4) in C2 and copy down</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Make the range absolute ($) before copying</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-rank"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="date-parts">
+      <h2><span class="lesson-no">13</span>Functions that split and build dates</h2>
+      <p>YEAR, MONTH and DAY extract the year, month and day from a date. For example, =MONTH(A2) gets just the month for monthly summaries.</p><p>DATE builds a date from year, month and day numbers. Example: =DATE(2026,4,1) gives 2026/4/1.</p><p>Combined with TODAY, the first of this month is =DATE(YEAR(TODAY()),MONTH(TODAY()),1).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Dates typed as text like &#34;April&#34; can&#39;t be calculated. Enter real dates and extract parts with functions</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-date-parts"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="text-clean">
+      <h2><span class="lesson-no">14</span>Cleaning text (TRIM, SUBSTITUTE, ASC)</h2>
+      <p>TRIM removes extra spaces (leaving single spaces between words).</p><p>SUBSTITUTE replaces part of a string. Example: =SUBSTITUTE(A2,&#34;-&#34;,&#34;&#34;) removes hyphens from phone numbers.</p><p>ASC converts full-width letters, digits and katakana to half-width, and JIS does the reverse (Japanese Excel).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Most VLOOKUP misses are caused by extra spaces or full/half-width differences</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-text-clean"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="remove-duplicates">
+      <h2><span class="lesson-no">15</span>Remove Duplicates</h2>
+      <p>Data → Remove Duplicates deletes rows with the same values in the columns you specify, keeping only one.</p><p>You choose which columns define a duplicate. Select only Customer Code, for example, and the second and later rows for the same customer are removed.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>It&#39;s hard to undo, so copy the sheet before running it</li><li>To only check without deleting, use the Duplicate Values conditional formatting rule</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-remove-duplicates"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="text-to-columns">
+      <h2><span class="lesson-no">16</span>Splitting columns with Text to Columns</h2>
+      <p>Data → Text to Columns splits text in one cell into several columns at a delimiter such as a comma or space.</p><p>For example, split &#34;Taro Yamada&#34; into two columns, or convert text such as &#34;2026/11/28&#34; into real dates.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Select the column to split</span></li><li><span class="step-no">2</span><span class="step-text">Data tab → Text to Columns</span></li><li><span class="step-no">3</span><span class="step-text">Delimited</span></li><li><span class="step-no">4</span><span class="step-text">Choose the delimiter (space, etc.)</span></li><li><span class="step-no">5</span><span class="step-text">Finish</span></li>
+  </ol>
+  
+  <figcaption>Text to Columns steps</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Data in the destination columns gets overwritten, so make empty columns on the right first</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-text-to-columns"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="excel-header-footer">
+      <h2><span class="lesson-no">17</span>Headers, footers and page numbers in Excel</h2>
+      <p>Switch to View → Page Layout to see header and footer boxes at the top and bottom of each page.</p><p>Buttons on the Header &amp; Footer tab insert automatic items such as Page Number, Number of Pages, Sheet Name and Current Date. &amp;[Page] / &amp;[Pages] shows &#34;1 / 3&#34;.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Always add page numbers and the sheet (or document) name to multi-page printouts</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-excel-header-footer"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="excel-pdf">
+      <h2><span class="lesson-no">18</span>Saving Excel as PDF</h2>
+      <p>Use File → Export → Create PDF/XPS, or choose PDF in Save As, to save as a PDF.</p><p>Options lets you choose whether to publish the selection, the active sheet or the entire workbook.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Fix page breaks in Print Preview first; the PDF follows the same breaks as printing</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-excel-pdf"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="hide-group">
+      <h2><span class="lesson-no">19</span>Hiding and grouping rows and columns</h2>
+      <p>Right-click a row or column header → Hide to temporarily hide working columns. To unhide, select the rows/columns on both sides and choose Unhide.</p><p>Data → Group adds −/+ buttons at the side or top to collapse and expand details with one click. Handy for switching between details and subtotals.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Hidden rows are easy for others to miss; grouping is friendlier in shared tables</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + 9</kbd></td><td>Hide rows</td></tr>
+          
+          <tr><td><kbd>Shift + Alt + →</kbd></td><td>Group</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-2-hide-group"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you finish studying, check your understanding with the quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the Lv.2 quiz</a>
+      
+      <a class="btn btn-outline" href="../3/index.html">Next level</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../static/js/progress.js"></script>
+  
+</body>
+</html>

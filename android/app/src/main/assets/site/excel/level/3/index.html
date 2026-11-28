@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.3 事務職で覚えていた方がよい知識 | Word、Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word、Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">資格</a>
+          <a href="../../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../../en/excel/level/3/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a> › <a href="../../index.html">Excel</a> › Lv.3</nav>
+<div class="level-head">
+  <span class="lv-badge lv-3">Lv.3</span>
+  <h1 class="page-title">事務職で覚えていた方がよい知識</h1>
+</div>
+<p class="lead">大量のデータを分析・可視化し、ミスの起きにくい表を作るための機能です。</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#pivot">ピボットテーブルで集計する</a></li>
+      
+      <li><a href="#conditional">条件付き書式</a></li>
+      
+      <li><a href="#validation">データの入力規則（ドロップダウンリスト）</a></li>
+      
+      <li><a href="#table">テーブル機能</a></li>
+      
+      <li><a href="#chart">グラフの作成</a></li>
+      
+      <li><a href="#functions">実務で役立つ関数（日付・文字列・エラー処理）</a></li>
+      
+      <li><a href="#flash-fill">フラッシュフィルで文字列を整形する</a></li>
+      
+      <li><a href="#csv">CSVファイルの扱い方</a></li>
+      
+      <li><a href="#subtotal">SUBTOTAL関数でフィルター結果だけを集計</a></li>
+      
+      <li><a href="#averageifs">AVERAGEIFS・MAXIFS・MINIFS</a></li>
+      
+      <li><a href="#workdays">営業日の計算（WORKDAY・NETWORKDAYS・WEEKDAY）</a></li>
+      
+      <li><a href="#sumproduct">SUMPRODUCT関数</a></li>
+      
+      <li><a href="#slicer">スライサーとタイムライン</a></li>
+      
+      <li><a href="#pivot-group">ピボットテーブルのグループ化とピボットグラフ</a></li>
+      
+      <li><a href="#sparkline">スパークライン</a></li>
+      
+      <li><a href="#combo-chart">複合グラフと第2軸</a></li>
+      
+      <li><a href="#custom-sort">ユーザー設定リストで並べ替え</a></li>
+      
+      <li><a href="#formula-audit">数式の検証（トレースと数式の表示）</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-3" data-total="18"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="pivot">
+      <h2><span class="lesson-no">1</span>ピボットテーブルで集計する</h2>
+      <p>ピボットテーブルは、大量のデータを、数式を書かずにドラッグ操作だけで集計・分析できる機能です。</p><p>表内のセルを選択し、「挿入」タブ →「ピボットテーブル」で作成します。フィールドを「行」「列」「値」「フィルター」に配置して集計表を作ります。</p><p>例：「行」に支店、「列」に月、「値」に売上を置けば、支店別・月別の売上集計表が一瞬で完成します。</p><p>元のデータを変更したら、ピボットテーブルを選択して「更新」を行います。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">表内のセルを選択</span></li><li><span class="step-no">2</span><span class="step-text">「挿入」タブ →「ピボットテーブル」</span></li><li><span class="step-no">3</span><span class="step-text">「支店」を行へ</span></li><li><span class="step-no">4</span><span class="step-text">「月」を列へ</span></li><li><span class="step-no">5</span><span class="step-text">「売上」を値へ</span></li>
+  </ol>
+  
+  <figcaption>ピボットテーブルの作成手順</figcaption>
+</figure>
+
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">A1</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th active">合計 / 売上</td><td class="th">4月</td><td class="th">5月</td><td class="th">総計</td></tr>
+        
+        <tr><th>2</th><td class="">東京</td><td class="num">270</td><td class="num">300</td><td class="num">570</td></tr>
+        
+        <tr><th>3</th><td class="">大阪</td><td class="num">190</td><td class="num">210</td><td class="num">400</td></tr>
+        
+        <tr><th>4</th><td class="">総計</td><td class="num">460</td><td class="num">510</td><td class="num">970</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>完成イメージ：支店別（行）×月別（列）の売上集計表</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>元データは「1行目が見出し、1件1行、空白行なし」の形にしておく（データベース形式）</li><li>値フィールドの集計方法は、合計・個数・平均などに変更できる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F5</kbd></td><td>ピボットテーブルの更新</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-pivot"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="conditional">
+      <h2><span class="lesson-no">2</span>条件付き書式</h2>
+      <p>条件付き書式は、条件に合うセルに自動で色などの書式を付ける機能です。「ホーム」タブ →「条件付き書式」から設定します。</p><p>「指定の値より大きい」「上位10項目」「重複する値」などのルールのほか、データバー・カラースケール・アイコンセットで数値の大小を視覚化できます。</p><p>数式を使ったルールを作ると、「期限が今日より前の行全体を赤くする」などの柔軟な設定ができます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">A1</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th active">No.</td><td class="th">顧客コード</td><td class="th">氏名</td></tr>
+        
+        <tr><th>2</th><td class="num">1</td><td class="">C-101</td><td class="">山田</td></tr>
+        
+        <tr><th>3</th><td class="num">2</td><td class="hl">C-205</td><td class="">佐藤</td></tr>
+        
+        <tr><th>4</th><td class="num">3</td><td class="">C-118</td><td class="">鈴木</td></tr>
+        
+        <tr><th>5</th><td class="num">4</td><td class="hl">C-205</td><td class="">佐藤</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>「重複する値」のルールで、同じ顧客コードが自動で色付けされる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>重複チェックや期限切れの見落とし防止など、目視チェックのミスを減らすのに役立つ</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-conditional"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="validation">
+      <h2><span class="lesson-no">3</span>データの入力規則（ドロップダウンリスト）</h2>
+      <p>「データ」タブ →「データの入力規則」で、セルに入力できる値を制限できます。</p><p>「リスト」を選ぶと、ドロップダウンリストから選んで入力できるようになります。表記ゆれ（東京／東京都／とうきょう）を防げます。</p><p>数値の範囲や日付、文字数を制限したり、入力時のメッセージやエラーメッセージを表示したりもできます。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">入力するセル範囲を選択</span></li><li><span class="step-no">2</span><span class="step-text">「データ」タブ</span></li><li><span class="step-no">3</span><span class="step-text">「データの入力規則」</span></li><li><span class="step-no">4</span><span class="step-text">入力値の種類を「リスト」</span></li><li><span class="step-no">5</span><span class="step-text">元の値に「東京,大阪,名古屋」</span></li>
+  </ol>
+  
+  <figcaption>ドロップダウンリストの設定手順（元の値はカンマで区切る）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>複数人で入力する表には入力規則を設定しておくと、後の集計が格段に楽になる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + ↓</kbd></td><td>ドロップダウンリストを開く</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-validation"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="table">
+      <h2><span class="lesson-no">4</span>テーブル機能</h2>
+      <p>表内のセルを選択して Ctrl + T を押すと、表を「テーブル」に変換できます。</p><p>テーブルにすると、縞模様の書式やフィルターが自動で設定され、行を追加するとテーブルの範囲・書式・数式も自動で拡張されます。</p><p>テーブルを元にしたピボットテーブルやグラフは、データの追加に自動で追従します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>毎月データが増える一覧表はテーブルにしておくと、範囲の指定し直しが不要になる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + T</kbd></td><td>テーブルの作成</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-table"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="chart">
+      <h2><span class="lesson-no">5</span>グラフの作成</h2>
+      <p>グラフにしたい範囲を選択し、「挿入」タブ →「おすすめグラフ」などから作成します。</p><p>目的に合ったグラフを選ぶことが大切です。量の比較は棒グラフ、時系列の推移は折れ線グラフ、構成比（割合）は円グラフや100%積み上げ棒グラフが向いています。</p><p>グラフを選択すると「グラフのデザイン」「書式」タブが表示され、グラフタイトル、軸ラベル、凡例、データラベルなどを追加できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>グラフタイトルと単位（万円、件など）は必ず入れる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F1</kbd></td><td>選択範囲から既定のグラフを作成</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-chart"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="functions">
+      <h2><span class="lesson-no">6</span>実務で役立つ関数（日付・文字列・エラー処理）</h2>
+      <p>SUMIFS関数・COUNTIFS関数は、複数の条件で合計・件数を求めます。例：=SUMIFS(D:D,B:B,&#34;東京&#34;,C:C,&#34;4月&#34;)</p><p>TODAY関数は今日の日付を返します。EDATE関数は〇か月後の日付、EOMONTH関数は〇か月後の月末を求めます。DATEDIF関数で年齢や勤続年数を計算できます。</p><p>LEFT・RIGHT・MID関数で文字の一部を取り出し、「&amp;」演算子や CONCAT関数で文字列をつなげます。TEXT関数で数値や日付を指定した形式の文字列に変換できます。</p><p>IFERROR関数は、数式がエラーになったときに代わりの値を表示します。例：=IFERROR(VLOOKUP(…),&#34;該当なし&#34;)</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>IFERRORはエラーを隠すので、本当に直すべきエラーまで隠していないか注意する</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + ;</kbd></td><td>今日の日付を入力（固定値）</td></tr>
+          
+          <tr><td><kbd>Ctrl + :</kbd></td><td>現在の時刻を入力（固定値）</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-functions"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="flash-fill">
+      <h2><span class="lesson-no">7</span>フラッシュフィルで文字列を整形する</h2>
+      <p>フラッシュフィルは、入力例からパターンを読み取って、残りのセルを自動で入力する機能です（Excel 2013 以降）。</p><p>例えば「山田 太郎」の列の隣に「山田」と1件だけ入力し、Ctrl + E を押すと、残りの行にも姓だけが自動で入力されます。</p><p>関数を使わずに、姓名の分割、メールアドレスの@より前の取り出し、電話番号の形式統一などができます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B3</span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">氏名</td><td class="th">姓</td></tr>
+        
+        <tr><th>2</th><td class="">山田 太郎</td><td class="">山田</td></tr>
+        
+        <tr><th>3</th><td class="">佐藤 花子</td><td class="sel active">佐藤</td></tr>
+        
+        <tr><th>4</th><td class="">鈴木 一郎</td><td class="sel">鈴木</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>B2 に「山田」と入力して Ctrl + E を押すと、B3:B4 が自動で入力される</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>結果は数式ではなく値なので、元のデータを変えても自動では更新されない</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + E</kbd></td><td>フラッシュフィル</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-flash-fill"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="csv">
+      <h2><span class="lesson-no">8</span>CSVファイルの扱い方</h2>
+      <p>CSV は、データをカンマで区切ったテキスト形式のファイルです。基幹システムからのデータ出力などでよく使われます。</p><p>CSV をダブルクリックで開くと、先頭の0が消える（00123 → 123）、長い数字が指数表示になる、日付の形式が変わる、などの変換が自動で行われることがあります。</p><p>これを防ぐには、「データ」タブ →「テキストまたは CSV から」で取り込み、列のデータ型を「テキスト」に指定します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>CSV で保存すると、書式・数式・複数のシートは保存されない。作業用は .xlsx で保存する</li><li>文字化けする場合は、取り込み時に文字コード（UTF-8 / Shift-JIS）を指定する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-csv"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="subtotal">
+      <h2><span class="lesson-no">9</span>SUBTOTAL関数でフィルター結果だけを集計</h2>
+      <p>フィルターで行を絞り込んでも、SUM関数は非表示の行も含めて合計します。表示されている行だけを集計したいときは SUBTOTAL関数を使います。</p><p>書式：=SUBTOTAL(集計方法, 範囲)。集計方法は 9 が合計、1 が平均、3 が個数（COUNTA）です。</p><p>テーブル機能の「集計行」も SUBTOTAL関数を使っているため、フィルターに連動します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUBTOTAL(9,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">支店 ▼</td><td class="th">売上</td></tr>
+        
+        <tr><th>2</th><td class="">4/1</td><td class="">東京</td><td class="num">120</td></tr>
+        
+        <tr><th>3</th><td class="">4/2</td><td class="">東京</td><td class="num">150</td></tr>
+        
+        <tr><th>4</th><td class="">4/3</td><td class="">東京</td><td class="num">90</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class="">表示中の合計</td><td class="num hl active">360</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>支店を「東京」で絞り込んだ状態。SUBTOTAL は表示中の行だけを合計する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>フィルターを使う表の合計欄は、SUM ではなく SUBTOTAL にしておくと便利</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-subtotal"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="averageifs">
+      <h2><span class="lesson-no">10</span>AVERAGEIFS・MAXIFS・MINIFS</h2>
+      <p>AVERAGEIFS関数は、複数の条件に合うデータの平均を求めます。書式：=AVERAGEIFS(平均範囲, 条件範囲1, 条件1, …)</p><p>MAXIFS・MINIFS関数（Excel 2019 以降）は、条件に合うデータの最大値・最小値を求めます。例：=MAXIFS(C:C,B:B,&#34;東京&#34;) で東京支店の最高売上が分かります。</p><p>条件には「&#34;&gt;=100&#34;」のような比較や、「&#34;*店&#34;」のようなワイルドカードも使えます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>SUMIFS・COUNTIFS と引数の並びが同じなので、まとめて覚える</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-averageifs"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="workdays">
+      <h2><span class="lesson-no">11</span>営業日の計算（WORKDAY・NETWORKDAYS・WEEKDAY）</h2>
+      <p>WORKDAY関数は、土日（と指定した祝日）を除いて「〇営業日後」の日付を求めます。例：=WORKDAY(A2,5,祝日一覧) で5営業日後の納期を計算できます。</p><p>NETWORKDAYS関数は、2つの日付の間の営業日数を求めます。WEEKDAY関数は、日付から曜日を数値（日曜=1 など）で返します。</p><p>土日以外の曜日を休みにしたい場合は、WORKDAY.INTL・NETWORKDAYS.INTL を使います。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>祝日はシートに一覧を作り、名前を付けて引数に指定すると管理しやすい</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-workdays"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="sumproduct">
+      <h2><span class="lesson-no">12</span>SUMPRODUCT関数</h2>
+      <p>SUMPRODUCT関数は、複数の範囲の同じ位置の値を掛け合わせ、その合計を求めます。例：=SUMPRODUCT(B2:B4,C2:C4) で「単価×数量」の合計金額を一度に計算できます。</p><p>条件式と組み合わせると、複雑な条件の集計にも使えます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:B4,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">商品</td><td class="th">単価</td><td class="th">数量</td></tr>
+        
+        <tr><th>2</th><td class="">りんご</td><td class="num sel">150</td><td class="num sel">4</td></tr>
+        
+        <tr><th>3</th><td class="">みかん</td><td class="num sel">80</td><td class="num sel">10</td></tr>
+        
+        <tr><th>4</th><td class="">ぶどう</td><td class="num sel">400</td><td class="num sel">2</td></tr>
+        
+        <tr><th>5</th><td class="">合計金額</td><td class="num active">2200</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>150×4 + 80×10 + 400×2 = 2,200</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「金額」の列を作らなくても合計金額が求められる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-sumproduct"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="slicer">
+      <h2><span class="lesson-no">13</span>スライサーとタイムライン</h2>
+      <p>ピボットテーブルやテーブルを選択して「挿入」タブ →「スライサー」を使うと、ボタンをクリックするだけで絞り込みができる操作パネルを追加できます。</p><p>「タイムライン」は日付専用のスライサーで、年・四半期・月・日の単位で期間を絞り込めます。</p><p>1つのスライサーを複数のピボットテーブルに接続すると、まとめて絞り込めます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>Excelに詳しくない人にも使いやすい、ダッシュボード作りの基本パーツ</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-slicer"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="pivot-group">
+      <h2><span class="lesson-no">14</span>ピボットテーブルのグループ化とピボットグラフ</h2>
+      <p>ピボットテーブルの日付のフィールドを右クリック →「グループ化」で、日ごとのデータを月・四半期・年単位にまとめられます。数値も「0〜99、100〜199」のように範囲でまとめられます。</p><p>「ピボットテーブル分析」タブ →「ピボットグラフ」で、ピボットテーブルと連動するグラフを作れます。フィールドを入れ替えるとグラフも変わります。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「値フィールドの設定」→「計算の種類」で、構成比や前月比も表示できる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-pivot-group"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="sparkline">
+      <h2><span class="lesson-no">15</span>スパークライン</h2>
+      <p>スパークラインは、1つのセルの中に表示する小さなグラフです。「挿入」タブ →「スパークライン」から、折れ線・縦棒・勝敗を選べます。</p><p>表の横に置くと、各行の数値の傾向（増えているか・減っているか）がひと目で分かります。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>最高点・最低点にだけ色を付けると、ポイントが伝わりやすい</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-sparkline"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="combo-chart">
+      <h2><span class="lesson-no">16</span>複合グラフと第2軸</h2>
+      <p>売上（金額）と前年比（%）のように、単位や大きさが違うデータを1つのグラフで見せたいときは「複合グラフ」を使います。</p><p>「グラフの種類の変更」→「組み合わせ」で、系列ごとに「集合縦棒」「折れ線」などを選び、%の系列は「第2軸」にチェックを入れます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>軸が2本あるときは、どちらの軸の値か分かるように軸ラベルを必ず付ける</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-combo-chart"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="custom-sort">
+      <h2><span class="lesson-no">17</span>ユーザー設定リストで並べ替え</h2>
+      <p>部署名や役職のように、五十音順ではなく決まった順番で並べたいときは、「並べ替え」ダイアログの順序で「ユーザー設定リスト」を選び、「総務, 営業, 製造」のように順番を登録します。</p><p>登録したリストはオートフィルでも使えるので、部署名を順番に入力するのも簡単になります。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>社内でよく使う順番（支店順・役職順）は登録しておくと毎回の手作業がなくなる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-custom-sort"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="formula-audit">
+      <h2><span class="lesson-no">18</span>数式の検証（トレースと数式の表示）</h2>
+      <p>「数式」タブ →「参照元のトレース」で、選択したセルの数式がどのセルを参照しているかを矢印で表示できます。「参照先のトレース」では、そのセルを使っている数式が分かります。</p><p>Ctrl + Shift + @（日本語キーボード。英語キーボードでは Ctrl + `）で、シート上の数式を結果ではなく数式のまま表示できます。もう一度押すと元に戻ります。</p><p>「数式の検証」では、数式を1ステップずつ計算して、どこで結果がおかしくなるかを確認できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>他の人が作ったブックを引き継いだら、まず数式の表示で全体を確認する</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + `</kbd></td><td>数式の表示/非表示（英語キーボード）</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-3-formula-audit"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
+      <a class="btn" href="quiz/index.html">Lv.3 のクイズに挑戦</a>
+      
+      <a class="btn btn-outline" href="../4/index.html">次のレベルへ</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

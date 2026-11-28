@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.1 最低限の知識 | Word、Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word、Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">資格</a>
+          <a href="../../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../../en/excel/level/1/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a> › <a href="../../index.html">Excel</a> › Lv.1</nav>
+<div class="level-head">
+  <span class="lv-badge lv-1">Lv.1</span>
+  <h1 class="page-title">最低限の知識</h1>
+</div>
+<p class="lead">セルへの入力、簡単な計算、見た目の整え方、保存と印刷までの基本操作です。</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#screen">Excelの画面と用語</a></li>
+      
+      <li><a href="#input">データの入力と編集</a></li>
+      
+      <li><a href="#formula">四則演算と数式の基本</a></li>
+      
+      <li><a href="#sum">SUM関数・AVERAGE関数とオートSUM</a></li>
+      
+      <li><a href="#format">セルの書式設定（表示形式・罫線）</a></li>
+      
+      <li><a href="#save-print">保存と印刷</a></li>
+      
+      <li><a href="#rows-cols">行・列の挿入、削除、幅の調整</a></li>
+      
+      <li><a href="#sheets">シートの追加・名前の変更・コピー</a></li>
+      
+      <li><a href="#errors">よく見るエラー表示と意味</a></li>
+      
+      <li><a href="#select-range">セル範囲を素早く選択する</a></li>
+      
+      <li><a href="#copy-move">セルのコピーと移動</a></li>
+      
+      <li><a href="#clear">内容の削除と「クリア」の使い分け</a></li>
+      
+      <li><a href="#wrap-text">文字の配置・折り返し・セル内改行</a></li>
+      
+      <li><a href="#merge">セルの結合と、その注意点</a></li>
+      
+      <li><a href="#autofill-options">オートフィルの便利な使い方</a></li>
+      
+      <li><a href="#status-bar">ステータスバーで合計や平均をすぐ確認</a></li>
+      
+      <li><a href="#input-tips">数値・日付・文字列の入力のコツ</a></li>
+      
+      <li><a href="#notes-comments">メモとコメント</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-1" data-total="18"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="screen">
+      <h2><span class="lesson-no">1</span>Excelの画面と用語</h2>
+      <p>Excelのファイルを「ブック」、ブックの中の1枚の表を「シート（ワークシート）」と呼びます。</p><p>シートは縦の「列」（A, B, C…）と横の「行」（1, 2, 3…）でできており、その交わる1マスが「セル」です。列と行の組み合わせで「A1」のようにセルの位置（セル番地）を表します。</p><p>左上の「名前ボックス」には選択中のセル番地が、その右の「数式バー」にはセルの中身（数式など）が表示されます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=B2*C2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">商品</td><td class="th">単価</td><td class="th">数量</td><td class="th">金額</td></tr>
+        
+        <tr><th>2</th><td class="">りんご</td><td class="num">150</td><td class="num">4</td><td class="num active">600</td></tr>
+        
+        <tr><th>3</th><td class="">みかん</td><td class="num">80</td><td class="num">10</td><td class="num">800</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>左上の名前ボックスに選択中のセル（D2）、数式バーにセルの中身（=B2*C2）が表示される。セルには計算結果の 600 が表示される</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>セルに表示されている値と、数式バーに表示される中身は違うことがある（数式の結果が表示されている）</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Home</kbd></td><td>A1セルへ移動</td></tr>
+          
+          <tr><td><kbd>Ctrl + 矢印キー</kbd></td><td>データの端まで移動</td></tr>
+          
+          <tr><td><kbd>Ctrl + PageDown / PageUp</kbd></td><td>次/前のシートへ移動</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-screen"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="input">
+      <h2><span class="lesson-no">2</span>データの入力と編集</h2>
+      <p>セルを選択して入力し、Enter で下のセル、Tab で右のセルへ移動します。</p><p>入力済みのセルを少しだけ直したいときは、F2 キーかダブルクリックで編集モードにします。そのまま入力すると内容が上書きされてしまいます。</p><p>セルの右下の小さな四角（フィルハンドル）をドラッグすると、連続データ（1, 2, 3…、月, 火, 水…）や数式をコピーできます（オートフィル）。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>数値は右揃え、文字列は左揃えで表示される。数値が左に寄っていたら「文字列として入力されている」サイン</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F2</kbd></td><td>セルの編集モード</td></tr>
+          
+          <tr><td><kbd>Ctrl + D</kbd></td><td>上のセルをコピー</td></tr>
+          
+          <tr><td><kbd>Ctrl + Enter</kbd></td><td>選択範囲に同じ値を一括入力</td></tr>
+          
+          <tr><td><kbd>Delete</kbd></td><td>セルの内容を消去</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-input"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="formula">
+      <h2><span class="lesson-no">3</span>四則演算と数式の基本</h2>
+      <p>数式は必ず「=」から入力します。例：=A1+B1</p><p>演算子は、足し算「+」、引き算「-」、掛け算「*」、割り算「/」、べき乗「^」です。</p><p>計算の優先順位は算数と同じで、掛け算・割り算が足し算・引き算より先です。先に計算したい部分は ( ) で囲みます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>数値を直接書かず、セル番地を参照して計算する。元の数値が変われば結果も自動で変わる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-formula"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="sum">
+      <h2><span class="lesson-no">4</span>SUM関数・AVERAGE関数とオートSUM</h2>
+      <p>関数は、決まった計算を簡単に行うための仕組みです。=関数名(引数) の形で入力します。</p><p>SUM関数は合計、AVERAGE関数は平均、MAX関数は最大値、MIN関数は最小値を求めます。例：=SUM(B2:B10)</p><p>「B2:B10」のように「:」でつなぐと、B2からB10までの範囲を表します。</p><p>「ホーム」タブの「Σ（オートSUM）」ボタンを押すと、合計する範囲を自動で判断してSUM関数を入れてくれます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B6</span><span class="xl-fx">fx</span><span class="xl-formula">=SUM(B2:B5)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">月</td><td class="th">売上</td></tr>
+        
+        <tr><th>2</th><td class="">4月</td><td class="num sel">120</td></tr>
+        
+        <tr><th>3</th><td class="">5月</td><td class="num sel">150</td></tr>
+        
+        <tr><th>4</th><td class="">6月</td><td class="num sel">90</td></tr>
+        
+        <tr><th>5</th><td class="">7月</td><td class="num sel">140</td></tr>
+        
+        <tr><th>6</th><td class="">合計</td><td class="num active">500</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>B2:B5（色付きの範囲）を合計した結果が B6 に表示される</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>オートSUMの範囲が正しいか、入力後に必ず確認する</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + Shift + =</kbd></td><td>オートSUM</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-sum"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="format">
+      <h2><span class="lesson-no">5</span>セルの書式設定（表示形式・罫線）</h2>
+      <p>「セルの書式設定」（Ctrl + 1）で、表示形式（桁区切り、通貨、パーセント、日付など）、配置、フォント、罫線、塗りつぶしを設定できます。</p><p>表示形式を変えても、セルに入っている値そのものは変わりません。例えば 0.5 をパーセント表示にすると「50%」と表示されますが、値は 0.5 のままです。</p><p>表には罫線を引き、見出し行に色を付けると見やすくなります。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>金額には桁区切りスタイル（1,000）を設定するのが基本</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + 1</kbd></td><td>セルの書式設定</td></tr>
+          
+          <tr><td><kbd>Ctrl + Shift + 1</kbd></td><td>桁区切りスタイル</td></tr>
+          
+          <tr><td><kbd>Ctrl + Shift + 5</kbd></td><td>パーセントスタイル</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-format"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="save-print">
+      <h2><span class="lesson-no">6</span>保存と印刷</h2>
+      <p>Excelの標準的なファイル形式は「.xlsx」です。保存の操作はWordと同じで、Ctrl + S で上書き保存します。</p><p>Excelは画面上では区切りがないため、印刷すると表が途中で切れることがあります。「ファイル」→「印刷」のプレビューで必ず確認しましょう。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>印刷前にプレビューで、表が複数ページに分かれていないか確認する</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + S</kbd></td><td>上書き保存</td></tr>
+          
+          <tr><td><kbd>Ctrl + P</kbd></td><td>印刷</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-save-print"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="rows-cols">
+      <h2><span class="lesson-no">7</span>行・列の挿入、削除、幅の調整</h2>
+      <p>行番号や列番号を右クリックすると、行・列の「挿入」「削除」ができます。挿入すると、選択した行の上（列なら左）に新しい行・列が入ります。</p><p>列の幅は、列番号の右の境界線をドラッグして調整します。境界線をダブルクリックすると、入力された文字の長さに合わせて自動で調整されます。</p><p>複数の列を選択してから境界線をドラッグすると、まとめて同じ幅にできます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>セルに「#####」と表示されたら、列幅が足りないサイン。境界線をダブルクリックで解決</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + +（プラス）</kbd></td><td>行・列・セルの挿入</td></tr>
+          
+          <tr><td><kbd>Ctrl + -（マイナス）</kbd></td><td>行・列・セルの削除</td></tr>
+          
+          <tr><td><kbd>Shift + Space</kbd></td><td>行全体を選択</td></tr>
+          
+          <tr><td><kbd>Ctrl + Space</kbd></td><td>列全体を選択</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-rows-cols"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="sheets">
+      <h2><span class="lesson-no">8</span>シートの追加・名前の変更・コピー</h2>
+      <p>画面下のシート見出しの右にある「＋」ボタンで、新しいシートを追加できます。</p><p>シート見出しをダブルクリックすると、シート名を変更できます。「4月」「5月」のように中身が分かる名前にしましょう。</p><p>Ctrl キーを押しながらシート見出しをドラッグすると、シートをコピーできます。毎月同じ形式の表を作るときに便利です。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>シートの削除は元に戻せない（Ctrl + Z が効かない）ので慎重に</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Shift + F11</kbd></td><td>新しいシートを挿入</td></tr>
+          
+          <tr><td><kbd>Ctrl + PageDown / PageUp</kbd></td><td>次/前のシートへ移動</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-sheets"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="errors">
+      <h2><span class="lesson-no">9</span>よく見るエラー表示と意味</h2>
+      <p>数式に問題があると、セルにエラー値が表示されます。意味を知っていれば、原因をすぐに見つけられます。</p><p>#DIV/0! は0や空白セルで割り算をしたとき、#NAME? は関数名のスペルミスなど、#VALUE! は文字列で計算しようとしたとき、#REF! は参照先のセルが削除されたとき、#N/A は検索して見つからなかったときに表示されます。</p><p>「#####」はエラーではなく、列幅が足りずに数値が表示しきれない状態です。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=A2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">売上</td><td class="th">件数</td><td class="th">単価</td></tr>
+        
+        <tr><th>2</th><td class="num">12,000</td><td class="num">0</td><td class="hl active">#DIV/0!</td></tr>
+        
+        <tr><th>3</th><td class="num">8000</td><td class="">未定</td><td class="hl">#VALUE!</td></tr>
+        
+        <tr><th>4</th><td class="num">9000</td><td class="num">3</td><td class="num hl">3000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>C2 は0で割ったため #DIV/0!、C3 は文字列で割ったため #VALUE! になる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>エラーのセルを選択すると表示される「！」マークから、原因の説明やトレースができる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-errors"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="select-range">
+      <h2><span class="lesson-no">10</span>セル範囲を素早く選択する</h2>
+      <p>範囲の先頭のセルをクリックし、Shift キーを押しながら最後のセルをクリックすると、間の範囲をまとめて選択できます。</p><p>Ctrl + Shift + 矢印キーで、データが入っている端まで一気に選択できます。表全体は、表内のセルを選んで Ctrl + A で選択できます。</p><p>Ctrl キーを押しながらドラッグすると、離れた範囲を同時に選択できます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>数千行の表をドラッグで選択しない。キーボード操作なら一瞬で正確</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Shift + 矢印キー</kbd></td><td>データの端まで選択</td></tr>
+          
+          <tr><td><kbd>Ctrl + A</kbd></td><td>表全体／シート全体を選択</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-select-range"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="copy-move">
+      <h2><span class="lesson-no">11</span>セルのコピーと移動</h2>
+      <p>選択したセルの枠線にマウスを合わせ、ポインターが十字の矢印になったらドラッグすると移動、Ctrl キーを押しながらドラッグするとコピーになります。</p><p>Ctrl + C でコピーしたセルは点線で囲まれ、貼り付け先を選んで Enter を押しても貼り付けられます。Esc で点線（コピー状態）を解除します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>数式を移動しても参照先は変わらないが、コピーすると相対参照がずれる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-copy-move"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="clear">
+      <h2><span class="lesson-no">12</span>内容の削除と「クリア」の使い分け</h2>
+      <p>Delete キーで消えるのはセルの「内容」だけで、色や罫線・表示形式などの書式は残ります。</p><p>「ホーム」タブ →「クリア」では、「すべてクリア」「書式のクリア」「内容のクリア」などを選べます。日付の表示形式が残って、数字を入れたら日付になってしまうときは「書式のクリア」を使います。</p><p>行や列ごと消したいときは、右クリック →「削除」を使います。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「削除」は行・列（セル）そのものがなくなり、周りのセルが詰まる。「クリア」はセルは残る</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-clear"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="wrap-text">
+      <h2><span class="lesson-no">13</span>文字の配置・折り返し・セル内改行</h2>
+      <p>「ホーム」タブの「配置」で、セル内の文字を左・中央・右、上・中央・下にそろえられます。</p><p>長い文章は「折り返して全体を表示する」をオンにすると、列幅に合わせて複数行で表示されます。</p><p>セルの中で好きな位置で改行したいときは、Alt + Enter を押します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>Enter だけでは次のセルに移動してしまう。セル内改行は Alt + Enter</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + Enter</kbd></td><td>セル内で改行</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-wrap-text"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="merge">
+      <h2><span class="lesson-no">14</span>セルの結合と、その注意点</h2>
+      <p>「セルを結合して中央揃え」で、複数のセルを1つにして、タイトルなどを中央に表示できます。</p><p>ただし、結合したセルがあると並べ替え・フィルター・コピーがうまくできなくなります。表の中では結合を避け、見た目だけ中央にしたいときは「選択範囲内で中央」（セルの書式設定 → 配置 → 横位置）を使うのがおすすめです。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>集計に使う表では結合しない。見た目のための結合はタイトル行だけにする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-merge"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="autofill-options">
+      <h2><span class="lesson-no">15</span>オートフィルの便利な使い方</h2>
+      <p>数値「1」をフィルハンドルでドラッグすると、同じ「1」がコピーされます。Ctrl キーを押しながらドラッグすると、1, 2, 3…の連続番号になります。</p><p>ドラッグ後に表示される「オートフィル オプション」で、「セルのコピー」「連続データ」「書式なしコピー」などを後から切り替えられます。</p><p>隣の列にデータがあるときは、フィルハンドルをダブルクリックすると、表の最後の行まで一気にコピーできます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>罫線や色を崩さずに数式だけコピーしたいときは「書式なしコピー」</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-autofill-options"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="status-bar">
+      <h2><span class="lesson-no">16</span>ステータスバーで合計や平均をすぐ確認</h2>
+      <p>数値の入ったセルを選択すると、画面右下のステータスバーに「平均」「データの個数」「合計」が表示されます。</p><p>ステータスバーを右クリックすると、「最大値」「最小値」「数値の個数」なども表示できるようになります。数式を入れずに、ちょっとした確認ができます。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>電卓で足し直す前に、まず範囲を選んでステータスバーを見る</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-status-bar"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="input-tips">
+      <h2><span class="lesson-no">17</span>数値・日付・文字列の入力のコツ</h2>
+      <p>「001」のように先頭に0を付けたいときは、先頭に「&#39;」（アポストロフィ）を付けて「&#39;001」と入力するか、セルの表示形式を「文字列」にします。</p><p>「1/2」と入力すると日付（1月2日）になります。分数として入力したいときは「0 1/2」と入力します。</p><p>「(1)」と入力すると「-1」になります。そのまま表示したいときは「&#39;(1)」と入力します。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>Excelの「おせっかいな自動変換」は、表示形式か「&#39;」でコントロールする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-input-tips"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="notes-comments">
+      <h2><span class="lesson-no">18</span>メモとコメント</h2>
+      <p>セルを右クリック →「新しいメモ」で、セルに補足説明を付けられます。メモがあるセルの右上には赤い三角が表示され、マウスを合わせると内容が表示されます。</p><p>「新しいコメント」（Microsoft 365）は、相手にメンション（@名前）して返信し合える、会話形式の機能です。共有ブックでの確認依頼に使います。</p>
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「なぜこの数字なのか」をメモに残しておくと、引き継ぎがスムーズになる</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Shift + F2</kbd></td><td>メモ（コメント）の挿入・編集</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-notes-comments"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
+      <a class="btn" href="quiz/index.html">Lv.1 のクイズに挑戦</a>
+      
+      <a class="btn btn-outline" href="../2/index.html">次のレベルへ</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

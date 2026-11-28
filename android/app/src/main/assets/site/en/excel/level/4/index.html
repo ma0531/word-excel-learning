@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.4 Advanced Know-how | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="stylesheet" href="../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">Certifications</a>
+          <a href="../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../excel/level/4/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Excel</a> › Lv.4</nav>
+<div class="level-head">
+  <span class="lv-badge lv-4">Lv.4</span>
+  <h1 class="page-title">Advanced Know-how</h1>
+</div>
+<p class="lead">Advanced and automation features that can dramatically cut your working time once you know them.</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#index-match">INDEX and MATCH</a></li>
+      
+      <li><a href="#spill">Spill and dynamic array functions (FILTER, UNIQUE, SORT)</a></li>
+      
+      <li><a href="#what-if">Goal Seek and What-If Analysis</a></li>
+      
+      <li><a href="#protect">Protecting sheets and workbooks</a></li>
+      
+      <li><a href="#power-query">Importing and shaping data with Power Query</a></li>
+      
+      <li><a href="#macro">Macros and VBA</a></li>
+      
+      <li><a href="#name">Defined names</a></li>
+      
+      <li><a href="#3d-sum">Totaling across sheets (3D references)</a></li>
+      
+      <li><a href="#let-lambda">LET and LAMBDA</a></li>
+      
+      <li><a href="#links">Hyperlinks and cautions with external references</a></li>
+      
+      <li><a href="#indirect">INDIRECT</a></li>
+      
+      <li><a href="#switch-choose">SWITCH and CHOOSE</a></li>
+      
+      <li><a href="#sortby-sequence">SORTBY and SEQUENCE</a></li>
+      
+      <li><a href="#data-table">Data Tables (What-If Analysis)</a></li>
+      
+      <li><a href="#forecast">Forecast Sheet and FORECAST functions</a></li>
+      
+      <li><a href="#power-pivot">Power Pivot and the Data Model</a></li>
+      
+      <li><a href="#vba-basics">VBA basics</a></li>
+      
+      <li><a href="#macro-button">Assigning macros to buttons and the Personal Macro Workbook</a></li>
+      
+      <li><a href="#textjoin-split">TEXTJOIN and TEXTSPLIT</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-4" data-total="19"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="index-match">
+      <h2><span class="lesson-no">1</span>INDEX and MATCH</h2>
+      <p>MATCH returns the position of a value within a range. =MATCH(lookup_value, range, 0) (0 = exact match)</p><p>INDEX returns the value at a given row and column position within a range. =INDEX(range, row_num, column_num)</p><p>Combined, as in =INDEX(C2:C100, MATCH(F1, A2:A100, 0)), they can do lookups VLOOKUP finds hard, such as returning a value from a column to the left of the lookup column.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=INDEX(A2:A4,MATCH(E2,C2:C4,0))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Code</td><td class="th">Product</td><td class="th">Price</td><td class="th"></td><td class="th">Price</td><td class="th">Code</td></tr>
+        
+        <tr><th>2</th><td class="">A001</td><td class="">Ballpoint pen</td><td class="num sel">120</td><td class=""></td><td class="num">250</td><td class="active">A002</td></tr>
+        
+        <tr><th>3</th><td class="hl">A002</td><td class="">Notebook</td><td class="num sel hl">250</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">A003</td><td class="">File folder</td><td class="num sel">180</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>MATCH finds 250 is 2nd in column C, and INDEX returns the 2nd item of column A, &#34;A002&#34; (a leftward lookup VLOOKUP can&#39;t do)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>They work in older Excel versions without XLOOKUP, so you&#39;ll often see them in files made by others</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-index-match"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="spill">
+      <h2><span class="lesson-no">2</span>Spill and dynamic array functions (FILTER, UNIQUE, SORT)</h2>
+      <p>In Microsoft 365 and Excel 2021 or later, the result of a formula in one cell automatically spreads into neighboring cells. This is called spilling.</p><p>UNIQUE returns a list without duplicates, SORT returns sorted results and FILTER returns only the rows that meet a condition.</p><p>Example: =FILTER(A2:D100, B2:B100=&#34;Tokyo&#34;) … extracts only the Tokyo rows</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=UNIQUE(A2:A6)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Branch</td><td class="th"></td><td class="th">Branch list</td></tr>
+        
+        <tr><th>2</th><td class="">Tokyo</td><td class=""></td><td class="sel active">Tokyo</td></tr>
+        
+        <tr><th>3</th><td class="">Osaka</td><td class=""></td><td class="sel">Osaka</td></tr>
+        
+        <tr><th>4</th><td class="">Tokyo</td><td class=""></td><td class="sel">Nagoya</td></tr>
+        
+        <tr><th>5</th><td class="">Nagoya</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>6</th><td class="">Osaka</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>One formula in C2 spreads its result into C2:C4 automatically (spill)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If other data is in the spill range, you get a #SPILL! error</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-spill"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="what-if">
+      <h2><span class="lesson-no">3</span>Goal Seek and What-If Analysis</h2>
+      <p>Data → What-If Analysis → Goal Seek works backward to find the input value needed for a formula to reach a target result.</p><p>Example: find how many units you need to sell to make a profit of ¥1,000,000.</p><p>To find the best values by combining several conditions, use the Solver add-in.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Handy when you need to work backward when preparing budgets or targets</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-what-if"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="protect">
+      <h2><span class="lesson-no">4</span>Protecting sheets and workbooks</h2>
+      <p>Review → Protect Sheet blocks editing so formulas and the like can&#39;t be deleted by mistake.</p><p>To keep only input cells editable, first clear Locked for those cells in Format Cells → Protection, then protect the sheet.</p><p>Protect Workbook protects the structure: adding, deleting or renaming sheets.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Protect the formula cells of summary templates you distribute so they&#39;re harder to break</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-protect"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="power-query">
+      <h2><span class="lesson-no">5</span>Importing and shaping data with Power Query</h2>
+      <p>Power Query, under Data → Get &amp; Transform Data, imports and shapes data from CSV files, multiple files in a folder, the web and more.</p><p>Steps such as removing unneeded columns, trimming spaces, splitting columns and combining files are recorded, so next time a single Refresh repeats the whole process.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If you process the same CSV format every month, Power Query turns that work into a single Refresh button</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-power-query"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="macro">
+      <h2><span class="lesson-no">6</span>Macros and VBA</h2>
+      <p>A macro records a series of operations so you can rerun them with one button. Record one with View → Macros → Record Macro.</p><p>Recorded macros are written in a programming language called VBA (Visual Basic for Applications) and can be edited in the VBE (Alt + F11).</p><p>Workbooks containing macros are saved as Excel Macro-Enabled Workbook (*.xlsm).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Never enable macros in files from unknown sources</li><li>Show the Developer tab from File → Options → Customize Ribbon</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + F8</kbd></td><td>List macros</td></tr>
+          
+          <tr><td><kbd>Alt + F11</kbd></td><td>Open the VBE (VBA editor)</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-macro"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="name">
+      <h2><span class="lesson-no">7</span>Defined names</h2>
+      <p>Give a cell or range a name such as &#34;TaxRate&#34; or &#34;ProductList&#34;, and you can use the name instead of the address in formulas. Example: =B2*TaxRate</p><p>Type a name in the Name Box and press Enter, or use Formulas → Define Name. A named cell is automatically treated as an absolute reference.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Formulas become easier to read and easier to hand over to others</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + F3</kbd></td><td>Name Manager</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-name"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="3d-sum">
+      <h2><span class="lesson-no">8</span>Totaling across sheets (3D references)</h2>
+      <p>When sheets with the same layout sit side by side, such as &#34;Apr&#34;, &#34;May&#34; and &#34;Jun&#34;, =SUM(&#39;Apr:Jun&#39;!B2) totals B2 across all three sheets. This is called a 3D reference.</p><p>While entering SUM, click the first sheet tab, hold Shift and click the last sheet tab, then choose the cell.</p><p>To combine tables with different layouts, Data → Consolidate summarizes them based on item names.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>A 3D reference includes every sheet between the first and last, so don&#39;t put unrelated sheets in between</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-3d-sum"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="let-lambda">
+      <h2><span class="lesson-no">9</span>LET and LAMBDA</h2>
+      <p>LET lets you name intermediate results within a formula and reuse them (Microsoft 365 / Excel 2021 or later).</p><p>Example: =LET(net, B2*C2, net*1.1) … reusing the intermediate result as &#34;net&#34; makes long formulas easier to read.</p><p>Combine LAMBDA (Microsoft 365) with Define Name to create your own custom functions.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If you write the same calculation several times in one formula, LET can tidy it up</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-let-lambda"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="links">
+      <h2><span class="lesson-no">10</span>Hyperlinks and cautions with external references</h2>
+      <p>Insert → Link (Ctrl + K) creates links to web pages, other files or sheets in the same workbook. Handy for building a contents sheet.</p><p>Formulas that refer to cells in other workbooks (external references) break if the source file is moved or renamed.</p><p>Data → Edit Links (Workbook Links) lets you list external references, change their source or break the links.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If an &#34;Update links&#34; message appears when opening a file, it has external references</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + K</kbd></td><td>Insert a hyperlink</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-links"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="indirect">
+      <h2><span class="lesson-no">11</span>INDIRECT</h2>
+      <p>INDIRECT turns a cell address or sheet name written as text into a real reference. With April in A1, =INDIRECT(A1&amp;&#34;!B2&#34;) refers to B2 on the April sheet.</p><p>Combined with validation lists, it builds dependent drop-downs where the choices change based on the first selection.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>INDIRECT doesn&#39;t follow structural changes well and can slow calculation, so don&#39;t overuse it</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-indirect"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="switch-choose">
+      <h2><span class="lesson-no">12</span>SWITCH and CHOOSE</h2>
+      <p>SWITCH (Excel 2019 and later) returns a result depending on a value. Example: =SWITCH(A2,1,&#34;S&#34;,2,&#34;M&#34;,3,&#34;L&#34;,&#34;Unknown&#34;) gives S for 1, M for 2, and so on.</p><p>CHOOSE picks a value from a list by number. Example: =CHOOSE(WEEKDAY(A2),&#34;Sun&#34;,&#34;Mon&#34;,&#34;Tue&#34;,&#34;Wed&#34;,&#34;Thu&#34;,&#34;Fri&#34;,&#34;Sat&#34;)</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Before nesting IF many levels deep, see whether SWITCH or IFS can do it</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-switch-choose"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sortby-sequence">
+      <h2><span class="lesson-no">13</span>SORTBY and SEQUENCE</h2>
+      <p>SORTBY returns results sorted by values in another column. Example: =SORTBY(A2:A10,B2:B10,-1) lists branches by sales, largest first, without changing the original table.</p><p>SEQUENCE creates sequential numbers. =SEQUENCE(10) spills 1 to 10 down a column.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Build a ranking table without sorting the source data</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-sortby-sequence"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="data-table">
+      <h2><span class="lesson-no">14</span>Data Tables (What-If Analysis)</h2>
+      <p>Data → What-If Analysis → Data Table lists the results of a calculation as one or two input values change.</p><p>For example, put prices down the side and quantities across the top to calculate profit for every combination at once. It also works for comparing loan rates and terms.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Goal Seek works back to one value; Data Tables compare many scenarios side by side</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-data-table"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="forecast">
+      <h2><span class="lesson-no">15</span>Forecast Sheet and FORECAST functions</h2>
+      <p>Select a table of dates and actual values and choose Data → Forecast Sheet to automatically create a chart and table forecasting future values from past trends.</p><p>FORECAST.LINEAR predicts a future value from past data using a linear trend.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Forecasts only extend past trends, so state the assumptions when you present them</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-forecast"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="power-pivot">
+      <h2><span class="lesson-no">16</span>Power Pivot and the Data Model</h2>
+      <p>Power Pivot links several tables with relationships so one PivotTable can summarize them, without VLOOKUP.</p><p>It handles huge data—millions of rows—quickly, and you can write custom calculations (measures) in a formula language called DAX.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>It teaches you to keep detail tables and master tables (e.g. sales lines and product master) separate</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-power-pivot"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="vba-basics">
+      <h2><span class="lesson-no">17</span>VBA basics</h2>
+      <p>VBA code goes between Sub MacroName() and End Sub. Range(&#34;A1&#34;).Value = &#34;Hello&#34; puts text in cell A1.</p><p>For…Next repeats actions and If…Then…End If branches on conditions. These three—cell operations, loops and conditions—automate many routine tasks.</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">Sub FillNumbers()</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">Dim i As Long</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">For i = 1 To 10</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:4em;">
+      <span class="pl-text">Cells(i, 1).Value = i</span><span class="pl-note">1–10 in A1:A10</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:2em;">
+      <span class="pl-text">Next i</span>
+    </div>
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">End Sub</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>A macro that fills A1:A10 with the numbers 1 to 10</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Recording a macro and then reading and editing the code is the fastest way to learn</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-vba-basics"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="macro-button">
+      <h2><span class="lesson-no">18</span>Assigning macros to buttons and the Personal Macro Workbook</h2>
+      <p>Draw a shape with Insert → Shapes, right-click it → Assign Macro, and clicking the shape runs the macro—easy even for people who don&#39;t know macros.</p><p>When recording, store the macro in the Personal Macro Workbook to use it with any workbook.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Label buttons with what happens when pressed, such as &#34;Run summary&#34;</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-macro-button"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="textjoin-split">
+      <h2><span class="lesson-no">19</span>TEXTJOIN and TEXTSPLIT</h2>
+      <p>TEXTJOIN (Excel 2019 and later) joins text in a range with a delimiter. Example: =TEXTJOIN(&#34;, &#34;,TRUE,A2:A6) joins non-blank cells into &#34;Tokyo, Osaka, Nagoya&#34;.</p><p>TEXTSPLIT (Microsoft 365) does the reverse, splitting text into multiple cells at a delimiter.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=TEXTJOIN(&#34;, &#34;,TRUE,A2:A5)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Branch</td><td class="th"></td><td class="th">List</td></tr>
+        
+        <tr><th>2</th><td class="sel">Tokyo</td><td class=""></td><td class="active">Tokyo, Osaka, Nagoya</td></tr>
+        
+        <tr><th>3</th><td class="sel">Osaka</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="sel"></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="sel">Nagoya</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>With TRUE as the 2nd argument, blank cells are ignored</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>TEXTJOIN with a range is faster and less error-prone than chaining cells with &amp;</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-4-textjoin-split"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you finish studying, check your understanding with the quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the Lv.4 quiz</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../static/js/progress.js"></script>
+  
+</body>
+</html>

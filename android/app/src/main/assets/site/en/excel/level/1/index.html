@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Lv.1 Essential Basics | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="stylesheet" href="../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../certifications/index.html">Certifications</a>
+          <a href="../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../excel/level/1/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Excel</a> › Lv.1</nav>
+<div class="level-head">
+  <span class="lv-badge lv-1">Lv.1</span>
+  <h1 class="page-title">Essential Basics</h1>
+</div>
+<p class="lead">Basic operations: entering data, simple calculations, tidying up the look, saving and printing.</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#screen">The Excel screen and key terms</a></li>
+      
+      <li><a href="#input">Entering and editing data</a></li>
+      
+      <li><a href="#formula">Arithmetic and formula basics</a></li>
+      
+      <li><a href="#sum">SUM, AVERAGE and AutoSum</a></li>
+      
+      <li><a href="#format">Cell formatting (number formats and borders)</a></li>
+      
+      <li><a href="#save-print">Saving and printing</a></li>
+      
+      <li><a href="#rows-cols">Inserting, deleting and resizing rows and columns</a></li>
+      
+      <li><a href="#sheets">Adding, renaming and copying sheets</a></li>
+      
+      <li><a href="#errors">Common error values and what they mean</a></li>
+      
+      <li><a href="#select-range">Selecting ranges quickly</a></li>
+      
+      <li><a href="#copy-move">Copying and moving cells</a></li>
+      
+      <li><a href="#clear">Delete vs Clear</a></li>
+      
+      <li><a href="#wrap-text">Alignment, wrap text and line breaks in cells</a></li>
+      
+      <li><a href="#merge">Merging cells and its pitfalls</a></li>
+      
+      <li><a href="#autofill-options">Getting more from AutoFill</a></li>
+      
+      <li><a href="#status-bar">Checking totals and averages in the Status Bar</a></li>
+      
+      <li><a href="#input-tips">Tips for entering numbers, dates and text</a></li>
+      
+      <li><a href="#notes-comments">Notes and comments</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="excel-1" data-total="18"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="screen">
+      <h2><span class="lesson-no">1</span>The Excel screen and key terms</h2>
+      <p>An Excel file is called a workbook, and each table inside it is a sheet (worksheet).</p><p>A sheet is made of vertical columns (A, B, C…) and horizontal rows (1, 2, 3…). Each box where they meet is a cell. A cell&#39;s position (its address) is written as column plus row, such as &#34;A1&#34;.</p><p>The Name Box at the top left shows the address of the selected cell, and the Formula Bar to its right shows the cell&#39;s contents (such as a formula).</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=B2*C2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Price</td><td class="th">Qty</td><td class="th">Amount</td></tr>
+        
+        <tr><th>2</th><td class="">Apples</td><td class="num">150</td><td class="num">4</td><td class="num active">600</td></tr>
+        
+        <tr><th>3</th><td class="">Oranges</td><td class="num">80</td><td class="num">10</td><td class="num">800</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The Name Box shows the selected cell (D2) and the Formula Bar shows its contents (=B2*C2). The cell itself shows the result, 600</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>What a cell displays can differ from what the Formula Bar shows (the cell shows the result of a formula)</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Home</kbd></td><td>Go to cell A1</td></tr>
+          
+          <tr><td><kbd>Ctrl + Arrow keys</kbd></td><td>Jump to the edge of the data</td></tr>
+          
+          <tr><td><kbd>Ctrl + PageDown / PageUp</kbd></td><td>Next/previous sheet</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-screen"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="input">
+      <h2><span class="lesson-no">2</span>Entering and editing data</h2>
+      <p>Select a cell and type. Press Enter to move down or Tab to move right.</p><p>To change just part of an existing entry, press F2 or double-click to enter edit mode. If you simply start typing, the contents are overwritten.</p><p>Drag the small square at the bottom right of a cell (the fill handle) to fill a series (1, 2, 3…, Mon, Tue, Wed…) or copy a formula (AutoFill).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Numbers are right-aligned and text is left-aligned. A number sitting on the left is a sign that it was entered as text</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F2</kbd></td><td>Edit the cell</td></tr>
+          
+          <tr><td><kbd>Ctrl + D</kbd></td><td>Copy the cell above</td></tr>
+          
+          <tr><td><kbd>Ctrl + Enter</kbd></td><td>Enter the same value in all selected cells</td></tr>
+          
+          <tr><td><kbd>Delete</kbd></td><td>Clear cell contents</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-input"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="formula">
+      <h2><span class="lesson-no">3</span>Arithmetic and formula basics</h2>
+      <p>Formulas always start with &#34;=&#34;. Example: =A1+B1</p><p>The operators are + (add), - (subtract), * (multiply), / (divide) and ^ (power).</p><p>The order of operations is the same as in math: multiplication and division come before addition and subtraction. Wrap anything you want calculated first in ( ).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Refer to cell addresses instead of typing numbers directly. When the source numbers change, the result updates automatically</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-formula"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sum">
+      <h2><span class="lesson-no">4</span>SUM, AVERAGE and AutoSum</h2>
+      <p>Functions make common calculations easy. Enter them in the form =FUNCTION(arguments).</p><p>SUM totals, AVERAGE averages, MAX finds the largest value and MIN the smallest. Example: =SUM(B2:B10)</p><p>Joining two addresses with &#34;:&#34;, as in &#34;B2:B10&#34;, means the range from B2 to B10.</p><p>Click the Σ (AutoSum) button on the Home tab and Excel guesses the range and inserts a SUM function for you.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B6</span><span class="xl-fx">fx</span><span class="xl-formula">=SUM(B2:B5)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Month</td><td class="th">Sales</td></tr>
+        
+        <tr><th>2</th><td class="">Apr</td><td class="num sel">120</td></tr>
+        
+        <tr><th>3</th><td class="">May</td><td class="num sel">150</td></tr>
+        
+        <tr><th>4</th><td class="">Jun</td><td class="num sel">90</td></tr>
+        
+        <tr><th>5</th><td class="">Jul</td><td class="num sel">140</td></tr>
+        
+        <tr><th>6</th><td class="">Total</td><td class="num active">500</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The total of B2:B5 (the shaded range) is shown in B6</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Always check that AutoSum picked the right range</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + Shift + =</kbd></td><td>AutoSum</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-sum"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="format">
+      <h2><span class="lesson-no">5</span>Cell formatting (number formats and borders)</h2>
+      <p>Format Cells (Ctrl + 1) sets number formats (thousands separator, currency, percentage, date, etc.), alignment, font, borders and fill.</p><p>Changing the number format doesn&#39;t change the value in the cell. For example, 0.5 shown as a percentage displays &#34;50%&#34;, but the value is still 0.5.</p><p>Adding borders to tables and color to the heading row makes them easier to read.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Apply the comma style (1,000) to amounts as a rule</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + 1</kbd></td><td>Format Cells</td></tr>
+          
+          <tr><td><kbd>Ctrl + Shift + 1</kbd></td><td>Number format with thousands separator</td></tr>
+          
+          <tr><td><kbd>Ctrl + Shift + 5</kbd></td><td>Percent style</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-format"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="save-print">
+      <h2><span class="lesson-no">6</span>Saving and printing</h2>
+      <p>The standard Excel file format is .xlsx. Saving works the same as in Word: Ctrl + S saves.</p><p>Excel has no page breaks on screen, so tables can be cut off when printed. Always check the preview under File → Print.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Before printing, check in the preview that the table isn&#39;t split across several pages</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + S</kbd></td><td>Save</td></tr>
+          
+          <tr><td><kbd>Ctrl + P</kbd></td><td>Print</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-save-print"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="rows-cols">
+      <h2><span class="lesson-no">7</span>Inserting, deleting and resizing rows and columns</h2>
+      <p>Right-click a row or column header to Insert or Delete. Inserting adds a new row above (or a new column to the left of) the selection.</p><p>Adjust a column&#39;s width by dragging the border to the right of its header. Double-click the border to fit the width to the contents automatically.</p><p>Select several columns and drag a border to make them all the same width.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>&#34;#####&#34; in a cell means the column is too narrow. Double-click the border to fix it</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + + (plus)</kbd></td><td>Insert rows/columns/cells</td></tr>
+          
+          <tr><td><kbd>Ctrl + - (minus)</kbd></td><td>Delete rows/columns/cells</td></tr>
+          
+          <tr><td><kbd>Shift + Space</kbd></td><td>Select the entire row</td></tr>
+          
+          <tr><td><kbd>Ctrl + Space</kbd></td><td>Select the entire column</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-rows-cols"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="sheets">
+      <h2><span class="lesson-no">8</span>Adding, renaming and copying sheets</h2>
+      <p>Click the &#34;+&#34; button to the right of the sheet tabs at the bottom of the screen to add a new sheet.</p><p>Double-click a sheet tab to rename it. Use names that describe the contents, such as &#34;April&#34; and &#34;May&#34;.</p><p>Hold Ctrl and drag a sheet tab to copy the sheet. This is handy for making a table in the same format every month.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Deleting a sheet can&#39;t be undone (Ctrl + Z doesn&#39;t work), so be careful</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Shift + F11</kbd></td><td>Insert a new sheet</td></tr>
+          
+          <tr><td><kbd>Ctrl + PageDown / PageUp</kbd></td><td>Next/previous sheet</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-sheets"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="errors">
+      <h2><span class="lesson-no">9</span>Common error values and what they mean</h2>
+      <p>When a formula has a problem, the cell shows an error value. Knowing what each one means helps you find the cause quickly.</p><p>#DIV/0! appears when dividing by 0 or a blank cell; #NAME? for a misspelled function name and similar; #VALUE! when calculating with text; #REF! when a referenced cell was deleted; and #N/A when a lookup finds nothing.</p><p>&#34;#####&#34; isn&#39;t an error: it means the column is too narrow to display the number.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=A2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Sales</td><td class="th">Count</td><td class="th">Unit</td></tr>
+        
+        <tr><th>2</th><td class="num">12,000</td><td class="num">0</td><td class="hl active">#DIV/0!</td></tr>
+        
+        <tr><th>3</th><td class="num">8000</td><td class="">TBD</td><td class="hl">#VALUE!</td></tr>
+        
+        <tr><th>4</th><td class="num">9000</td><td class="num">3</td><td class="num hl">3000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>C2 divides by 0, giving #DIV/0!; C3 divides by text, giving #VALUE!</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Select an error cell and click the &#34;!&#34; icon to see an explanation of the cause or trace it</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-errors"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="select-range">
+      <h2><span class="lesson-no">10</span>Selecting ranges quickly</h2>
+      <p>Click the first cell of a range, then hold Shift and click the last cell to select everything in between.</p><p>Ctrl + Shift + arrow keys select all the way to the edge of the data. To select a whole table, click a cell in it and press Ctrl + A.</p><p>Hold Ctrl while dragging to select separate ranges at the same time.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Don&#39;t drag to select thousands of rows. The keyboard is instant and accurate</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Shift + 矢印キー</kbd></td><td>Select to the edge of the data</td></tr>
+          
+          <tr><td><kbd>Ctrl + A</kbd></td><td>Select the table / whole sheet</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-select-range"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="copy-move">
+      <h2><span class="lesson-no">11</span>Copying and moving cells</h2>
+      <p>Point to the border of the selected cells until the pointer becomes a four-headed arrow: drag to move, or hold Ctrl and drag to copy.</p><p>Cells copied with Ctrl + C get a moving dotted border; select the destination and press Enter to paste. Press Esc to clear the dotted border.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Moving a formula keeps its references; copying shifts relative references</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-copy-move"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="clear">
+      <h2><span class="lesson-no">12</span>Delete vs Clear</h2>
+      <p>The Delete key removes only the cell contents; formatting such as colors, borders and number formats remains.</p><p>Home → Clear offers Clear All, Clear Formats, Clear Contents and more. If a leftover date format turns numbers you type into dates, use Clear Formats.</p><p>To remove whole rows or columns, right-click → Delete.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Delete removes the cells themselves and shifts neighbors; Clear leaves the cells in place</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-clear"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="wrap-text">
+      <h2><span class="lesson-no">13</span>Alignment, wrap text and line breaks in cells</h2>
+      <p>The Alignment group on the Home tab aligns text left, center or right, and top, middle or bottom.</p><p>Turn on Wrap Text to show long text on multiple lines within the column width.</p><p>To break a line at a specific place inside a cell, press Alt + Enter.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Enter alone moves to the next cell. Use Alt + Enter for a line break in a cell</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt + Enter</kbd></td><td>Line break within a cell</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-wrap-text"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="merge">
+      <h2><span class="lesson-no">14</span>Merging cells and its pitfalls</h2>
+      <p>Merge &amp; Center combines several cells into one and centers a title or similar text.</p><p>However, merged cells break sorting, filtering and copying. Avoid merging inside data tables; to center text visually, use Center Across Selection (Format Cells → Alignment → Horizontal).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Don&#39;t merge in tables you will analyze. Keep merges for title rows only</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-merge"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="autofill-options">
+      <h2><span class="lesson-no">15</span>Getting more from AutoFill</h2>
+      <p>Dragging the fill handle on the number 1 copies 1. Hold Ctrl while dragging to create a series 1, 2, 3…</p><p>The AutoFill Options button that appears afterward lets you switch between Copy Cells, Fill Series, Fill Without Formatting and so on.</p><p>If the neighboring column has data, double-click the fill handle to copy all the way down to the last row of the table.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Use Fill Without Formatting to copy formulas without messing up borders and colors</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-autofill-options"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="status-bar">
+      <h2><span class="lesson-no">16</span>Checking totals and averages in the Status Bar</h2>
+      <p>Select cells with numbers and the Status Bar at the bottom right shows the Average, Count and Sum.</p><p>Right-click the Status Bar to also show Maximum, Minimum, Numerical Count and more. Great for quick checks without writing formulas.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Before re-adding with a calculator, select the range and look at the Status Bar</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-status-bar"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="input-tips">
+      <h2><span class="lesson-no">17</span>Tips for entering numbers, dates and text</h2>
+      <p>To keep a leading zero, as in 001, type an apostrophe first (&#39;001) or set the cell&#39;s format to Text.</p><p>Typing 1/2 becomes a date (January 2). To enter a fraction, type 0 1/2.</p><p>Typing (1) turns into -1. To show it as typed, enter &#39;(1).</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Control Excel&#39;s helpful-but-unwanted conversions with number formats or a leading apostrophe</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-input-tips"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="notes-comments">
+      <h2><span class="lesson-no">18</span>Notes and comments</h2>
+      <p>Right-click a cell → New Note to attach an explanation. A red triangle appears in the corner, and hovering shows the note.</p><p>New Comment (Microsoft 365) is a threaded conversation where you can @mention people and reply. Use it for review requests in shared workbooks.</p>
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Leaving notes on why a number is what it is makes handovers much smoother</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Shift + F2</kbd></td><td>Insert/edit a note (comment)</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="excel-1-notes-comments"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you finish studying, check your understanding with the quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the Lv.1 quiz</a>
+      
+      <a class="btn btn-outline" href="../2/index.html">Next level</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../static/js/progress.js"></script>
+  
+</body>
+</html>

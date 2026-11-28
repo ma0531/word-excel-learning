@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Level 4 Quiz: Advanced Know-how | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="stylesheet" href="../../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../../certifications/index.html">Certifications</a>
+          <a href="../../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../../excel/level/4/quiz/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">Excel</a> › Quiz</nav>
+<h1 class="page-title">Excel Level 4 Quiz: Advanced Know-how</h1>
+<p class="lead best-score" data-best-score="excel-4"></p>
+
+<div id="quiz" class="quiz" data-quiz-key="excel-4" data-count="18">
+  <noscript><p>Please enable JavaScript to use the quiz.</p></noscript>
+</div>
+
+<div class="quiz-links">
+  
+  <a href="../index.html">← Back to Lv.4 Study Mode</a>
+  
+</div>
+
+<script type="application/json" id="quiz-data">[{"answer": 1, "choices": ["C", "3", "2", "#N/A"], "explanation": "MATCH returns the position. \"C\" is 3rd, so the result is 3.", "level": 4, "q": "What is the result of =MATCH(\"C\", {\"A\",\"B\",\"C\",\"D\"}, 0)?"}, {"answer": 2, "choices": ["#N/A", "#REF!", "#SPILL!", "#VALUE!"], "explanation": "If the spill range is blocked, you get #SPILL!.", "level": 4, "q": "Which error appears when there is already other data in the spill range?"}, {"answer": 0, "choices": ["Goal Seek", "PivotTable", "Conditional formatting", "Flash Fill"], "explanation": "Goal Seek works backward from a target result to the input value.", "level": 4, "q": "Which feature works backward to find how many units are needed for a profit of \u00a51,000,000?"}, {"answer": 0, "choices": ["Clear Locked for the input cells", "Color the input cells", "Merge the input cells", "Protect the workbook"], "explanation": "All cells are Locked by default. Clear Locked for input cells, then protect the sheet.", "level": 4, "q": "You want input cells to stay editable even after protecting the sheet. What do you do first?"}, {"answer": 1, "choices": [".xlsx", ".xlsm", ".csv", ".xltx"], "explanation": "Macros are not saved in .xlsx. Save as a macro-enabled workbook (.xlsm).", "level": 4, "q": "Which format do you use to save an Excel workbook containing macros?"}, {"answer": 0, "choices": ["Power Query", "Tables", "Defined names", "Data validation"], "explanation": "Power Query records the shaping steps and repeats them with Refresh.", "level": 4, "q": "Which feature imports a CSV that arrives in the same format every month and records shaping steps such as removing columns for reuse?"}, {"answer": 1, "choices": ["Alt + F8", "Alt + F11", "Ctrl + F11", "F11"], "explanation": "Alt + F11 opens the VBE. Alt + F8 lists macros and F11 creates a chart sheet.", "level": 4, "q": "Which shortcut opens the VBA editor (VBE)?"}, {"answer": 0, "choices": ["File folder", "Notebook", "180", "A003"], "explanation": "Row 3, column 2 of the range A2:C4 is \"File folder\".", "figure": {"_normalized": true, "active": "A1", "cols": ["A", "B", "C"], "grid": [{"cells": [{"cls": "th active", "v": "Code"}, {"cls": "th", "v": "Product"}, {"cls": "th", "v": "Price"}], "num": 1}, {"cells": [{"cls": "sel", "v": "A001"}, {"cls": "sel", "v": "Ballpoint pen"}, {"cls": "num sel", "v": "120"}], "num": 2}, {"cells": [{"cls": "sel", "v": "A002"}, {"cls": "sel", "v": "Notebook"}, {"cls": "num sel", "v": "250"}], "num": 3}, {"cells": [{"cls": "sel", "v": "A003"}, {"cls": "sel", "v": "File folder"}, {"cls": "num sel", "v": "180"}], "num": 4}], "name_box": "A1", "range": ["A2:C4"], "rows": [["Code", "Product", "Price"], ["A001", "Ballpoint pen", 120], ["A002", "Notebook", 250], ["A003", "File folder", 180]], "type": "sheet"}, "level": 4, "q": "With the table shown, what is the result of =INDEX(A2:C4,3,2)?"}, {"answer": 0, "choices": ["A002", "Notebook", "2", "#N/A"], "explanation": "MATCH(E2,C2:C4,0) finds 250 is 2nd in column C, and INDEX(A2:A4,2) returns the 2nd item of column A, \"A002\". A leftward lookup VLOOKUP can\u0027t do.", "figure": {"_normalized": true, "active": "F2", "cols": ["A", "B", "C", "D", "E", "F"], "formula": "=INDEX(A2:A4,MATCH(E2,C2:C4,0))", "grid": [{"cells": [{"cls": "th", "v": "Code"}, {"cls": "th", "v": "Product"}, {"cls": "th", "v": "Price"}, {"cls": "th", "v": ""}, {"cls": "th", "v": "Price"}, {"cls": "th", "v": "Code"}], "num": 1}, {"cells": [{"cls": "", "v": "A001"}, {"cls": "", "v": "Ballpoint pen"}, {"cls": "num", "v": "120"}, {"cls": "", "v": ""}, {"cls": "num", "v": "250"}, {"cls": "active", "v": "?"}], "num": 2}, {"cells": [{"cls": "", "v": "A002"}, {"cls": "", "v": "Notebook"}, {"cls": "num", "v": "250"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 3}, {"cells": [{"cls": "", "v": "A003"}, {"cls": "", "v": "File folder"}, {"cls": "num", "v": "180"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 4}], "name_box": "F2", "rows": [["Code", "Product", "Price", "", "Price", "Code"], ["A001", "Ballpoint pen", 120, "", 250, "?"], ["A002", "Notebook", 250], ["A003", "File folder", 180]], "type": "sheet"}, "level": 4, "q": "What is displayed in F2?"}, {"answer": 0, "choices": ["3", "5", "2", "1"], "explanation": "Without duplicates there are three, \"Tokyo\", \"Osaka\" and \"Nagoya\", spilling down from C2.", "figure": {"_normalized": true, "active": "C2", "cols": ["A", "B", "C"], "formula": "=UNIQUE(A2:A6)", "grid": [{"cells": [{"cls": "th", "v": "Branch"}, {"cls": "th", "v": ""}, {"cls": "th", "v": "List"}], "num": 1}, {"cells": [{"cls": "", "v": "Tokyo"}, {"cls": "", "v": ""}, {"cls": "active", "v": "?"}], "num": 2}, {"cells": [{"cls": "", "v": "Osaka"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 3}, {"cells": [{"cls": "", "v": "Tokyo"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 4}, {"cells": [{"cls": "", "v": "Nagoya"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 5}, {"cells": [{"cls": "", "v": "Osaka"}, {"cls": "", "v": ""}, {"cls": "", "v": ""}], "num": 6}], "name_box": "C2", "rows": [["Branch", "", "List"], ["Tokyo", "", "?"], ["Osaka"], ["Tokyo"], ["Nagoya"], ["Osaka"]], "type": "sheet"}, "level": 4, "q": "You enter =UNIQUE(A2:A6) in C2. How many values are displayed?"}, {"answer": 0, "choices": ["Extracts and displays only the rows that meet a condition", "Adds \u25bc buttons to a table", "Colors cells", "Sorts data"], "explanation": "FILTER extracts matching data with a formula. Adding \u25bc buttons is the Filter feature.", "level": 4, "q": "What does the FILTER function do?"}, {"answer": 0, "choices": ["It always refers to F1 (like an absolute reference)", "It shifts to F2, F3\u2026", "It becomes an error", "It refers to column B"], "explanation": "Named cells are treated as absolute references, so they don\u0027t shift when copied.", "level": 4, "q": "You defined the name \"TaxRate\" for cell F1 and copied the formula =B2*TaxRate down. What happens to the reference?"}, {"answer": 0, "choices": ["Adding, deleting and renaming sheets", "Changing cell values", "Opening the file", "Printing"], "explanation": "Protect Workbook protects the sheet structure. Protect Sheet blocks cell editing, and encrypting with a password blocks opening.", "level": 4, "q": "What does Protect Workbook prevent?"}, {"answer": 0, "choices": ["Check Developer in File \u2192 Options \u2192 Customize Ribbon", "Home \u2192 Developer", "View \u2192 Developer", "Press Ctrl + D"], "explanation": "The Developer tab is hidden by default. Show it from Customize Ribbon in Options.", "level": 4, "q": "How do you show the Developer tab needed for macros?"}, {"answer": 0, "choices": ["The lookup column doesn\u0027t have to be the leftmost column", "It always works in old versions of Excel", "It can only look up numbers", "It only does approximate match"], "explanation": "XLOOKUP takes the lookup and return ranges separately, so it can look to the left. Exact match is the default (Microsoft 365 / Excel 2021 or later).", "level": 4, "q": "What makes XLOOKUP more convenient than VLOOKUP?"}, {"answer": 0, "choices": ["=SUM(\u0027Apr:Jun\u0027!B2)", "=SUM(Apr+May+Jun)", "=SUM(B2:B2:B2)", "=SUMIF(Apr:Jun,B2)"], "explanation": "A 3D reference joining sheet names with \":\" totals the same cell on every sheet in between.", "level": 4, "q": "Which formula totals B2 on the \"Apr\", \"May\" and \"Jun\" sheets?"}, {"answer": 0, "choices": ["Lets you name intermediate results within a formula and reuse them", "Extracts rows that meet a condition", "Protects a sheet", "Creates hyperlinks"], "explanation": "LET avoids repeating the same calculation and makes formulas easier to read.", "level": 4, "q": "What does LET do?"}, {"answer": 0, "choices": ["Data \u2192 Edit Links", "Define Name", "Conditional formatting", "Goal Seek"], "explanation": "Edit Links (Workbook Links) lets you change the source of external references or break the links.", "level": 4, "q": "A formula refers to another workbook, and that file has moved. Which feature changes the source?"}]</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../../static/js/progress.js"></script>
+  <script src="../../../../../static/js/quiz.js"></script>
+</body>
+</html>

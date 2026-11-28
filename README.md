@@ -64,3 +64,9 @@ static/js/progress.js  学習進捗の保存
 1. このフォルダーを GitHub リポジトリに push する
 2. リポジトリの Settings → Pages → Source を「GitHub Actions」にする
 3. main ブランチに push するたびに自動でビルド・公開される
+
+## Androidアプリ
+
+`android/` に Android Studio 用のプロジェクトがあります（サイトを同梱したオフライン動作のアプリ）。
+開き方・ビルド方法は [android/README.md](android/README.md) を参照してください。
+サイトの内容を変えたら `python tools/build_android_assets.py` でアプリ側にも反映します。

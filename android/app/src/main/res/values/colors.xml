@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="word_blue">#2B579A</color>
+    <color name="excel_green">#217346</color>
+    <color name="background">#FBFAF6</color>
+    <color name="icon_background">#F3F6FA</color>
+</resources>
