@@ -1,0 +1,35 @@
+{
+  "note": "各サイトの内容や料金は変わることがあります。利用前に各サイトで確認してください。",
+  "categories": [
+    {
+      "name": "公式ドキュメント",
+      "sites": [
+        {"name": "Microsoft サポート", "url": "https://support.microsoft.com/ja-jp", "target": ["Word", "Excel", "PowerPoint", "Outlook"], "price": "無料", "description": "Microsoft公式のヘルプ。関数の正確な書式や、機能の使い方を調べるときに一番信頼できる情報源です。「Excel IF関数」のように検索すると公式ページが見つかります。"},
+        {"name": "Microsoft Learn", "url": "https://learn.microsoft.com/ja-jp/training/", "target": ["Microsoft 365", "Power Platform"], "price": "無料", "description": "Microsoft公式の学習サイト。Microsoft 365 や Teams、Power Automate など、Officeの周辺ツールを体系的に学べます。"}
+      ]
+    },
+    {
+      "name": "操作を調べる・読んで学ぶ",
+      "sites": [
+        {"name": "できるネット", "url": "https://dekiru.net/", "target": ["Word", "Excel", "PowerPoint", "Windows"], "price": "無料", "description": "書籍「できる」シリーズの編集部によるサイト。画面の画像付きで、初心者にも分かりやすい解説が豊富です。"},
+        {"name": "Office Hack", "url": "https://office-hack.com/", "target": ["Word", "Excel", "PowerPoint", "Outlook"], "price": "無料", "description": "Office製品の「やりたいこと」から操作方法を探せるサイト。困ったときの逆引きに便利です。"},
+        {"name": "Be Cool Users", "url": "https://www.becoolusers.com/", "target": ["Word", "Excel", "PowerPoint", "Outlook"], "price": "無料", "description": "パソコンインストラクターによる解説サイト。Office全般を、操作の理由まで丁寧に解説しています。"},
+        {"name": "インストラクターのネタ帳", "url": "https://www.relief.jp/", "target": ["Excel", "Word", "PowerPoint"], "price": "無料", "description": "Officeの細かな疑問や「なぜこうなるのか」を掘り下げて解説する老舗サイト。上級者の調べものにも役立ちます。"}
+      ]
+    },
+    {
+      "name": "Excelを深く学ぶ・自動化",
+      "sites": [
+        {"name": "エクセルの神髄", "url": "https://excel-ubara.com/", "target": ["Excel", "VBA"], "price": "無料", "description": "Excel VBAの入門から応用までを体系的に学べるサイト。関数やマクロの実例も豊富で、レベル4以降の学習に最適です。"},
+        {"name": "Office TANAKA", "url": "http://officetanaka.net/", "target": ["Excel", "VBA"], "price": "無料", "description": "Excel VBAの第一人者によるサイト。VBAの基本から、知っておきたい仕組みまで解説しています。"}
+      ]
+    },
+    {
+      "name": "動画で学ぶ",
+      "sites": [
+        {"name": "Udemy", "url": "https://www.udemy.com/ja/", "target": ["Word", "Excel", "PowerPoint", "VBA", "MOS対策"], "price": "有料（講座ごとに購入、セールあり）", "description": "動画講座のマーケットプレイス。MOS対策やExcel実務、VBA講座など、目的に合わせて講座を選べます。購入前にレビューやサンプル動画を確認しましょう。"},
+        {"name": "Schoo（スクー）", "url": "https://schoo.jp/", "target": ["Excel", "PowerPoint", "ビジネススキル"], "price": "一部無料・月額有料プラン", "description": "社会人向けのオンライン動画学習サービス。Officeスキルに加えて、資料作成やビジネスマナーなどの事務職に役立つ講座もあります。"}
+      ]
+    }
+  ]
+}

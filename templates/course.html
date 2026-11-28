@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ course.name }}{% endblock %}
+{% block body_class %}theme-{{ course.id }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › {{ course.name }}</nav>
+<h1 class="page-title">{{ course.name }} を学ぶ</h1>
+<p class="lead">{{ course.tagline }}。レベルを選んで、学習モードで知識を身に付けたら、クイズモードで確認しましょう。</p>
+
+<div class="level-list">
+  {% for lv in course.levels %}
+  <div class="level-card">
+    <div class="level-head">
+      <span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span>
+      <h2>{{ lv.title }}</h2>
+    </div>
+    <p>{{ lv.summary }}</p>
+    <p class="meta">レッスン {{ lv.lessons | length }} 個 ／ クイズ {{ lv.quiz | length }} 問</p>
+    <p class="progress-text" data-level-progress="{{ course.id }}-{{ lv.level }}" data-total="{{ lv.lessons | length }}"></p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('lesson', app_id=course.id, level=lv.level) }}">学習モード</a>
+      <a class="btn btn-outline" href="{{ url_for('level_quiz', app_id=course.id, level=lv.level) }}">クイズモード</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="mixed-quiz">
+  <h2>腕試し：総合クイズ</h2>
+  <p>全レベルの問題からランダムに10問出題します。</p>
+  <a class="btn" href="{{ url_for('mixed_quiz', app_id=course.id) }}">総合クイズに挑戦</a>
+</div>
+{% endblock %}

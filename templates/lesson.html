@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ course.name }} Lv.{{ lv.level }} {{ lv.title }}{% endblock %}
+{% block body_class %}theme-{{ course.id }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › <a href="{{ url_for('course', app_id=course.id) }}">{{ course.name }}</a> › Lv.{{ lv.level }}</nav>
+<div class="level-head">
+  <span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span>
+  <h1 class="page-title">{{ lv.title }}</h1>
+</div>
+<p class="lead">{{ lv.summary }}</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      {% for ls in lv.lessons %}
+      <li><a href="#{{ ls.id }}">{{ ls.title }}</a></li>
+      {% endfor %}
+    </ol>
+    <p class="progress-text" data-level-progress="{{ course.id }}-{{ lv.level }}" data-total="{{ lv.lessons | length }}"></p>
+  </aside>
+
+  <div class="lessons">
+    {% for ls in lv.lessons %}
+    <article class="lesson" id="{{ ls.id }}">
+      <h2><span class="lesson-no">{{ loop.index }}</span>{{ ls.title }}</h2>
+      {% for p in ls.body %}<p>{{ p }}</p>{% endfor %}
+      {% if ls.points %}
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul>{% for pt in ls.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if ls.shortcuts %}
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          {% for key, desc in ls.shortcuts %}
+          <tr><td><kbd>{{ key }}</kbd></td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="{{ course.id }}-{{ lv.level }}-{{ ls.id }}"> このレッスンを学習済みにする
+      </label>
+    </article>
+    {% endfor %}
+
+    <div class="next-step">
+      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
+      <a class="btn" href="{{ url_for('level_quiz', app_id=course.id, level=lv.level) }}">Lv.{{ lv.level }} のクイズに挑戦</a>
+      {% if lv.level < course.levels | length %}
+      <a class="btn btn-outline" href="{{ url_for('lesson', app_id=course.id, level=lv.level + 1) }}">次のレベルへ</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

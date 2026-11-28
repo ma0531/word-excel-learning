@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}ホーム{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Word・Excelを、<br class="sp">事務職で通用するレベルまで。</h1>
+  <p>まったくの初心者から、事務に慣れた人のスキルアップまで。<br>4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。</p>
+</section>
+
+<section class="course-cards">
+  {% for c in courses %}
+  <a class="course-card theme-{{ c.id }}" href="{{ url_for('course', app_id=c.id) }}">
+    <div class="course-icon">{{ c.name[0] }}</div>
+    <div>
+      <h2>{{ c.name }}</h2>
+      <p>{{ c.tagline }}</p>
+      <p class="progress-text" data-course-progress="{{ c.id }}" data-total="{{ c.levels | map(attribute='lessons') | map('length') | sum }}"></p>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+
+<section>
+  <h2 class="section-title">4つのレベル</h2>
+  <ol class="level-guide">
+    <li><span class="lv-badge lv-1">Lv.1</span><strong>最低限の知識</strong>：まずはここから。入力・保存・印刷などの基本操作。</li>
+    <li><span class="lv-badge lv-2">Lv.2</span><strong>事務職でよく使われる知識</strong>：毎日の業務で使う定番の機能。</li>
+    <li><span class="lv-badge lv-3">Lv.3</span><strong>事務職で覚えていた方がよい知識</strong>：効率とミス防止で差がつく機能。</li>
+    <li><span class="lv-badge lv-4">Lv.4</span><strong>滅多に使わないが覚えておくとよい知識</strong>：いざというときに頼れる応用機能。</li>
+  </ol>
+</section>
+
+<section class="sub-links">
+  <a class="sub-link" href="{{ url_for('certifications') }}">
+    <h3>Word・Excel関連の資格</h3>
+    <p>MOS、日商PC検定など、スキルを証明できる資格を一覧で比較。</p>
+  </a>
+  <a class="sub-link" href="{{ url_for('sites') }}">
+    <h3>おすすめ学習サイト</h3>
+    <p>PowerPointやOutlookなど、他のオフィス系ソフトも学べるサイトを紹介。</p>
+  </a>
+</section>
+{% endblock %}

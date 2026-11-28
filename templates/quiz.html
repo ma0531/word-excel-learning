@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body_class %}theme-{{ course.id }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › <a href="{{ url_for('course', app_id=course.id) }}">{{ course.name }}</a> › クイズ</nav>
+<h1 class="page-title">{{ title }}</h1>
+<p class="lead best-score" data-best-score="{{ quiz_key }}"></p>
+
+<div id="quiz" class="quiz" data-quiz-key="{{ quiz_key }}" data-count="{{ count }}">
+  <noscript><p>クイズを利用するには JavaScript を有効にしてください。</p></noscript>
+</div>
+
+<div class="quiz-links">
+  {% if lv %}
+  <a href="{{ url_for('lesson', app_id=course.id, level=lv.level) }}">← Lv.{{ lv.level }} の学習モードに戻る</a>
+  {% else %}
+  <a href="{{ url_for('course', app_id=course.id) }}">← {{ course.name }} のトップに戻る</a>
+  {% endif %}
+</div>
+
+<script type="application/json" id="quiz-data">{{ questions | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ cert.name }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › <a href="{{ url_for('certifications') }}">資格一覧</a> › {{ cert.name }}</nav>
+<h1 class="page-title">{{ cert.name }}</h1>
+
+<dl class="cert-info">
+  <dt>主催・運営</dt><dd>{{ cert.organizer }}</dd>
+  <dt>対象</dt><dd>{{ cert.target | join('、') }}</dd>
+  <dt>レベル・級</dt><dd>{{ cert.levels }}</dd>
+  <dt>試験形式</dt><dd>{{ cert.format }}</dd>
+  <dt>難易度（目安）</dt><dd class="stars">{{ '★' * cert.difficulty }}{{ '☆' * (5 - cert.difficulty) }}</dd>
+  <dt>おすすめの人</dt><dd>{{ cert.recommended_for }}</dd>
+</dl>
+
+<section class="cert-body">
+  <h2>どんな資格？</h2>
+  {% for p in cert.description %}<p>{{ p }}</p>{% endfor %}
+  <h2>勉強のコツ</h2>
+  <p>{{ cert.study_tips }}</p>
+  <h2>公式サイト</h2>
+  <p><a href="{{ cert.url }}" target="_blank" rel="noopener">{{ cert.url }}</a></p>
+  <p class="notice">{{ note }}</p>
+</section>
+
+<p><a href="{{ url_for('certifications') }}">← 資格一覧に戻る</a></p>
+{% endblock %}

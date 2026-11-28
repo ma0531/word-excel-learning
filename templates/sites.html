@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}おすすめ学習サイト{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">ホーム</a> › おすすめ学習サイト</nav>
+<h1 class="page-title">オフィス系ソフトのおすすめ学習サイト</h1>
+<p class="lead">Word・Excelに加えて、PowerPointやOutlookなど、他のオフィス系ソフトを学ぶときに役立つサイトを紹介します。</p>
+<p class="notice">{{ data.note }}</p>
+
+{% for cat in data.categories %}
+<section>
+  <h2 class="section-title">{{ cat.name }}</h2>
+  <div class="site-cards">
+    {% for s in cat.sites %}
+    <div class="site-card">
+      <h3><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a></h3>
+      <p class="tags">{% for t in s.target %}<span class="tag">{{ t }}</span>{% endfor %}<span class="tag tag-price">{{ s.price }}</span></p>
+      <p>{{ s.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

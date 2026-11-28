@@ -1,0 +1,55 @@
+# オフィス事務スキル道場（Word・Excel 学習サイト）
+
+Word・Excel を、初心者から事務職の実務レベルまで 4 段階で学べる学習サイトです。
+Python（Flask）で作成し、Frozen-Flask で静的 HTML に書き出して GitHub Pages で公開します。
+
+## 主な機能
+
+- **学習モード**：Word / Excel それぞれ 4 レベルのレッスン（解説・ポイント・ショートカットキー）
+  1. 最低限の知識
+  2. 事務職でよく使われる知識
+  3. 事務職で覚えていた方がよい知識
+  4. 滅多に使わないが覚えておくとよい知識
+- **クイズモード**：レベル別クイズ＋全レベルからランダム 10 問の総合クイズ（解説・復習付き）
+- **資格一覧／資格詳細**：MOS、日商PC検定などの比較と詳細
+- **おすすめ学習サイト**：PowerPoint・Outlook なども含むオフィス系の学習サイト紹介
+- 学習済みチェックとクイズの最高記録をブラウザ（localStorage）に保存
+
+## 動かし方
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   / macOS・Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py          # http://127.0.0.1:5000/ で確認
+python freeze.py       # build/ に静的サイトを書き出す
+```
+
+## フォルダー構成
+
+```
+app.py                 Flask アプリ（ページのルーティング）
+freeze.py              静的サイト書き出し（GitHub Pages 用）
+data/word.json         Word のレッスンとクイズ
+data/excel.json        Excel のレッスンとクイズ
+data/certifications.json  資格一覧
+data/sites.json        おすすめ学習サイト
+templates/             画面（Jinja2 テンプレート）
+static/css/style.css   デザイン
+static/js/quiz.js      クイズの動作
+static/js/progress.js  学習進捗の保存
+.github/workflows/deploy.yml  main へ push すると GitHub Pages に自動公開
+```
+
+## コンテンツの追加方法
+
+レッスンやクイズは `data/*.json` を編集するだけで追加できます（プログラムの変更は不要）。
+
+- レッスン：`levels[].lessons[]` に `id`・`title`・`body`・`points`・`shortcuts` を追加
+- クイズ：`levels[].quiz[]` に `q`（問題）・`choices`（選択肢）・`answer`（正解の番号、0 始まり）・`explanation`（解説）を追加
+
+## GitHub Pages で公開する
+
+1. このフォルダーを GitHub リポジトリに push する
+2. リポジトリの Settings → Pages → Source を「GitHub Actions」にする
+3. main ブランチに push するたびに自動でビルド・公開される
