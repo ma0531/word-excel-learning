@@ -22,7 +22,16 @@
         "Exams are offered per version (Microsoft 365 Apps, etc.). Take the one that matches the version you normally use."
       ],
       "study_tips": "The fastest route is to repeat the official textbook and its practice exams, solving tasks within the time limit.",
-      "url": "https://mos.odyssey-com.co.jp/"
+      "url": "https://mos.odyssey-com.co.jp/",
+      "fee": [
+        "Associate and Expert levels: 12,980 yen (standard price)",
+        "Student price: 9,680 yen"
+      ],
+      "schedule": [
+        "On-demand exams: held almost every day at test centers across Japan (times vary by center)",
+        "Nationwide exams: held on set Sundays several times a year (next: December 13, 2026; applications closed)"
+      ],
+      "fee_url": "https://mos.odyssey-com.co.jp/exam/examfee.html"
     },
     {
       "id": "nissho-pc",
@@ -43,7 +52,19 @@
         "Grade 3 covers basic business documents and tables, Grade 2 efficiency and analysis in work, and Grade 1 advanced use in real business."
       ],
       "study_tips": "Business document formats and manners (Word Level 2 on this site) are also tested. Don't forget to prepare for the knowledge section.",
-      "url": "https://www.kentei.ne.jp/pc"
+      "url": "https://www.kentei.ne.jp/pc",
+      "fee": [
+        "Grade 1: 11,000 yen",
+        "Grade 2: 7,700 yen",
+        "Grade 3: 5,500 yen",
+        "Basic: 4,400 yen",
+        "(Checked for Document Creation and Data Utilization; fee is per subject)"
+      ],
+      "schedule": [
+        "Grades 2, 3 and Basic: online exams held whenever the test center schedules them",
+        "Grade 1: two fixed dates a year (1st Sunday of October and 3rd Sunday of February; next: February 21, 2027)"
+      ],
+      "fee_url": "https://www.kentei.ne.jp/datautilization"
     },
     {
       "id": "certify",
@@ -62,7 +83,18 @@
         "Grade 3 covers basic document and table creation, Grade 2 applied operations at a practical level, and Grade 1 mastery of advanced features."
       ],
       "study_tips": "Use past papers and official workbooks to practice finishing documents and tables exactly as instructed.",
-      "url": "https://www.sikaku.gr.jp/"
+      "url": "https://www.sikaku.gr.jp/",
+      "fee": [
+        "Grade 1: 8,600 yen",
+        "Grade 2: 7,500 yen",
+        "Grade 3: 6,400 yen",
+        "(Same for Word and Excel)"
+      ],
+      "schedule": [
+        "On-demand exams: at certified test centers on dates set by each center",
+        "Public exams: online from home or work on dates set by Certify (next: January 24, 2027)"
+      ],
+      "fee_url": "https://www.sikaku.gr.jp/ns/el/introduction/range/"
     },
     {
       "id": "jpsk",
@@ -82,7 +114,19 @@
         "Its finely divided grades make it easy even for beginners to set goals."
       ],
       "study_tips": "The word processing test has a speed section, so practice typing regularly.",
-      "url": "https://www.goukaku.ne.jp/"
+      "url": "https://www.goukaku.ne.jp/",
+      "fee": [
+        "Japanese Word Processing: Grade 4 1,800 yen / Grade 3 2,300 yen / Pre-2 2,600 yen / Grade 2 2,800 yen / Pre-1 3,100 yen / Grade 1 3,300 yen / Shodan 5,300 yen",
+        "The Information Processing (Spreadsheet) test is listed in the same fee table",
+        "* Registered test schools may apply a special fee"
+      ],
+      "schedule": [
+        "Four times a year (FY2026: July, October, December, February)",
+        "Word Processing: December 6, 2026 and February 21, 2027",
+        "Spreadsheet: December 13, 2026 and February 28, 2027",
+        "* Mainly taken in groups at schools; schools may shift the date by up to 10 days"
+      ],
+      "fee_url": "https://www.goukaku.ne.jp/info.html"
     },
     {
       "id": "cs",
@@ -101,7 +145,18 @@
         "It is often taken at the end of vocational training and serves as proof of skills when returning to work or changing jobs."
       ],
       "study_tips": "Focus on finishing what you learned in training accurately within the time limit.",
-      "url": "https://www.javada.or.jp/"
+      "url": "https://www.javada.or.jp/",
+      "fee": [
+        "Grade 1: 9,070 yen",
+        "Grade 2: 7,810 yen",
+        "Grade 3: 6,450 yen",
+        "(Same for Word Processing and Spreadsheet)"
+      ],
+      "schedule": [
+        "Held from May to the following March each year",
+        "Applications accepted April to March; ask your prefectural vocational ability development association for dates"
+      ],
+      "fee_url": "https://www.javada.or.jp/jigyou/gino/sinsa_comp/jyukensei-word.html"
     },
     {
       "id": "vba",
@@ -120,7 +175,15 @@
         "Basic covers fundamentals such as variables, conditions and loops; Standard covers arrays, error handling and building practical programs."
       ],
       "study_tips": "Writing and running code in the VBE yourself speeds up understanding.",
-      "url": "https://vbae.odyssey-com.co.jp/"
+      "url": "https://vbae.odyssey-com.co.jp/",
+      "fee": [
+        "Excel VBA Basic: 13,200 yen (11,880 yen with discount program)",
+        "Excel VBA Standard: 14,850 yen (13,420 yen with discount program)"
+      ],
+      "schedule": [
+        "Held on demand at test centers across Japan (dates vary by center)"
+      ],
+      "fee_url": "https://vbae.odyssey-com.co.jp/about/excel_basic.html"
     },
     {
       "id": "itpass",
@@ -138,7 +201,15 @@
         "It doesn't test Word or Excel operation itself, but questions on spreadsheet concepts (functions, references) can appear, and it is popular as proof of IT literacy for office workers."
       ],
       "study_tips": "The standard approach is one reference book plus repeating past exams (published on the IPA website).",
-      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/"
+      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/",
+      "fee": [
+        "7,500 yen"
+      ],
+      "schedule": [
+        "Held on demand all year at test centers across Japan (CBT, 120 minutes)"
+      ],
+      "fee_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/examination/exam_summary.html"
     }
-  ]
+  ],
+  "checked_at": "November 28, 2026"
 }

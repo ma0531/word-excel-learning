@@ -258,7 +258,7 @@ def certification_detail(lang, cert_id):
     cert = next((c for c in data["items"] if c["id"] == cert_id), None)
     if cert is None:
         abort(404)
-    return render_template("certification_detail.html", cert=cert, note=data["note"])
+    return render_template("certification_detail.html", cert=cert, note=data["note"], checked_at=data.get("checked_at"))
 
 
 @route("/sites/")

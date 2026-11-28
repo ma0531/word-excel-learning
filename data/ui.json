@@ -204,8 +204,8 @@
     "en": "Certifications"
   },
   "cert_lead": {
-    "ja": "スキルを客観的に証明できる資格を比較できます。資格名を選ぶと詳細が表示されます。",
-    "en": "Compare certifications that objectively prove your skills. Select one to see the details."
+    "ja": "スキルを客観的に証明できる資格を比較できます。",
+    "en": "Compare certifications that objectively prove your skills."
   },
   "cert_col_name": {
     "ja": "資格名",
@@ -342,5 +342,25 @@
   "level_guide_go": {
     "ja": "Lv.{n}の{app}学習モードへ",
     "en": "Go to {app} Lv.{n} Study Mode"
+  },
+  "cert_lead_hint": {
+    "ja": "資格名を選ぶと詳細が表示されます。",
+    "en": "Select a certification name to see the details."
+  },
+  "cert_fee": {
+    "ja": "受験料（税込）",
+    "en": "Exam fee (tax incl.)"
+  },
+  "cert_schedule": {
+    "ja": "試験日・実施時期",
+    "en": "Exam dates"
+  },
+  "cert_checked": {
+    "ja": "受験料・試験日は{date}時点で公式サイトの情報を確認したものです。変更される場合があるので、最新情報は必ず公式サイトで確認してください。",
+    "en": "Fees and dates were checked on the official sites as of {date}. They may change, so always confirm the latest information on the official site."
+  },
+  "cert_fee_source": {
+    "ja": "受験料・日程の公式ページ",
+    "en": "Official fee and schedule page"
   }
 }

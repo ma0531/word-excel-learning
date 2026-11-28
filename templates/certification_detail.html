@@ -10,8 +10,11 @@
   <dt>{{ t('cert_col_levels') }}</dt><dd>{{ cert.levels }}</dd>
   <dt>{{ t('cert_format') }}</dt><dd>{{ cert.format }}</dd>
   <dt>{{ t('cert_difficulty') }}</dt><dd class="stars">{{ '★' * cert.difficulty }}{{ '☆' * (5 - cert.difficulty) }}</dd>
+  {% if cert.fee %}<dt>{{ t('cert_fee') }}</dt><dd><ul class="plain">{% for f in cert.fee %}<li>{{ f }}</li>{% endfor %}</ul></dd>{% endif %}
+  {% if cert.schedule %}<dt>{{ t('cert_schedule') }}</dt><dd><ul class="plain">{% for f in cert.schedule %}<li>{{ f }}</li>{% endfor %}</ul></dd>{% endif %}
   <dt>{{ t('cert_for') }}</dt><dd>{{ cert.recommended_for }}</dd>
 </dl>
+{% if cert.fee and checked_at %}<p class="notice">{{ t('cert_checked', date=checked_at) }}{% if cert.fee_url %} <a href="{{ cert.fee_url }}" target="_blank" rel="noopener">{{ t('cert_fee_source') }}</a>{% endif %}</p>{% endif %}
 
 <section class="cert-body">
   <h2>{{ t('cert_what') }}</h2>

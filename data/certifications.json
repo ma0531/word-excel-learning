@@ -5,7 +5,13 @@
       "id": "mos",
       "name": "MOS（マイクロソフト オフィス スペシャリスト）",
       "organizer": "マイクロソフト（日本での運営：株式会社オデッセイ コミュニケーションズ）",
-      "target": ["Word", "Excel", "PowerPoint", "Outlook", "Access"],
+      "target": [
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "Outlook",
+        "Access"
+      ],
       "levels": "Word・Excelは「一般レベル（アソシエイト）」と「上級レベル（エキスパート）」",
       "format": "パソコンを使った実技試験（CBT）。全国の試験会場で随時・一斉試験",
       "difficulty": 3,
@@ -16,13 +22,26 @@
         "試験はバージョン（Microsoft 365 Apps など）ごとに実施されます。普段使っているバージョンに合わせて受験しましょう。"
       ],
       "study_tips": "公式テキストと付属の模擬試験で、制限時間内に解く練習を繰り返すのが近道です。",
-      "url": "https://mos.odyssey-com.co.jp/"
+      "url": "https://mos.odyssey-com.co.jp/",
+      "fee": [
+        "一般レベル・上級レベル（エキスパート）とも 一般価格 12,980円",
+        "学割価格 9,680円"
+      ],
+      "schedule": [
+        "随時試験：全国の試験会場でほぼ毎日実施（日時は会場ごとに異なる）",
+        "全国一斉試験：年に数回、決まった日曜日に実施（直近は2026年12月13日。申込受付は終了）"
+      ],
+      "fee_url": "https://mos.odyssey-com.co.jp/exam/examfee.html"
     },
     {
       "id": "nissho-pc",
       "name": "日商PC検定（文書作成・データ活用・プレゼン資料作成）",
       "organizer": "日本商工会議所・各地商工会議所",
-      "target": ["Word（文書作成）", "Excel（データ活用）", "PowerPoint（プレゼン資料作成）"],
+      "target": [
+        "Word（文書作成）",
+        "Excel（データ活用）",
+        "PowerPoint（プレゼン資料作成）"
+      ],
       "levels": "1級・2級・3級・Basic（基礎級）",
       "format": "ネット試験（各地の試験会場で随時実施）。知識科目と実技科目",
       "difficulty": 3,
@@ -33,13 +52,28 @@
         "3級は基本的なビジネス文書・表作成、2級は業務の効率化や分析、1級は企業実務での高度な活用が目安です。"
       ],
       "study_tips": "ビジネス文書の書式・マナー（本サイトのWordレベル2）も出題範囲です。知識科目の対策も忘れずに。",
-      "url": "https://www.kentei.ne.jp/pc"
+      "url": "https://www.kentei.ne.jp/pc",
+      "fee": [
+        "1級 11,000円",
+        "2級 7,700円",
+        "3級 5,500円",
+        "Basic 4,400円",
+        "（文書作成・データ活用で確認。科目ごとの料金）"
+      ],
+      "schedule": [
+        "2級・3級・Basic：ネット試験のため、試験会場が日時を決めて随時実施",
+        "1級：年2回の統一試験日（10月第1日曜日・2月第3日曜日。次回は2027年2月21日）"
+      ],
+      "fee_url": "https://www.kentei.ne.jp/datautilization"
     },
     {
       "id": "certify",
       "name": "Word文書処理技能認定試験・Excel表計算処理技能認定試験",
       "organizer": "株式会社サーティファイ",
-      "target": ["Word", "Excel"],
+      "target": [
+        "Word",
+        "Excel"
+      ],
       "levels": "1級・2級・3級",
       "format": "実技試験（会場試験・在宅試験など）。1級は知識試験もあり",
       "difficulty": 2,
@@ -49,13 +83,27 @@
         "3級は基本的な文書・表作成、2級は実務レベルの応用操作、1級は高度な機能を使いこなす力が目安です。"
       ],
       "study_tips": "過去問題や公式問題集で、指示通りに文書・表を仕上げる練習をしましょう。",
-      "url": "https://www.sikaku.gr.jp/"
+      "url": "https://www.sikaku.gr.jp/",
+      "fee": [
+        "1級 8,600円",
+        "2級 7,500円",
+        "3級 6,400円",
+        "（Word・Excelとも同額）"
+      ],
+      "schedule": [
+        "随時試験：認定された試験会場で、会場が決めた日に受験",
+        "公開試験：サーティファイが決めた日程に在宅・在社でWeb受験（直近は2027年1月24日）"
+      ],
+      "fee_url": "https://www.sikaku.gr.jp/ns/el/introduction/range/"
     },
     {
       "id": "jpsk",
       "name": "日本語ワープロ検定・情報処理技能検定（表計算）",
       "organizer": "日本情報処理検定協会",
-      "target": ["Word（ワープロ）", "Excel（表計算）"],
+      "target": [
+        "Word（ワープロ）",
+        "Excel（表計算）"
+      ],
       "levels": "初段〜1級〜4級・準級など（試験により異なる）",
       "format": "実技試験（学校・団体での受験が中心）",
       "difficulty": 2,
@@ -66,13 +114,28 @@
         "細かく級が分かれているため、初心者でも目標を立てやすいのが特徴です。"
       ],
       "study_tips": "ワープロ検定は速度部門があるため、日頃からタイピング練習をしておきましょう。",
-      "url": "https://www.goukaku.ne.jp/"
+      "url": "https://www.goukaku.ne.jp/",
+      "fee": [
+        "日本語ワープロ検定：4級 1,800円／3級 2,300円／準2級 2,600円／2級 2,800円／準1級 3,100円／1級 3,300円／初段 5,300円",
+        "情報処理技能検定（表計算）も同じ料金表に掲載",
+        "※協会が認めた試験会場校では特定受験料が適用される場合あり"
+      ],
+      "schedule": [
+        "年4回（2026年度は7月・10月・12月・2月）",
+        "日本語ワープロ：2026年12月6日、2027年2月21日",
+        "表計算：2026年12月13日、2027年2月28日",
+        "※学校などでの団体受験が原則。試験会場校の届け出で前後10日の移動あり"
+      ],
+      "fee_url": "https://www.goukaku.ne.jp/info.html"
     },
     {
       "id": "cs",
       "name": "コンピュータサービス技能評価試験（ワープロ部門・表計算部門）",
       "organizer": "中央職業能力開発協会（JAVADA）",
-      "target": ["Word（ワープロ部門）", "Excel（表計算部門）"],
+      "target": [
+        "Word（ワープロ部門）",
+        "Excel（表計算部門）"
+      ],
       "levels": "1級・2級・3級",
       "format": "実技試験（都道府県職業能力開発協会などで実施）",
       "difficulty": 2,
@@ -82,13 +145,27 @@
         "職業訓練の修了時に受験することが多く、再就職・転職の際のスキル証明になります。"
       ],
       "study_tips": "訓練で学んだ内容を、制限時間内に正確に仕上げる練習が中心になります。",
-      "url": "https://www.javada.or.jp/"
+      "url": "https://www.javada.or.jp/",
+      "fee": [
+        "1級 9,070円",
+        "2級 7,810円",
+        "3級 6,450円",
+        "（ワープロ部門・表計算部門とも同額）"
+      ],
+      "schedule": [
+        "毎年5月〜翌年3月に実施",
+        "申請受付は4月〜翌年3月。日程は各都道府県職業能力開発協会に問い合わせ"
+      ],
+      "fee_url": "https://www.javada.or.jp/jigyou/gino/sinsa_comp/jyukensei-word.html"
     },
     {
       "id": "vba",
       "name": "VBAエキスパート（Excel VBA ベーシック／スタンダード）",
       "organizer": "株式会社オデッセイ コミュニケーションズ",
-      "target": ["Excel VBA", "Access VBA"],
+      "target": [
+        "Excel VBA",
+        "Access VBA"
+      ],
       "levels": "Excel VBA はベーシック・スタンダード",
       "format": "CBT（選択式の知識試験）。全国の試験会場で随時実施",
       "difficulty": 4,
@@ -98,13 +175,23 @@
         "ベーシックは変数・条件分岐・繰り返しなどの基本文法、スタンダードは配列やエラー処理、実用的なプログラムの作成が目安です。"
       ],
       "study_tips": "実際にVBEでコードを書き、動かしながら覚えると理解が早まります。",
-      "url": "https://vbae.odyssey-com.co.jp/"
+      "url": "https://vbae.odyssey-com.co.jp/",
+      "fee": [
+        "Excel VBA ベーシック 13,200円（割引受験制度 11,880円）",
+        "Excel VBA スタンダード 14,850円（割引受験制度 13,420円）"
+      ],
+      "schedule": [
+        "全国の試験会場で随時実施（試験日は会場ごとに異なる）"
+      ],
+      "fee_url": "https://vbae.odyssey-com.co.jp/about/excel_basic.html"
     },
     {
       "id": "itpass",
       "name": "ITパスポート試験",
       "organizer": "独立行政法人 情報処理推進機構（IPA）",
-      "target": ["IT全般（表計算の知識を含む）"],
+      "target": [
+        "IT全般（表計算の知識を含む）"
+      ],
       "levels": "単一（国家試験）",
       "format": "CBT（選択式）。全国の試験会場で随時実施",
       "difficulty": 3,
@@ -114,7 +201,15 @@
         "Word・Excelの操作そのものの試験ではありませんが、表計算の考え方（関数・参照）の問題が出題されることがあり、事務職のITリテラシー証明として人気があります。"
       ],
       "study_tips": "参考書1冊と過去問題（IPAの公式サイトで公開）の反復が定番の学習法です。",
-      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/"
+      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/",
+      "fee": [
+        "7,500円"
+      ],
+      "schedule": [
+        "全国の試験会場で年間を通じて随時実施（CBT方式・試験時間120分）"
+      ],
+      "fee_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/examination/exam_summary.html"
     }
-  ]
+  ],
+  "checked_at": "2026年11月28日"
 }
