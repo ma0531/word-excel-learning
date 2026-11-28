@@ -2,8 +2,8 @@
 {% block title %}ホーム{% endblock %}
 {% block content %}
 <section class="hero">
-  <h1><span class="hl-word">Word</span>・<span class="hl-excel">Excel</span>を、<br class="sp">事務職で通用するレベルまで。</h1>
-  <p>まったくの初心者から、事務に慣れた人のスキルアップまで。<br>4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。</p>
+  <h1><span class="hl-word">Word</span>・<span class="hl-excel">Excel</span>スキルを、<br><span class="nw">まったくの初心者から</span><span class="nw">事務に慣れた人の</span><span class="nw">スキルアップまで。</span></h1>
+  <p>4つのレベルで「学習モード」と「クイズモード」を行き来しながら身に付けましょう。</p>
   {% set ns = namespace(lessons=0, quiz=0) %}
   {% for c in courses %}{% for lv in c.levels %}{% set ns.lessons = ns.lessons + lv.lessons|length %}{% set ns.quiz = ns.quiz + lv.quiz|length %}{% endfor %}{% endfor %}
   <ul class="hero-stats">

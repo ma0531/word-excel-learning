@@ -78,7 +78,7 @@ main.container { padding-top: 24px; padding-bottom: 48px; }
 
 /* home */
 .hero { text-align: center; padding: 48px 0 24px; }
-.hero h1 { font-size: 2.3rem; line-height: 1.45; margin: 0 0 16px; color: #12203a; font-weight: 800; }
+.hero h1 { font-size: 2.1rem; line-height: 1.45; margin: 0 0 16px; color: #12203a; font-weight: 800; }
 .hero h1 .hl-word { color: var(--word); }
 .hero h1 .hl-excel { color: var(--excel); }
 .hero p { color: var(--muted); font-size: 1.05rem; }
@@ -254,3 +254,4 @@ kbd { font-family: inherit; background: #fff; border: 1px solid #cbd5e1; border-
 }
 .fig, .xl { min-width: 0; max-width: 100%; } .quiz { min-width: 0; }
 .lessons { grid-template-columns: minmax(0, 1fr); } .lesson { min-width: 0; }
+.nw { display: inline-block; }
