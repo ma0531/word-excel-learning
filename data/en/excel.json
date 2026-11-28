@@ -313,6 +313,138 @@
               "caption": "C2 divides by 0, giving #DIV/0!; C3 divides by text, giving #VALUE!"
             }
           ]
+        },
+        {
+          "id": "select-range",
+          "title": "Selecting ranges quickly",
+          "body": [
+            "Click the first cell of a range, then hold Shift and click the last cell to select everything in between.",
+            "Ctrl + Shift + arrow keys select all the way to the edge of the data. To select a whole table, click a cell in it and press Ctrl + A.",
+            "Hold Ctrl while dragging to select separate ranges at the same time."
+          ],
+          "points": [
+            "Don't drag to select thousands of rows. The keyboard is instant and accurate"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Shift + 矢印キー",
+              "Select to the edge of the data"
+            ],
+            [
+              "Ctrl + A",
+              "Select the table / whole sheet"
+            ]
+          ]
+        },
+        {
+          "id": "copy-move",
+          "title": "Copying and moving cells",
+          "body": [
+            "Point to the border of the selected cells until the pointer becomes a four-headed arrow: drag to move, or hold Ctrl and drag to copy.",
+            "Cells copied with Ctrl + C get a moving dotted border; select the destination and press Enter to paste. Press Esc to clear the dotted border."
+          ],
+          "points": [
+            "Moving a formula keeps its references; copying shifts relative references"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "clear",
+          "title": "Delete vs Clear",
+          "body": [
+            "The Delete key removes only the cell contents; formatting such as colors, borders and number formats remains.",
+            "Home → Clear offers Clear All, Clear Formats, Clear Contents and more. If a leftover date format turns numbers you type into dates, use Clear Formats.",
+            "To remove whole rows or columns, right-click → Delete."
+          ],
+          "points": [
+            "Delete removes the cells themselves and shifts neighbors; Clear leaves the cells in place"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "wrap-text",
+          "title": "Alignment, wrap text and line breaks in cells",
+          "body": [
+            "The Alignment group on the Home tab aligns text left, center or right, and top, middle or bottom.",
+            "Turn on Wrap Text to show long text on multiple lines within the column width.",
+            "To break a line at a specific place inside a cell, press Alt + Enter."
+          ],
+          "points": [
+            "Enter alone moves to the next cell. Use Alt + Enter for a line break in a cell"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Enter",
+              "Line break within a cell"
+            ]
+          ]
+        },
+        {
+          "id": "merge",
+          "title": "Merging cells and its pitfalls",
+          "body": [
+            "Merge & Center combines several cells into one and centers a title or similar text.",
+            "However, merged cells break sorting, filtering and copying. Avoid merging inside data tables; to center text visually, use Center Across Selection (Format Cells → Alignment → Horizontal)."
+          ],
+          "points": [
+            "Don't merge in tables you will analyze. Keep merges for title rows only"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "autofill-options",
+          "title": "Getting more from AutoFill",
+          "body": [
+            "Dragging the fill handle on the number 1 copies 1. Hold Ctrl while dragging to create a series 1, 2, 3…",
+            "The AutoFill Options button that appears afterward lets you switch between Copy Cells, Fill Series, Fill Without Formatting and so on.",
+            "If the neighboring column has data, double-click the fill handle to copy all the way down to the last row of the table."
+          ],
+          "points": [
+            "Use Fill Without Formatting to copy formulas without messing up borders and colors"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "status-bar",
+          "title": "Checking totals and averages in the Status Bar",
+          "body": [
+            "Select cells with numbers and the Status Bar at the bottom right shows the Average, Count and Sum.",
+            "Right-click the Status Bar to also show Maximum, Minimum, Numerical Count and more. Great for quick checks without writing formulas."
+          ],
+          "points": [
+            "Before re-adding with a calculator, select the range and look at the Status Bar"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "input-tips",
+          "title": "Tips for entering numbers, dates and text",
+          "body": [
+            "To keep a leading zero, as in 001, type an apostrophe first ('001) or set the cell's format to Text.",
+            "Typing 1/2 becomes a date (January 2). To enter a fraction, type 0 1/2.",
+            "Typing (1) turns into -1. To show it as typed, enter '(1)."
+          ],
+          "points": [
+            "Control Excel's helpful-but-unwanted conversions with number formats or a leading apostrophe"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "notes-comments",
+          "title": "Notes and comments",
+          "body": [
+            "Right-click a cell → New Note to attach an explanation. A red triangle appears in the corner, and hovering shows the note.",
+            "New Comment (Microsoft 365) is a threaded conversation where you can @mention people and reply. Use it for review requests in shared workbooks."
+          ],
+          "points": [
+            "Leaving notes on why a number is what it is makes handovers much smoother"
+          ],
+          "shortcuts": [
+            [
+              "Shift + F2",
+              "Insert/edit a note (comment)"
+            ]
+          ]
         }
       ],
       "quiz": [
@@ -1063,6 +1195,199 @@
             ]
           ],
           "figures": []
+        },
+        {
+          "id": "custom-format",
+          "title": "Custom number formats",
+          "body": [
+            "Format Cells → Number → Custom lets you create your own formats. The value stays the same; only the appearance changes.",
+            "Examples: #,##0\"円\" shows 1,500円; 0000 shows 0012; yyyy/mm/dd(aaa) shows 2026/11/28(土) (aaa = Japanese weekday; use ddd for Sat).",
+            "Typing 円 as text breaks calculations, but adding it with a number format keeps the value numeric."
+          ],
+          "points": [
+            "The golden rule: don't type units, add them with number formats"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "rows": [
+                [
+                  "Value entered",
+                  "Format",
+                  "Display"
+                ],
+                [
+                  1500,
+                  "#,##0\"円\"",
+                  "1,500円"
+                ],
+                [
+                  12,
+                  "0000",
+                  "0012"
+                ],
+                [
+                  "2026/11/28",
+                  "yyyy/mm/dd(ddd)",
+                  "2026/11/28(Sat)"
+                ]
+              ],
+              "caption": "The same value looks different depending on its number format"
+            }
+          ]
+        },
+        {
+          "id": "rank",
+          "title": "Ranking with RANK.EQ",
+          "body": [
+            "RANK.EQ returns the position of a number within a range. Syntax: =RANK.EQ(number, ref, order)",
+            "Order 0 (or omitted) ranks largest first; 1 ranks smallest first. Equal values get the same rank."
+          ],
+          "points": [
+            "Make the range absolute ($) before copying"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=RANK.EQ(B2,$B$2:$B$4)",
+              "rows": [
+                [
+                  "Branch",
+                  "Sales",
+                  "Rank"
+                ],
+                [
+                  "Tokyo",
+                  360,
+                  1
+                ],
+                [
+                  "Osaka",
+                  190,
+                  3
+                ],
+                [
+                  "Nagoya",
+                  240,
+                  2
+                ]
+              ],
+              "caption": "Enter =RANK.EQ(B2,$B$2:$B$4) in C2 and copy down"
+            }
+          ]
+        },
+        {
+          "id": "date-parts",
+          "title": "Functions that split and build dates",
+          "body": [
+            "YEAR, MONTH and DAY extract the year, month and day from a date. For example, =MONTH(A2) gets just the month for monthly summaries.",
+            "DATE builds a date from year, month and day numbers. Example: =DATE(2026,4,1) gives 2026/4/1.",
+            "Combined with TODAY, the first of this month is =DATE(YEAR(TODAY()),MONTH(TODAY()),1)."
+          ],
+          "points": [
+            "Dates typed as text like \"April\" can't be calculated. Enter real dates and extract parts with functions"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "text-clean",
+          "title": "Cleaning text (TRIM, SUBSTITUTE, ASC)",
+          "body": [
+            "TRIM removes extra spaces (leaving single spaces between words).",
+            "SUBSTITUTE replaces part of a string. Example: =SUBSTITUTE(A2,\"-\",\"\") removes hyphens from phone numbers.",
+            "ASC converts full-width letters, digits and katakana to half-width, and JIS does the reverse (Japanese Excel)."
+          ],
+          "points": [
+            "Most VLOOKUP misses are caused by extra spaces or full/half-width differences"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "remove-duplicates",
+          "title": "Remove Duplicates",
+          "body": [
+            "Data → Remove Duplicates deletes rows with the same values in the columns you specify, keeping only one.",
+            "You choose which columns define a duplicate. Select only Customer Code, for example, and the second and later rows for the same customer are removed."
+          ],
+          "points": [
+            "It's hard to undo, so copy the sheet before running it",
+            "To only check without deleting, use the Duplicate Values conditional formatting rule"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "text-to-columns",
+          "title": "Splitting columns with Text to Columns",
+          "body": [
+            "Data → Text to Columns splits text in one cell into several columns at a delimiter such as a comma or space.",
+            "For example, split \"Taro Yamada\" into two columns, or convert text such as \"2026/11/28\" into real dates."
+          ],
+          "points": [
+            "Data in the destination columns gets overwritten, so make empty columns on the right first"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Select the column to split",
+                "Data tab → Text to Columns",
+                "Delimited",
+                "Choose the delimiter (space, etc.)",
+                "Finish"
+              ],
+              "caption": "Text to Columns steps"
+            }
+          ]
+        },
+        {
+          "id": "excel-header-footer",
+          "title": "Headers, footers and page numbers in Excel",
+          "body": [
+            "Switch to View → Page Layout to see header and footer boxes at the top and bottom of each page.",
+            "Buttons on the Header & Footer tab insert automatic items such as Page Number, Number of Pages, Sheet Name and Current Date. &[Page] / &[Pages] shows \"1 / 3\"."
+          ],
+          "points": [
+            "Always add page numbers and the sheet (or document) name to multi-page printouts"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "excel-pdf",
+          "title": "Saving Excel as PDF",
+          "body": [
+            "Use File → Export → Create PDF/XPS, or choose PDF in Save As, to save as a PDF.",
+            "Options lets you choose whether to publish the selection, the active sheet or the entire workbook."
+          ],
+          "points": [
+            "Fix page breaks in Print Preview first; the PDF follows the same breaks as printing"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "hide-group",
+          "title": "Hiding and grouping rows and columns",
+          "body": [
+            "Right-click a row or column header → Hide to temporarily hide working columns. To unhide, select the rows/columns on both sides and choose Unhide.",
+            "Data → Group adds −/+ buttons at the side or top to collapse and expand details with one click. Handy for switching between details and subtotals."
+          ],
+          "points": [
+            "Hidden rows are easy for others to miss; grouping is friendlier in shared tables"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + 9",
+              "Hide rows"
+            ],
+            [
+              "Shift + Alt + →",
+              "Group"
+            ]
+          ]
         }
       ],
       "quiz": [
@@ -1850,6 +2175,161 @@
               "caption": "Filtered to Branch = \"Tokyo\". SUBTOTAL totals only the visible rows"
             }
           ]
+        },
+        {
+          "id": "averageifs",
+          "title": "AVERAGEIFS, MAXIFS and MINIFS",
+          "body": [
+            "AVERAGEIFS averages data that meets several conditions. Syntax: =AVERAGEIFS(average_range, criteria_range1, criteria1, …)",
+            "MAXIFS and MINIFS (Excel 2019 and later) find the largest and smallest values that meet conditions. Example: =MAXIFS(C:C,B:B,\"Tokyo\") gives the Tokyo branch's highest sale.",
+            "Conditions can be comparisons such as \">=100\" or wildcards such as \"*Store\"."
+          ],
+          "points": [
+            "They take arguments in the same order as SUMIFS and COUNTIFS, so learn them together"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "workdays",
+          "title": "Business-day calculations (WORKDAY, NETWORKDAYS, WEEKDAY)",
+          "body": [
+            "WORKDAY returns the date N business days later, skipping weekends (and holidays you list). Example: =WORKDAY(A2,5,Holidays) gives a due date 5 business days later.",
+            "NETWORKDAYS counts the business days between two dates. WEEKDAY returns the day of the week as a number (Sunday = 1, etc.).",
+            "If your days off aren't Saturday and Sunday, use WORKDAY.INTL and NETWORKDAYS.INTL."
+          ],
+          "points": [
+            "Keep holidays in a list on a sheet, give it a name and pass it as the argument"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "sumproduct",
+          "title": "SUMPRODUCT",
+          "body": [
+            "SUMPRODUCT multiplies values in the same positions of several ranges and totals the results. Example: =SUMPRODUCT(B2:B4,C2:C4) calculates the total of price × quantity in one go.",
+            "Combined with conditions, it can also handle complex conditional totals."
+          ],
+          "points": [
+            "You get the grand total without a separate Amount column"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "B5",
+              "formula": "=SUMPRODUCT(B2:B4,C2:C4)",
+              "range": [
+                "B2:C4"
+              ],
+              "rows": [
+                [
+                  "Item",
+                  "Price",
+                  "Qty"
+                ],
+                [
+                  "Apples",
+                  150,
+                  4
+                ],
+                [
+                  "Oranges",
+                  80,
+                  10
+                ],
+                [
+                  "Grapes",
+                  400,
+                  2
+                ],
+                [
+                  "Total",
+                  2200,
+                  ""
+                ]
+              ],
+              "caption": "150×4 + 80×10 + 400×2 = 2,200"
+            }
+          ]
+        },
+        {
+          "id": "slicer",
+          "title": "Slicers and timelines",
+          "body": [
+            "Select a PivotTable or Table and choose Insert → Slicer to add a panel of buttons that filter with a click.",
+            "A Timeline is a slicer for dates, filtering periods by year, quarter, month or day.",
+            "Connect one slicer to several PivotTables to filter them all together."
+          ],
+          "points": [
+            "A basic building block for dashboards that even non-experts can use"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "pivot-group",
+          "title": "Grouping in PivotTables and PivotCharts",
+          "body": [
+            "Right-click a date field in a PivotTable → Group to roll daily data up into months, quarters or years. Numbers can be grouped into ranges such as 0–99 and 100–199.",
+            "PivotTable Analyze → PivotChart creates a chart linked to the PivotTable. Rearrange fields and the chart changes too."
+          ],
+          "points": [
+            "Value Field Settings → Show Values As can display shares of total or month-over-month changes"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "sparkline",
+          "title": "Sparklines",
+          "body": [
+            "Sparklines are tiny charts inside a single cell. Choose Line, Column or Win/Loss from Insert → Sparklines.",
+            "Placed next to a table, they show at a glance whether each row's numbers are rising or falling."
+          ],
+          "points": [
+            "Coloring only the high and low points makes the message clearer"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "combo-chart",
+          "title": "Combo charts and secondary axes",
+          "body": [
+            "To show data with different units or scales in one chart, such as sales (amount) and year-over-year growth (%), use a combo chart.",
+            "Change Chart Type → Combo lets you pick Clustered Column, Line and so on per series; check Secondary Axis for the % series."
+          ],
+          "points": [
+            "With two axes, always add axis titles so readers know which axis each series uses"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "custom-sort",
+          "title": "Sorting with custom lists",
+          "body": [
+            "To sort department names or job titles in a fixed order rather than alphabetically, choose Custom List in the Sort dialog's Order box and register the order, such as \"General Affairs, Sales, Manufacturing\".",
+            "Registered lists also work with AutoFill, making it easy to type department names in order."
+          ],
+          "points": [
+            "Register orders you use often (branch order, job title order) to stop sorting by hand"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "formula-audit",
+          "title": "Auditing formulas (trace and show formulas)",
+          "body": [
+            "Formulas → Trace Precedents draws arrows to the cells a formula refers to; Trace Dependents shows which formulas use the selected cell.",
+            "Ctrl + ` shows formulas instead of results across the sheet (Ctrl + Shift + @ on Japanese keyboards). Press again to switch back.",
+            "Evaluate Formula steps through a calculation so you can see where the result goes wrong."
+          ],
+          "points": [
+            "When you inherit someone else's workbook, start by showing formulas to see how it works"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + `",
+              "Show/hide formulas"
+            ]
+          ]
         }
       ],
       "quiz": [
@@ -2391,6 +2871,179 @@
             ]
           ],
           "figures": []
+        },
+        {
+          "id": "indirect",
+          "title": "INDIRECT",
+          "body": [
+            "INDIRECT turns a cell address or sheet name written as text into a real reference. With April in A1, =INDIRECT(A1&\"!B2\") refers to B2 on the April sheet.",
+            "Combined with validation lists, it builds dependent drop-downs where the choices change based on the first selection."
+          ],
+          "points": [
+            "INDIRECT doesn't follow structural changes well and can slow calculation, so don't overuse it"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "switch-choose",
+          "title": "SWITCH and CHOOSE",
+          "body": [
+            "SWITCH (Excel 2019 and later) returns a result depending on a value. Example: =SWITCH(A2,1,\"S\",2,\"M\",3,\"L\",\"Unknown\") gives S for 1, M for 2, and so on.",
+            "CHOOSE picks a value from a list by number. Example: =CHOOSE(WEEKDAY(A2),\"Sun\",\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\")"
+          ],
+          "points": [
+            "Before nesting IF many levels deep, see whether SWITCH or IFS can do it"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "sortby-sequence",
+          "title": "SORTBY and SEQUENCE",
+          "body": [
+            "SORTBY returns results sorted by values in another column. Example: =SORTBY(A2:A10,B2:B10,-1) lists branches by sales, largest first, without changing the original table.",
+            "SEQUENCE creates sequential numbers. =SEQUENCE(10) spills 1 to 10 down a column."
+          ],
+          "points": [
+            "Build a ranking table without sorting the source data"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "data-table",
+          "title": "Data Tables (What-If Analysis)",
+          "body": [
+            "Data → What-If Analysis → Data Table lists the results of a calculation as one or two input values change.",
+            "For example, put prices down the side and quantities across the top to calculate profit for every combination at once. It also works for comparing loan rates and terms."
+          ],
+          "points": [
+            "Goal Seek works back to one value; Data Tables compare many scenarios side by side"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "forecast",
+          "title": "Forecast Sheet and FORECAST functions",
+          "body": [
+            "Select a table of dates and actual values and choose Data → Forecast Sheet to automatically create a chart and table forecasting future values from past trends.",
+            "FORECAST.LINEAR predicts a future value from past data using a linear trend."
+          ],
+          "points": [
+            "Forecasts only extend past trends, so state the assumptions when you present them"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "power-pivot",
+          "title": "Power Pivot and the Data Model",
+          "body": [
+            "Power Pivot links several tables with relationships so one PivotTable can summarize them, without VLOOKUP.",
+            "It handles huge data—millions of rows—quickly, and you can write custom calculations (measures) in a formula language called DAX."
+          ],
+          "points": [
+            "It teaches you to keep detail tables and master tables (e.g. sales lines and product master) separate"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "vba-basics",
+          "title": "VBA basics",
+          "body": [
+            "VBA code goes between Sub MacroName() and End Sub. Range(\"A1\").Value = \"Hello\" puts text in cell A1.",
+            "For…Next repeats actions and If…Then…End If branches on conditions. These three—cell operations, loops and conditions—automate many routine tasks."
+          ],
+          "points": [
+            "Recording a macro and then reading and editing the code is the fastest way to learn"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "Sub FillNumbers()",
+                  "bold": true
+                },
+                {
+                  "text": "Dim i As Long",
+                  "indent": 2
+                },
+                {
+                  "text": "For i = 1 To 10",
+                  "indent": 2
+                },
+                {
+                  "text": "Cells(i, 1).Value = i",
+                  "indent": 4,
+                  "note": "1–10 in A1:A10"
+                },
+                {
+                  "text": "Next i",
+                  "indent": 2
+                },
+                {
+                  "text": "End Sub",
+                  "bold": true
+                }
+              ],
+              "caption": "A macro that fills A1:A10 with the numbers 1 to 10"
+            }
+          ]
+        },
+        {
+          "id": "macro-button",
+          "title": "Assigning macros to buttons and the Personal Macro Workbook",
+          "body": [
+            "Draw a shape with Insert → Shapes, right-click it → Assign Macro, and clicking the shape runs the macro—easy even for people who don't know macros.",
+            "When recording, store the macro in the Personal Macro Workbook to use it with any workbook."
+          ],
+          "points": [
+            "Label buttons with what happens when pressed, such as \"Run summary\""
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "textjoin-split",
+          "title": "TEXTJOIN and TEXTSPLIT",
+          "body": [
+            "TEXTJOIN (Excel 2019 and later) joins text in a range with a delimiter. Example: =TEXTJOIN(\", \",TRUE,A2:A6) joins non-blank cells into \"Tokyo, Osaka, Nagoya\".",
+            "TEXTSPLIT (Microsoft 365) does the reverse, splitting text into multiple cells at a delimiter."
+          ],
+          "points": [
+            "TEXTJOIN with a range is faster and less error-prone than chaining cells with &"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "active": "C2",
+              "formula": "=TEXTJOIN(\", \",TRUE,A2:A5)",
+              "range": [
+                "A2:A5"
+              ],
+              "rows": [
+                [
+                  "Branch",
+                  "",
+                  "List"
+                ],
+                [
+                  "Tokyo",
+                  "",
+                  "Tokyo, Osaka, Nagoya"
+                ],
+                [
+                  "Osaka"
+                ],
+                [
+                  ""
+                ],
+                [
+                  "Nagoya"
+                ]
+              ],
+              "caption": "With TRUE as the 2nd argument, blank cells are ignored"
+            }
+          ]
         }
       ],
       "quiz": [

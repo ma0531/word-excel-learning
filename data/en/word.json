@@ -303,6 +303,158 @@
             ]
           ],
           "figures": []
+        },
+        {
+          "id": "open-recent",
+          "title": "Opening files and Recent files",
+          "body": [
+            "Use File → Open to open documents saved on your PC or OneDrive.",
+            "Recent lists documents you opened recently. Click the pin icon next to a document you use often to pin it, and it will always stay at the top of the list.",
+            "You can also open a file by double-clicking it in File Explorer."
+          ],
+          "points": [
+            "Pin daily reports and registers you use every day so you never have to search for them"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + O",
+              "Open"
+            ],
+            [
+              "Ctrl + W",
+              "Close the document"
+            ]
+          ]
+        },
+        {
+          "id": "view-zoom",
+          "title": "View modes and zoom",
+          "body": [
+            "Word has view modes such as Print Layout, Read Mode, Web Layout and Outline. For everyday work, use Print Layout, which lets you edit while seeing the document as it will print.",
+            "Use Zoom, One Page or Multiple Pages on the View tab to change the display size. Multiple Pages is handy for checking the overall balance."
+          ],
+          "points": [
+            "Zoom doesn't affect printing. If text just looks small, change the zoom"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + マウスホイール",
+              "Zoom in/out"
+            ]
+          ]
+        },
+        {
+          "id": "color-highlight",
+          "title": "Font color and highlighting",
+          "body": [
+            "Use Font Color on the Home tab to change the color of text, and Text Highlight Color to color the background behind it.",
+            "Highlighting is useful for drawing attention to points to check or corrections. Remove it with No Color before submitting."
+          ],
+          "points": [
+            "Use at most two or three colors in business documents, and keep their meaning consistent (e.g. red = caution)"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "symbols",
+          "title": "Entering symbols and special characters",
+          "body": [
+            "In Japanese input, symbols such as 〒, ※ and → can be entered by typing a reading and converting (ゆうびん → 〒, こめ → ※, やじるし → →). If you don't know the reading, type きごう and convert to see symbol candidates.",
+            "Insert → Symbol lets you pick characters such as ©, ® and ① from a list."
+          ],
+          "points": [
+            "Platform-dependent characters such as circled numbers (①②) or ㈱ may not display correctly in the recipient's environment"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "autosave",
+          "title": "AutoSave and recovering unsaved documents",
+          "body": [
+            "For documents saved to OneDrive or SharePoint, turning on AutoSave at the top left saves your edits automatically.",
+            "Even when saving to your PC, Word periodically saves AutoRecover information. If you closed without saving, look under File → Info → Manage Document → Recover Unsaved Documents."
+          ],
+          "points": [
+            "AutoRecover is only insurance. Saving often with Ctrl + S is still the basic rule"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "navigate",
+          "title": "Moving around a document quickly",
+          "body": [
+            "Moving with the keyboard is faster and more precise than scrolling through a long document with the mouse.",
+            "Ctrl + Home jumps to the start of the document and Ctrl + End to the end. Home and End go to the start and end of the line.",
+            "Go To with Ctrl + G (or F5) lets you jump to a specific page number."
+          ],
+          "points": [
+            "Combine with Shift to select as you move (Ctrl + Shift + End selects to the end)"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Home / End",
+              "Start/end of document"
+            ],
+            [
+              "Home / End",
+              "Start/end of line"
+            ],
+            [
+              "Ctrl + G",
+              "Go To"
+            ]
+          ]
+        },
+        {
+          "id": "delete-keys",
+          "title": "Backspace vs Delete, and Overtype mode",
+          "body": [
+            "Backspace deletes the character to the left of (before) the cursor; Delete removes the character to the right of (after) it.",
+            "If typing makes the following characters disappear, you are in Overtype mode. If Word is set to toggle it with the Insert key, press Insert again to return to Insert mode."
+          ],
+          "points": [
+            "Ctrl + Backspace deletes a whole word at a time"
+          ],
+          "shortcuts": [
+            [
+              "BackSpace",
+              "Delete the character before the cursor"
+            ],
+            [
+              "Delete",
+              "Delete the character after the cursor"
+            ]
+          ]
+        },
+        {
+          "id": "tell-me",
+          "title": "Finding commands with the Search box",
+          "body": [
+            "Type what you want to do into the Search box (Microsoft Search) at the top of the screen, and related commands appear so you can run them directly.",
+            "For example, type \"watermark\" or \"columns\" to use the feature right away even if you don't know where it is on the Ribbon."
+          ],
+          "points": [
+            "Remember this as your first move when you can't find a command"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Q",
+              "Go to the Search box"
+            ]
+          ]
+        },
+        {
+          "id": "print-options",
+          "title": "Handy print settings",
+          "body": [
+            "Choose two-sided printing on the Print screen to print on both sides of the paper (flip on long edge or short edge).",
+            "Change \"1 Page Per Sheet\" to \"2 Pages Per Sheet\" to shrink two pages onto one sheet. It saves paper for review copies.",
+            "Scale to Paper Size prints a document made for A4 enlarged or reduced to B5, A3 and so on."
+          ],
+          "points": [
+            "Before printing many copies, print one copy to check"
+          ],
+          "shortcuts": []
         }
       ],
       "quiz": [
@@ -860,6 +1012,144 @@
               "caption": "Labels (Date / Place / Fee) aligned to a width of four characters"
             }
           ]
+        },
+        {
+          "id": "tab-leader",
+          "title": "Tab stops and leaders (dotted lines)",
+          "body": [
+            "Click on the ruler to set a tab stop, then press Tab to line text up at that position. There are left, center, right and decimal tabs.",
+            "In Paragraph → Tabs, choose a leader to draw dotted lines automatically, like \"Chapter 1 ………… 3\". Use it for price lists and table-of-contents style layouts."
+          ],
+          "points": [
+            "Use right or decimal tabs for amounts so the digits line up"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "doc",
+              "lines": [
+                {
+                  "text": "Chapter 1  Introduction ………………… 1",
+                  "note": "Right tab + leader"
+                },
+                {
+                  "text": "Chapter 2  Basics …………………………… 5"
+                },
+                {
+                  "text": "Chapter 3  Advanced ……………………… 12"
+                }
+              ],
+              "caption": "A contents-style layout made with a right tab and a dotted leader"
+            }
+          ]
+        },
+        {
+          "id": "borders-shading",
+          "title": "Paragraph borders and shading",
+          "body": [
+            "The Borders button on the Home tab draws lines above, below or around a paragraph. A line under a heading makes sections easier to tell apart.",
+            "Borders and Shading lets you set line style, width and color, and the paragraph background (shading), in detail. Handy for putting notes in a box."
+          ],
+          "points": [
+            "Don't type rows of underscores to draw lines. Paragraph borders stay put when you edit the text"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "table-format",
+          "title": "Table styles and cell alignment",
+          "body": [
+            "Select a table and choose a style on the Table Design tab to apply header-row and banded colors in one go.",
+            "Use Alignment on the Layout tab to place text in any of nine positions in a cell. Headings are usually centered and amounts right-aligned.",
+            "Distribute Rows and Distribute Columns make row heights or column widths equal."
+          ],
+          "points": [
+            "Right-align numbers in tables so digits are easy to compare"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "paste-excel",
+          "title": "Pasting an Excel table into Word",
+          "body": [
+            "When you paste a table copied from Excel into Word, you can choose the format with Paste Options.",
+            "Keep Source Formatting pastes it as a Word table; Link & Keep Source Formatting reflects later changes in Excel; pasting as a Picture keeps the layout intact but can't be edited."
+          ],
+          "points": [
+            "Use linked paste for monthly reports whose numbers change, and table or picture paste for finalized handouts"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "text-box",
+          "title": "Text boxes",
+          "body": [
+            "Insert → Text Box puts text in a separate frame that you can place anywhere. Use it for flyers and annotations on maps.",
+            "Change the outline and fill on the Shape Format tab. Setting the outline to No Outline makes it look like text placed freely on the page."
+          ],
+          "points": [
+            "Don't put main body text in text boxes (it can disrupt reading order for search and screen readers)"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "shapes",
+          "title": "Inserting and aligning shapes",
+          "body": [
+            "Insert → Shapes draws rectangles, arrows, callouts and more. Hold Shift while dragging to get perfect squares and circles, or straight horizontal and vertical lines.",
+            "Select several shapes and use Shape Format → Align to line up their left edges or distribute them evenly.",
+            "Group them to move several shapes together as one."
+          ],
+          "points": [
+            "Use the Align commands instead of lining things up by eye for a clean diagram"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "insert-date",
+          "title": "Inserting the date and time",
+          "body": [
+            "Insert → Date & Time inserts today's date in the format you choose (e.g. November 28, 2026, or the Japanese era format).",
+            "Check Update automatically to refresh the date each time the document is opened. Leave it unchecked for dates that must stay fixed, such as the issue date of a letter."
+          ],
+          "points": [
+            "Follow your company's rule on Japanese era vs Western calendar dates"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Shift + D",
+              "Insert today's date"
+            ]
+          ]
+        },
+        {
+          "id": "word-count",
+          "title": "Word count and line numbers",
+          "body": [
+            "Review → Word Count shows the number of characters, words, lines and pages. Select a range first to count just that part.",
+            "Layout → Line Numbers shows numbers to the left of each line. Useful for pointing to places in meetings, such as \"please fix line 5\"."
+          ],
+          "points": [
+            "For documents with limits such as \"within 400 characters\", always check the count before submitting"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "change-case",
+          "title": "Converting full/half-width and upper/lower case",
+          "body": [
+            "Change Case on the Home tab converts selected text between full-width and half-width, or upper and lower case, all at once.",
+            "Mixed full-width and half-width letters and numbers are hard to read and may not match searches. Decide on a rule, such as \"alphanumerics in half-width\", and apply it consistently."
+          ],
+          "points": [
+            "Turn off fuzzy matching in Replace to distinguish full-width and half-width characters"
+          ],
+          "shortcuts": [
+            [
+              "Shift + F3",
+              "Toggle upper/lower case"
+            ]
+          ]
         }
       ],
       "quiz": [
@@ -1367,6 +1657,131 @@
               "caption": "A process diagram like the one made with SmartArt's Basic Process"
             }
           ]
+        },
+        {
+          "id": "multilevel",
+          "title": "Multilevel lists (1. / 1.1 / 1.1.1)",
+          "body": [
+            "Multilevel List on the Home tab adds hierarchical numbering such as 1., 1.1 and 1.1.1.",
+            "Linking it to heading styles renumbers automatically when you add or reorder chapters. Ideal for clause numbers in regulations and manuals."
+          ],
+          "points": [
+            "Typing numbers by hand means renumbering everything when one item is inserted"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "envelopes-labels",
+          "title": "Printing envelopes and address labels",
+          "body": [
+            "Mailings → Envelopes or Labels creates layouts that match envelopes or commercial label sheets.",
+            "For labels, just choose the product number (vendor and model) and the size and margins are set automatically. Combine with mail merge to make many address labels from an address list."
+          ],
+          "points": [
+            "Before the real run, print on plain paper and hold it against the label sheet to check alignment"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Mailings tab",
+                "Labels",
+                "Choose the product number in Options",
+                "Merge addresses and print"
+              ],
+              "caption": "Printing labels"
+            }
+          ]
+        },
+        {
+          "id": "co-authoring",
+          "title": "Sharing and co-authoring with OneDrive",
+          "body": [
+            "Documents saved to OneDrive or SharePoint can be shared from Share at the top right. Choose whether people can edit or only view.",
+            "Several people can edit a shared document at the same time, and you can see who is editing where. No more emailing files back and forth."
+          ],
+          "points": [
+            "When sharing with people outside the company, always check company rules and the sharing scope (e.g. anyone with the link)"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "cover-page",
+          "title": "Inserting a cover page",
+          "body": [
+            "Insert → Cover Page adds a pre-designed cover to the start of the document. Just fill in the title and date fields for a polished cover.",
+            "Many cover pages are set so the cover has no page number, letting the body start counting from page 1."
+          ],
+          "points": [
+            "A cover page alone makes internal proposals and reports look far more professional"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "watermark",
+          "title": "Watermarks (Confidential, Do Not Copy, etc.)",
+          "body": [
+            "Design → Watermark shows faint text such as \"Confidential\", \"Urgent\" or \"Sample\" in the background of every page.",
+            "Custom Watermark lets you use any text or a company logo image."
+          ],
+          "points": [
+            "A watermark doesn't stop leaks by itself. Use it together with clear handling rules"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "hyperlink-bookmark",
+          "title": "Hyperlinks and bookmarks",
+          "body": [
+            "Select text and press Ctrl + K to link it to a web page or another file.",
+            "Name a position with Insert → Bookmark, then link to it from Place in This Document. Handy for \"see …\" references in long documents."
+          ],
+          "points": [
+            "Ctrl + click opens the link"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + K",
+              "Insert a hyperlink"
+            ]
+          ]
+        },
+        {
+          "id": "content-controls",
+          "title": "Building forms with check boxes",
+          "body": [
+            "Content controls on the Developer tab let you add check boxes that toggle ☑ with a click, drop-down lists and date pickers.",
+            "Combined with Restrict Editing, you get an application form where only the input fields can be changed."
+          ],
+          "points": [
+            "Show the Developer tab from File → Options → Customize Ribbon"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "accessibility",
+          "title": "Accessibility Checker and alt text",
+          "body": [
+            "Review → Check Accessibility finds parts that are hard for people using screen readers, such as images without descriptions or missing headings.",
+            "Right-click an image → View Alt Text to add text that describes the image."
+          ],
+          "points": [
+            "Heading styles, alt text and table header rows are the basics of documents everyone can read"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "excel-object",
+          "title": "Pasting Excel charts",
+          "body": [
+            "When you paste a chart copied from Excel into Word, Paste Options let you choose embed, link or picture.",
+            "With a link, the Word chart can be updated when the Excel data changes (right-click the chart → Edit Data or Update Link). As a picture, it looks the same everywhere."
+          ],
+          "points": [
+            "Moving a linked Excel file breaks the link, so decide where files will live"
+          ],
+          "shortcuts": []
         }
       ],
       "quiz": [
@@ -1769,6 +2184,124 @@
           ],
           "shortcuts": [],
           "figures": []
+        },
+        {
+          "id": "organizer",
+          "title": "Copying styles to other documents",
+          "body": [
+            "To reuse carefully built styles in other documents, use the Styles pane → Manage Styles → Import/Export (Organizer) to copy styles between documents or into a template.",
+            "Put the styles in a department template (Normal.dotm or your own .dotx) and documents look the same no matter who makes them."
+          ],
+          "points": [
+            "Changing Normal.dotm affects every new document, so be careful"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "advanced-replace",
+          "title": "Replacing with special characters and wildcards",
+          "body": [
+            "In Replace, More → Special lets you find and replace paragraph marks (^p), tabs (^t), page breaks (^m) and so on. For example, replacing ^p^p with ^p removes extra blank lines in one go.",
+            "Check Use wildcards to search with patterns such as ? (any single character) and * (any string)."
+          ],
+          "points": [
+            "Powerful for cleaning up stray line breaks and spaces in text copied from the web or email"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "citations",
+          "title": "Citations and bibliographies",
+          "body": [
+            "References → Insert Citation lets you register sources such as books and websites and insert citations in the text.",
+            "Bibliography then builds a reference list automatically from the registered sources, in styles such as APA or MLA."
+          ],
+          "points": [
+            "Citing sources in reports and training materials also helps prevent copyright trouble"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "hidden-text",
+          "title": "Hidden text",
+          "body": [
+            "Check Hidden in the Font dialog (Ctrl + D) and the text disappears from the screen and printouts (it shows with a dotted underline when formatting marks are on).",
+            "For example, you can print a test sheet with the answers hidden."
+          ],
+          "points": [
+            "Hidden text still remains in the file. Don't use it to hide confidential information"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + D",
+              "Font dialog"
+            ]
+          ]
+        },
+        {
+          "id": "translate-dictate",
+          "title": "Translate and Dictate",
+          "body": [
+            "Review → Translate translates selected text or the whole document. Translating the whole document creates a new translated copy.",
+            "Home → Dictate (Microsoft 365) types what you say into the microphone. Handy for drafting meeting minutes."
+          ],
+          "points": [
+            "Always check machine translation and dictation results yourself before using them"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "version-history",
+          "title": "Restoring earlier versions with Version History",
+          "body": [
+            "For documents saved to OneDrive or SharePoint, File → Info → Version History lets you view and restore earlier saved versions.",
+            "Useful when you accidentally rewrote large parts, or someone deleted content while co-authoring."
+          ],
+          "points": [
+            "With cloud storage, history is kept without saving extra copies under new names"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "signature",
+          "title": "Signature lines and digital signatures",
+          "body": [
+            "Insert → Signature Line creates a signature line with the signer's name and title.",
+            "Adding a digital signature (which requires a digital certificate) proves the document hasn't been altered since signing. Editing after signing invalidates the signature."
+          ],
+          "points": [
+            "Internal e-approval often uses a dedicated system, so check company rules before using Word's signatures"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "equation",
+          "title": "Inserting equations",
+          "body": [
+            "Insert → Equation lets you enter neat equations with fractions, square roots, powers and so on.",
+            "Ink Equation recognizes equations you write by hand with a mouse or pen."
+          ],
+          "points": [
+            "Use it to show formulas clearly in training materials and calculation guides"
+          ],
+          "shortcuts": [
+            [
+              "Alt + Shift + =",
+              "Insert an equation"
+            ]
+          ]
+        },
+        {
+          "id": "compatibility",
+          "title": "Compatibility Mode and the old .doc format",
+          "body": [
+            "When you open an old .doc file (Word 2003 or earlier), the title bar shows Compatibility Mode and some newer features are unavailable.",
+            "File → Info → Convert upgrades it to the latest .docx format. The layout may shift slightly afterward, so check it."
+          ],
+          "points": [
+            "If a client uses an old version, sending a PDF is the safest choice"
+          ],
+          "shortcuts": []
         }
       ],
       "quiz": [
