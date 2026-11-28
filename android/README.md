@@ -1,6 +1,6 @@
 # Word・Excel道場（Androidアプリ）
 
-Webサイト「Word、Excelスキル向上道場」の内容をそのまま同梱した Android アプリです（Kotlin + WebView）。
+Webサイト「Word・Excelスキル向上道場」の内容をそのまま同梱した Android アプリです（Kotlin + WebView）。
 
 - サイトのHTML/CSS/JSを `app/src/main/assets/site/` に同梱しているので、**オフラインで動作**します（INTERNET権限なし）。
 - `WebViewAssetLoader` で `https://appassets.androidplatform.net/assets/site/` として読み込むため、学習の進み具合（localStorage）も保存されます。

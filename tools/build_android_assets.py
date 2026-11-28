@@ -6,6 +6,7 @@
 data/*.json などサイトの内容を変えたら、このスクリプトを実行してから
 Android Studio でアプリをビルドし直してください。
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -17,7 +18,9 @@ DEST = ROOT / "android" / "app" / "src" / "main" / "assets" / "site"
 
 
 def main() -> None:
-    subprocess.run([sys.executable, "freeze.py"], cwd=ROOT, check=True)
+    # アプリはオフライン動作なので GA4 タグは入れない
+    env = dict(os.environ, WEL_NO_ANALYTICS="1")
+    subprocess.run([sys.executable, "freeze.py"], cwd=ROOT, check=True, env=env)
     if not (BUILD / "index.html").exists():
         sys.exit("build/index.html が見つかりません。freeze.py の出力を確認してください。")
     if DEST.exists():

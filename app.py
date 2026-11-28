@@ -4,6 +4,7 @@
 静的サイト化:    python freeze.py  →  build/ に HTML が出力される
 """
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -187,6 +188,7 @@ def inject_globals():
         "switch_lang_url": switch_lang_url,
         "other_sites": load_json("other_sites", lang)["sites"],
         "js_i18n": {k: v[lang] for k, v in load_ui().items() if k.startswith("js_")},
+        "ga4_id": "" if os.environ.get("WEL_NO_ANALYTICS") else load_json("site").get("ga4_measurement_id", "").strip(),
     }
 
 

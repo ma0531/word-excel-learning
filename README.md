@@ -1,4 +1,4 @@
-# Word、Excelスキル向上道場（Word・Excel 学習サイト）
+# Word・Excelスキル向上道場（Word・Excel 学習サイト）
 
 Word・Excel を、初心者から事務職の実務レベルまで 4 段階で学べる学習サイトです。
 Python（Flask）で作成し、Frozen-Flask で静的 HTML に書き出して GitHub Pages で公開します。
