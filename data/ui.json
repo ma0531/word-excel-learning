@@ -72,8 +72,8 @@
     "en": "Completed: {n} / {total} lessons"
   },
   "four_levels": {
-    "ja": "4つのレベル",
-    "en": "The four levels"
+    "ja": "それぞれ4段階のレベルでスキル向上",
+    "en": "Build your skills step by step through four levels"
   },
   "level_guide_1": {
     "ja": "まずはここから。入力・保存・印刷などの基本操作。",
@@ -338,5 +338,9 @@
   "js_not_tried": {
     "ja": "まだ挑戦していません。全問正解を目指しましょう！",
     "en": "Not attempted yet. Aim for a perfect score!"
+  },
+  "level_guide_go": {
+    "ja": "Lv.{n}の{app}学習モードへ",
+    "en": "Go to {app} Lv.{n} Study Mode"
   }
 }

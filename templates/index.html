@@ -31,7 +31,12 @@
   <h2 class="section-title">{{ t('four_levels') }}</h2>
   <ol class="level-guide">
     {% for lv in courses[0].levels %}
-    <li><span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span><strong>{{ lv.title }}</strong>{{ '：' if lang == 'ja' else ': ' }}{{ t('level_guide_' ~ lv.level) }}</li>
+    <li>
+      <div class="lg-text"><span class="lv-badge lv-{{ lv.level }}">Lv.{{ lv.level }}</span><strong>{{ lv.title }}</strong>{{ '：' if lang == 'ja' else ': ' }}{{ t('level_guide_' ~ lv.level) }}</div>
+      <div class="lg-links">
+        {% for c in courses %}<a class="lg-link theme-{{ c.id }}" href="{{ lurl('lesson', app_id=c.id, level=lv.level) }}" aria-label="{{ t('level_guide_go', n=lv.level, app=c.name) }}">{{ c.name }}</a>{% endfor %}
+      </div>
+    </li>
     {% endfor %}
   </ol>
 </section>
