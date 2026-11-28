@@ -2,8 +2,9 @@
 {% block title %}{{ t('home') }}{% endblock %}
 {% block content %}
 <section class="hero">
+  <p class="ai-notice" role="note">{{ t('ai_notice') }}</p>
   {% set parts = t('hero_h1_parts') %}
-  <h1><span class="hl-word">Word</span>{{ '・' if lang == 'ja' else ' & ' }}<span class="hl-excel">Excel</span>{{ t('hero_h1_pre') }}<br>{% for p in parts %}<span class="nw">{{ p }}</span>{% if lang == 'en' and not loop.last %} {% endif %}{% endfor %}</h1>
+  <h1><span class="nw">{{ t('hero_h1_prefix') }}</span>{{ ' ' if lang == 'en' }}<span class="nw"><span class="hl-word">Word</span>{{ '・' if lang == 'ja' else ' & ' }}<span class="hl-excel">Excel</span>{{ t('hero_h1_pre') }}</span><br>{% for p in parts %}<span class="nw">{{ p }}</span>{% if lang == 'en' and not loop.last %} {% endif %}{% endfor %}</h1>
   <p>{{ t('hero_lead') }}</p>
   {% set ns = namespace(lessons=0, quiz=0) %}
   {% for c in courses %}{% for lv in c.levels %}{% set ns.lessons = ns.lessons + lv.lessons|length %}{% set ns.quiz = ns.quiz + lv.quiz|length %}{% endfor %}{% endfor %}

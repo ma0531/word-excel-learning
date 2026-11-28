@@ -36,8 +36,8 @@
     "en": "Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft."
   },
   "hero_h1_pre": {
-    "ja": "を、",
-    "en": ","
+    "ja": "を",
+    "en": ":"
   },
   "hero_h1_parts": {
     "ja": [
@@ -362,5 +362,13 @@
   "cert_fee_source": {
     "ja": "受験料・日程の公式ページ",
     "en": "Official fee and schedule page"
+  },
+  "hero_h1_prefix": {
+    "ja": "仕事で役に立つ",
+    "en": "Work-ready"
+  },
+  "ai_notice": {
+    "ja": "⚠このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります⚠",
+    "en": "⚠ This site was created with generative AI, so it may contain incorrect information ⚠"
   }
 }
