@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_figure.html" import figure %}
 {% block title %}{{ course.name }} Lv.{{ lv.level }} {{ lv.title }}{% endblock %}
 {% block body_class %}theme-{{ course.id }}{% endblock %}
 {% block content %}
@@ -25,6 +26,7 @@
     <article class="lesson" id="{{ ls.id }}">
       <h2><span class="lesson-no">{{ loop.index }}</span>{{ ls.title }}</h2>
       {% for p in ls.body %}<p>{{ p }}</p>{% endfor %}
+      {% for fig in ls.figures %}{{ figure(fig) }}{% endfor %}
       {% if ls.points %}
       <div class="points">
         <h3>ポイント</h3>

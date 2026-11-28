@@ -9,3 +9,5 @@ Word・Excel 学習サイト（Flask + Frozen-Flask、GitHub Pages で公開）�
 - GitHub Pages のサブパスで動くよう、リンクは必ず `url_for()` を使う（FREEZER_RELATIVE_URLS=True）。
 - 新しいルートを追加したら `freeze.py` にジェネレーターを追加し、`python freeze.py` でエラーが出ないことを確認する。
 - 受験料など変わりやすい情報は載せず、公式サイトへのリンクと「最新情報は公式で確認」の注記にとどめる。
+- 図解は `templates/_figure.html`（レッスン用）と `static/js/quiz.js` の `renderFigure()`（クイズ用）の2か所で描画している。図の種類や見た目を変えるときは両方をそろえる。図の正規化は `app.py` の `normalize_figure()`。
+- 背景画像は `static/img/bg.jpg`。カードは半透明の白にして、背景の上でも文字が読めるようにしている。

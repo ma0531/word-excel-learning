@@ -34,7 +34,9 @@ data/word.json         Word のレッスンとクイズ
 data/excel.json        Excel のレッスンとクイズ
 data/certifications.json  資格一覧
 data/sites.json        おすすめ学習サイト
-templates/             画面（Jinja2 テンプレート）
+data/other_sites.json  サイト下部に表示する、ほかに作成したサイトへのリンク
+static/img/bg.jpg      背景画像
+templates/             画面（Jinja2 テンプレート。図解は _figure.html）
 static/css/style.css   デザイン
 static/js/quiz.js      クイズの動作
 static/js/progress.js  学習進捗の保存
@@ -47,6 +49,12 @@ static/js/progress.js  学習進捗の保存
 
 - レッスン：`levels[].lessons[]` に `id`・`title`・`body`・`points`・`shortcuts` を追加
 - クイズ：`levels[].quiz[]` に `q`（問題）・`choices`（選択肢）・`answer`（正解の番号、0 始まり）・`explanation`（解説）を追加
+- 図解：レッスンには `figures`（リスト）、クイズには `figure` を追加すると図が表示されます
+  - Excelのシート図：`{"type": "sheet", "formula": "=SUM(B2:B5)", "active": "B6", "range": ["B2:B5"], "highlight": ["C3"], "rows": [["見出し", ...], [...]], "caption": "説明"}`
+    （`active`＝太枠のセル、`range`＝色付き範囲、`highlight`＝黄色の強調、`header_row: false` で1行目を見出し扱いしない）
+  - 操作手順：`{"type": "steps", "items": ["「挿入」タブ", "「表」", ...]}`
+  - 文書レイアウト：`{"type": "doc", "lines": [{"text": "…", "align": "right", "bold": true, "note": "ラベル", "indent": 2, "first": 1}]}`
+- サイト下部の「ほかにも作成したサイト」は `data/other_sites.json` で編集できます
 
 ## GitHub Pages で公開する
 

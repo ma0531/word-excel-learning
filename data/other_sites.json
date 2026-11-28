@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "name": "AIサイト検索ガイド",
+      "url": "https://ma0531.github.io/ai-tools-search-guide/",
+      "description": "目的に合ったAIツール・サイトを探せるガイド"
+    },
+    {
+      "name": "サイバーセキュリティ学習",
+      "url": "https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/",
+      "description": "情報セキュリティの基礎を学べるサイト"
+    }
+  ]
+}

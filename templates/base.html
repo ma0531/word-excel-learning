@@ -26,6 +26,14 @@
 
   <footer class="site-footer">
     <div class="container">
+      <section class="other-sites">
+        <h2>ほかにも作成したサイト</h2>
+        <ul>
+          {% for s in other_sites %}
+          <li><a href="{{ s.url }}" target="_blank" rel="noopener"><span class="os-name">{{ s.name }}</span><span class="os-desc">{{ s.description }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </section>
       <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
       <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
     </div>

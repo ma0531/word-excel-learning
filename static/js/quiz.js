@@ -23,6 +23,59 @@
     return e;
   }
 
+  // 図解の描画（templates/_figure.html と同じHTML構造）
+  function renderFigure(fig) {
+    const f = el("figure", { class: `fig fig-${fig.type}` });
+    if (fig.type === "sheet") {
+      const xl = el("div", { class: "xl" });
+      const bar = el("div", { class: "xl-bar" });
+      bar.append(el("span", { class: "xl-name" }, fig.name_box || ""), el("span", { class: "xl-fx" }, "fx"), el("span", { class: "xl-formula" }, fig.formula || ""));
+      const scroll = el("div", { class: "xl-scroll" });
+      const table = el("table", { class: "xl-grid" });
+      const hr = el("tr");
+      hr.append(el("th", { class: "xl-corner" }));
+      fig.cols.forEach((c) => hr.append(el("th", {}, c)));
+      const thead = el("thead");
+      thead.append(hr);
+      const tbody = el("tbody");
+      fig.grid.forEach((row) => {
+        const tr = el("tr");
+        tr.append(el("th", {}, String(row.num)));
+        row.cells.forEach((cell) => tr.append(el("td", { class: cell.cls }, String(cell.v))));
+        tbody.append(tr);
+      });
+      table.append(thead, tbody);
+      scroll.append(table);
+      xl.append(bar, scroll);
+      f.append(xl);
+    } else if (fig.type === "steps") {
+      const ol = el("ol", { class: "steps" });
+      fig.items.forEach((it, i) => {
+        const li = el("li");
+        li.append(el("span", { class: "step-no" }, String(i + 1)), el("span", { class: "step-text" }, it));
+        ol.append(li);
+      });
+      f.append(ol);
+    } else if (fig.type === "doc") {
+      const paper = el("div", { class: "paper" });
+      fig.lines.forEach((ln) => {
+        const cls = ["pl", `pl-${ln.align || "left"}`];
+        if (ln.bold) cls.push("pl-bold");
+        if (ln.size) cls.push(`pl-${ln.size}`);
+        if (ln.dim) cls.push("pl-dim");
+        const d = el("div", { class: cls.join(" ") });
+        if (ln.indent) d.style.paddingLeft = `${ln.indent}em`;
+        if (ln.first !== undefined) d.style.textIndent = `${ln.first}em`;
+        d.append(el("span", { class: "pl-text" }, ln.text));
+        if (ln.note) d.append(el("span", { class: "pl-note" }, ln.note));
+        paper.append(d);
+      });
+      f.append(paper);
+    }
+    if (fig.caption) f.append(el("figcaption", {}, fig.caption));
+    return f;
+  }
+
   function start() {
     // 選択肢の順番もシャッフルし、正解の位置を付け直す
     questions = shuffle(all).slice(0, count).map((q) => {
@@ -50,6 +103,7 @@
     root.append(bar);
 
     root.append(el("p", { class: "quiz-q" }, q.q));
+    if (q.figure) root.append(renderFigure(q.figure));
     const list = el("div", { class: "choices" });
     q.choices.forEach((c, i) => {
       const b = el("button", { class: "choice", type: "button" }, c);

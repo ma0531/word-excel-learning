@@ -1,0 +1,33 @@
+{# 図解の描画。static/js/quiz.js の renderFigure() と同じHTML構造にそろえること #}
+{% macro figure(fig) %}
+<figure class="fig fig-{{ fig.type }}">
+  {% if fig.type == "sheet" %}
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">{{ fig.name_box }}</span><span class="xl-fx">fx</span><span class="xl-formula">{{ fig.formula or "" }}</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th>{% for c in fig.cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in fig.grid %}
+        <tr><th>{{ row.num }}</th>{% for cell in row.cells %}<td class="{{ cell.cls }}">{{ cell.v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% elif fig.type == "steps" %}
+  <ol class="steps">
+    {% for it in fig["items"] %}<li><span class="step-no">{{ loop.index }}</span><span class="step-text">{{ it }}</span></li>{% endfor %}
+  </ol>
+  {% elif fig.type == "doc" %}
+  <div class="paper">
+    {% for ln in fig.lines %}
+    <div class="pl pl-{{ ln.align or 'left' }}{% if ln.bold %} pl-bold{% endif %}{% if ln.size %} pl-{{ ln.size }}{% endif %}{% if ln.dim %} pl-dim{% endif %}" style="{% if ln.indent %}padding-left:{{ ln.indent }}em;{% endif %}{% if ln.first is defined %}text-indent:{{ ln.first }}em;{% endif %}">
+      <span class="pl-text">{{ ln.text }}</span>{% if ln.note %}<span class="pl-note">{{ ln.note }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if fig.caption %}<figcaption>{{ fig.caption }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
