@@ -36,3 +36,9 @@ python tools/build_android_assets.py
 | `app/src/main/java/.../MainActivity.kt` | WebView の設定、戻るボタン、外部リンクの処理 |
 | `app/src/main/assets/site/` | 同梱したサイト（自動生成。直接編集しない） |
 | `app/src/main/res/` | アプリ名（日/英）、アイコン、テーマ |
+
+## うまくいかないとき
+
+- **Incompatible Gradle JVM version** と出る場合：Gradle 9.1 は Java 17〜25 で動きます。それ以外のJavaが選ばれているときは
+  **Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JDK** で
+  「jbr-21（Android Studio 同梱のJava）」などを選んでから、**File > Sync Project with Gradle Files** を実行してください。
