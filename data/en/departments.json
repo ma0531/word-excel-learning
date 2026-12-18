@@ -656,7 +656,7 @@
               "body": [
                 "Terms of service have many articles and are revised again and again. Building them with heading styles (Heading 1, Heading 2) lets you see all the articles in the Navigation pane and generate a table of contents automatically.",
                 "When you revise them, don't overwrite the old version; save a new one. A history line at the end, such as \"Established: April 1, 2024 / Revised: October 1, 2026\", shows at once which version it is.",
-                "When making a PDF to post online, go to File > Export > Create PDF/XPS, and under Options choose to create bookmarks using headings, so readers can jump to each article from the PDF's bookmarks."
+                "When making a PDF to post online, go to File > Export > Create PDF/XPS, and under Options check \"Create bookmarks using\" and choose Headings, so readers can jump to each article from the PDF's bookmarks."
               ],
               "figures": [
                 {
