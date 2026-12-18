@@ -33,6 +33,7 @@ app.py                 Flask アプリ（ページのルーティング）
 freeze.py              静的サイト書き出し（GitHub Pages 用）
 data/word.json         Word のレッスンとクイズ
 data/excel.json        Excel のレッスンとクイズ
+data/departments.json  部署別ページ（部署ごとの知識トピックとクイズ）
 data/certifications.json  資格一覧
 data/sites.json        おすすめ学習サイト
 data/other_sites.json  サイト下部に表示する、ほかに作成したサイトへのリンク

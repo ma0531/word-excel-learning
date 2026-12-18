@@ -58,6 +58,24 @@ def certification_detail():
 
 
 @freezer.register_generator
+def departments():
+    yield from _langs()
+
+
+@freezer.register_generator
+def department():
+    for v in _langs():
+        for g in load_json("departments", v["lang"])["groups"]:
+            for d in g["departments"]:
+                yield dict(v, dept_id=d["id"])
+
+
+@freezer.register_generator
+def department_quiz():
+    yield from department()
+
+
+@freezer.register_generator
 def sites():
     yield from _langs()
 

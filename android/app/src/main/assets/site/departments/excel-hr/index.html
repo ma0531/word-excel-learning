@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜人事部 | Word・Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word・Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">部署別</a>
+          <a href="../../certifications/index.html">資格</a>
+          <a href="../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../en/departments/excel-hr/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a> › <a href="../index.html">部署別</a> › Excel｜人事部</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">人事部</h1>
+</div>
+<p class="lead">勤怠・人員・採用のデータを正しく集計し、働き方や採用の状況を数字でつかむ。</p>
+<p class="tags"><strong class="tags-label">主なデータ・文書</strong><span class="tag">勤怠・人員データ</span><span class="tag">採用進捗のトラッキング</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#attendance">勤怠データの集計</a></li>
+      
+      <li><a href="#headcount">人員データ（社員名簿）の管理</a></li>
+      
+      <li><a href="#recruiting">採用進捗のトラッキング</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="attendance">
+      <h2><span class="lesson-no">1</span>勤怠データの集計</h2>
+      <p>勤怠表は「日付・出勤・退勤・休憩・実働」を並べます。Excelの時刻は1日を1とした小数で管理されているので、実働時間は =退勤-出勤-休憩 で計算できます。</p><p>実働時間を合計すると24時間を超えることがあります。表示形式を [h]:mm にすると「25:30」のように正しく表示されます（h:mm のままだと、24時間を引いた「1:30」と表示されてしまいます）。</p><p>給与計算などで時間を数値（7.5時間など）にしたいときは =実働時間*24 とします。残業時間は =MAX(0, 実働時間-所定労働時間) のように MAX を使うと、マイナスになりません。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUM(E2:E4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">出勤</td><td class="th">退勤</td><td class="th">休憩</td><td class="th">実働</td></tr>
+        
+        <tr><th>2</th><td class="">7/1</td><td class="">9:00</td><td class="">18:00</td><td class="">1:00</td><td class="">8:00</td></tr>
+        
+        <tr><th>3</th><td class="">7/2</td><td class="">8:45</td><td class="">19:30</td><td class="">1:00</td><td class="">9:45</td></tr>
+        
+        <tr><th>4</th><td class="">7/3</td><td class="">9:00</td><td class="">17:30</td><td class="">0:45</td><td class="">7:45</td></tr>
+        
+        <tr><th>5</th><td class="">合計</td><td class=""></td><td class=""></td><td class=""></td><td class="hl active">25:30</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>合計のセルは表示形式を [h]:mm にして、24時間を超える時間を正しく表示する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>日付をまたぐ夜勤（22:00〜翌6:00など）は =退勤-出勤+(退勤&lt;出勤) で計算できる。(退勤&lt;出勤) が TRUE（=1日分）になる</li><li>労働時間の上限や割増賃金のルールは、労務担当や社内規程で確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-attendance"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="headcount">
+      <h2><span class="lesson-no">2</span>人員データ（社員名簿）の管理</h2>
+      <p>社員名簿は「社員番号・氏名・所属・入社日・雇用形態」などを1行1人で管理します。同姓同名がいても重ならない社員番号をキーにすると、勤怠や評価など他の表と XLOOKUP で結び付けられます。</p><p>部署別・雇用形態別の人数は COUNTIFS かピボットテーブルで集計します。勤続年数（満年数）は =DATEDIF(入社日, TODAY(), &#34;Y&#34;) で求められます（DATEDIF は関数の候補に表示されないので、最後まで手入力します）。</p><p>個人情報を含むため、保存場所や見られる人を限定します。配布用の集計表には、氏名など不要な列を含めないようにします。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=DATEDIF(D2,TODAY(),&#34;Y&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">社員番号</td><td class="th">氏名</td><td class="th">所属</td><td class="th">入社日</td><td class="th">勤続年数</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="">青木 健</td><td class="">営業部</td><td class="hl">2015/4/1</td><td class="num active">11</td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="">井上 彩</td><td class="">人事部</td><td class="">2020/10/1</td><td class="num">6</td></tr>
+        
+        <tr><th>4</th><td class="">E003</td><td class="">岡田 誠</td><td class="">経理部</td><td class="">2023/4/1</td><td class="num">3</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>2026年12月時点の例。入社日から今日までの満年数を DATEDIF で求める</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>退職者は行を削除せず「在籍区分」の列で管理すると、過去の人数の推移も追える</li><li>社員番号の列はデータの入力規則や重複チェック（COUNTIF が2以上）で、重複を防ぐ</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-headcount"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="recruiting">
+      <h2><span class="lesson-no">3</span>採用進捗のトラッキング</h2>
+      <p>採用管理表は「応募者ID・応募日・職種・応募経路・選考段階（書類選考・一次面接・最終面接・内定など）・次回予定日」を1行1人で記録します。選考段階は入力規則のリストで選ぶ形にします。</p><p>段階ごとの人数を COUNTIFS で数えると、「応募→書類通過→面接通過→内定」と人数が減っていく様子（採用ファネル）が分かります。通過率は =次の段階の人数/前の段階の人数 で求めます。</p><p>応募経路（求人サイト・紹介など）ごとに応募数や内定数を集計すると、どの経路の効果が高いかを比べられます。応募者の個人情報は、選考後の扱いも含めて社内のルールに従って管理します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C3</span><span class="xl-fx">fx</span><span class="xl-formula">=B3/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">段階</td><td class="th">人数</td><td class="th">通過率</td></tr>
+        
+        <tr><th>2</th><td class="">応募</td><td class="num sel">120</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">書類通過</td><td class="num sel">48</td><td class="active">40%</td></tr>
+        
+        <tr><th>4</th><td class="">一次面接通過</td><td class="num">20</td><td class="">42%</td></tr>
+        
+        <tr><th>5</th><td class="">内定</td><td class="num">6</td><td class="">30%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>通過率＝その段階の人数÷前の段階の人数</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>応募日と各段階の日付を記録して平均日数を出すと、どこで選考が滞っているかが分かる</li><li>応募者の氏名ではなく応募者IDで集計表を作ると、共有するときに個人情報を出さずに済む</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-recruiting"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>読み終わったら、この部署の問題で理解度を確かめましょう。</p>
+      <a class="btn" href="quiz/index.html">問題に挑戦</a>
+      <a class="btn btn-outline" href="../index.html">ほかの部署</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../static/js/progress.js"></script>
+  
+</body>
+</html>

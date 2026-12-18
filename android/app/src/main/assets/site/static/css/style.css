@@ -281,3 +281,9 @@ kbd { font-family: inherit; background: #fff; border: 1px solid #cbd5e1; border-
 .lang-switch a:not(.is-active):hover { background: rgba(43, 87, 154, 0.08); }
 .lang-en .pl-text { white-space: normal; }
 .lesson p, .lesson li, .quiz-q, .feedback p, .review p, .choice { overflow-wrap: anywhere; }
+
+/* 部署別ページ */
+.app-badge { display: inline-block; flex: none; color: #fff; background: var(--accent); font-size: .8rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; line-height: 1.6; }
+.level-head h3 { margin: 0; font-size: 1.15rem; }
+.dept-card .tags { margin: 8px 0; }
+.tags-label { font-size: .8rem; color: var(--muted); margin-right: 4px; }

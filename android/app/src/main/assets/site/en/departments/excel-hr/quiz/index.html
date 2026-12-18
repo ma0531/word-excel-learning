@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel | Human Resources Quiz | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../../word/index.html" class="nav-word">Word</a>
+          <a href="../../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../../index.html">By Department</a>
+          <a href="../../../certifications/index.html">Certifications</a>
+          <a href="../../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../../departments/excel-hr/quiz/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">By Department</a> › <a href="../index.html">Excel｜Human Resources</a> › Quiz</nav>
+<h1 class="page-title">Excel | Human Resources Quiz</h1>
+<p class="lead best-score" data-best-score="dept-excel-hr"></p>
+<p class="meta">The Lv. on each question shows its difficulty (Lv.1 basic to Lv.4 advanced).</p>
+
+<div id="quiz" class="quiz" data-quiz-key="dept-excel-hr" data-count="6">
+  <noscript><p>Please enable JavaScript to use the quiz.</p></noscript>
+</div>
+
+<div class="quiz-links">
+  <a href="../index.html">Back to Human Resources</a>
+</div>
+
+<script type="application/json" id="quiz-data">[{"answer": 0, "choices": ["40%", "48%", "60%", "72%"], "explanation": "Pass rate = passed \u00f7 applied = 48 \u00f7 120 = 40%.", "level": 1, "q": "Of 120 applicants, 48 passed document screening. What is the screening pass rate?"}, {"answer": 0, "choices": ["Employee ID", "Name", "Department", "Hire date"], "explanation": "Names can be shared by two people, and departments or hire dates overlap. An employee ID is unique to one person, so it makes a good key.", "level": 2, "q": "Which column in an employee list is best as the key for linking to other tables such as attendance?"}, {"answer": 0, "choices": ["[h]:mm", "h:mm", "hh:mm:ss", "yyyy/m/d"], "explanation": "Putting h in square brackets, as in [h]:mm, displays times over 24 hours as they are.", "level": 3, "q": "The total of hours worked shows \"1:30\" (it should be 25 hours 30 minutes). Which number format shows it correctly?"}, {"answer": 0, "choices": ["=E2*24", "=E2*60", "=E2/24", "=HOUR(E2)"], "explanation": "Excel times are fractions of a day, so multiplying by 24 gives hours. HOUR(E2) returns only the hour part, 8.", "level": 3, "q": "Which formula turns hours worked of \"8:30\" (cell E2) into the number 8.5 for payroll?"}, {"answer": 0, "choices": ["=DATEDIF(D2,TODAY(),\"Y\")", "=YEAR(D2)", "=TODAY()-D2", "=DAYS(D2,\"Y\")"], "explanation": "DATEDIF(start, end, \"Y\") returns full years. TODAY()-D2 gives a number of days.", "level": 3, "q": "Which formula gives years of service (full years) from the hire date (D2) to today?"}, {"answer": 0, "choices": ["=C2-B2+(C2\u003cB2)", "=ABS(C2-B2)", "=B2-C2", "=C2+B2"], "explanation": "(C2\u003cB2) is TRUE (= 1 day) when the shift crosses midnight, so one day is added and the result is 8:00. ABS would give 16:00.", "level": 4, "q": "A night shift starts at 22:00 (B2) and ends at 6:00 the next morning (C2). =C2-B2 goes negative. Which formula correctly gives 8:00?"}]</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../../static/js/progress.js"></script>
+  <script src="../../../../static/js/quiz.js"></script>
+</body>
+</html>

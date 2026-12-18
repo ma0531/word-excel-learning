@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body_class %}theme-{{ group.app }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('departments') }}">{{ t('dept_crumb') }}</a> › <a href="{{ lurl('department', dept_id=dept.id) }}">{{ group.name }}｜{{ dept.name }}</a> › {{ t('quiz_crumb') }}</nav>
+<h1 class="page-title">{{ title }}</h1>
+<p class="lead best-score" data-best-score="{{ quiz_key }}"></p>
+<p class="meta">{{ t('dept_level_note') }}</p>
+
+<div id="quiz" class="quiz" data-quiz-key="{{ quiz_key }}" data-count="{{ count }}">
+  <noscript><p>{{ t('quiz_noscript') }}</p></noscript>
+</div>
+
+<div class="quiz-links">
+  <a href="{{ lurl('department', dept_id=dept.id) }}">{{ t('dept_back', dept=dept.name) }}</a>
+</div>
+
+<script type="application/json" id="quiz-data">{{ questions | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>{% endblock %}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜生産管理部・購買部・物流部 | Word・Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word・Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">部署別</a>
+          <a href="../../certifications/index.html">資格</a>
+          <a href="../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../en/departments/excel-production/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a> › <a href="../index.html">部署別</a> › Excel｜生産管理部・購買部・物流部</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">生産管理部・購買部・物流部</h1>
+</div>
+<p class="lead">在庫・発注・原価のデータで、欠品や過剰在庫を防ぎ、ものづくりのコストを見える化する。</p>
+<p class="tags"><strong class="tags-label">主なデータ・文書</strong><span class="tag">在庫表</span><span class="tag">発注・納期管理</span><span class="tag">原価や歩留まりの集計</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#inventory">在庫表</a></li>
+      
+      <li><a href="#ordering">発注・納期管理</a></li>
+      
+      <li><a href="#cost">原価と歩留まりの集計</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-production" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="inventory">
+      <h2><span class="lesson-no">1</span>在庫表</h2>
+      <p>在庫表は「品番・品名・前月在庫・入庫・出庫・現在庫・安全在庫」を並べます。現在庫は =前月在庫+入庫-出庫 で計算します。</p><p>入出庫の履歴は別シートに1行1件で記録し、品番ごとの入庫・出庫の合計を SUMIFS で在庫表に集計すると、履歴と在庫数がずれません。</p><p>現在庫が安全在庫（欠品を防ぐために最低限持っておく量）を下回ったら条件付き書式で色を付け、発注のきっかけにします。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2+D2-E2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">品番</td><td class="th">品名</td><td class="th">前月在庫</td><td class="th">入庫</td><td class="th">出庫</td><td class="th">現在庫</td><td class="th">安全在庫</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="">ボルトM6</td><td class="num">500</td><td class="num">1000</td><td class="num">1200</td><td class="num hl active">300</td><td class="num">400</td></tr>
+        
+        <tr><th>3</th><td class="">A-102</td><td class="">ナットM6</td><td class="num">800</td><td class="num">0</td><td class="num">250</td><td class="num">550</td><td class="num">300</td></tr>
+        
+        <tr><th>4</th><td class="">B-201</td><td class="">ワッシャー</td><td class="num">1200</td><td class="num">500</td><td class="num">900</td><td class="num">800</td><td class="num">500</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>現在庫（300）が安全在庫（400）を下回った品番を強調する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>定期的に棚卸しをして、実際の数と表の数を照合する。差があれば原因を調べてから修正する</li><li>「00123」のような品番は、先頭の0が消えないよう表示形式を「文字列」にしてから入力する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-inventory"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="ordering">
+      <h2><span class="lesson-no">2</span>発注・納期管理</h2>
+      <p>発注管理表は「発注日・仕入先・品番・数量・納期・入荷日・状態」を1行1件で記録します。入荷したら入荷日を入れ、状態が「入荷済」になるようにします。</p><p>状態は IF 関数を組み合わせて自動で表示できます。例：=IF(F2&lt;&gt;&#34;&#34;, &#34;入荷済&#34;, IF(E2&lt;TODAY(), &#34;遅延&#34;, &#34;手配中&#34;))。納期までの残り日数は =E2-TODAY() で求めます。</p><p>土日・祝日を除いた営業日で納期を計算するには WORKDAY 関数を使います。=WORKDAY(A2, 10, 祝日一覧) は、発注日から10営業日後の日付を返します。2つの日付の間の営業日数は NETWORKDAYS 関数で求めます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(F3&lt;&gt;&#34;&#34;,&#34;入荷済&#34;,IF(E3&lt;TODAY(),&#34;遅延&#34;,&#34;手配中&#34;))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">発注日</td><td class="th">仕入先</td><td class="th">品番</td><td class="th">数量</td><td class="th">納期</td><td class="th">入荷日</td><td class="th">状態</td></tr>
+        
+        <tr><th>2</th><td class="">6/3</td><td class="">丸山製作所</td><td class="">A-101</td><td class="num">1000</td><td class="">6/14</td><td class="">6/13</td><td class="">入荷済</td></tr>
+        
+        <tr><th>3</th><td class="">6/5</td><td class="">東和商会</td><td class="">B-201</td><td class="num">500</td><td class="">6/17</td><td class=""></td><td class="hl active">遅延</td></tr>
+        
+        <tr><th>4</th><td class="">6/10</td><td class="">丸山製作所</td><td class="">A-102</td><td class="num">800</td><td class="">6/24</td><td class=""></td><td class="">手配中</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>今日が6/18の例。入荷日が空欄で納期を過ぎた行は「遅延」になる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>祝日一覧は別シートに日付を並べておき、WORKDAY や NETWORKDAYS の3つ目の引数に指定する</li><li>仕入先ごとの遅延件数を COUNTIFS で集計すると、仕入先の評価や見直しに使える</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-ordering"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="cost">
+      <h2><span class="lesson-no">3</span>原価と歩留まりの集計</h2>
+      <p>製品1個あたりの原価は、材料費・労務費・経費を合計した総原価を生産数で割って求めます（=総原価/生産数）。製品別に並べると、どの製品のコストが高いかを比べられます。</p><p>歩留まり（ぶどまり）率は、投入した数に対して良品がどれだけできたかの割合で、=良品数/投入数 で求めます。不良率は =不良数/投入数（または 1−歩留まり率）です。</p><p>日別・ライン別の生産実績をピボットテーブルで集計し、歩留まり率の推移を折れ線グラフにすると、不良が増えた時期を見つけやすくなります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=C3/B3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">製品</td><td class="th">投入数</td><td class="th">良品数</td><td class="th">不良数</td><td class="th">歩留まり率</td></tr>
+        
+        <tr><th>2</th><td class="">製品A</td><td class="num">1000</td><td class="num">970</td><td class="num">30</td><td class="">97.0%</td></tr>
+        
+        <tr><th>3</th><td class="">製品B</td><td class="num sel">800</td><td class="num sel">744</td><td class="num">56</td><td class="active">93.0%</td></tr>
+        
+        <tr><th>4</th><td class="">製品C</td><td class="num">1200</td><td class="num">1188</td><td class="num">12</td><td class="">99.0%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>歩留まり率＝良品数÷投入数（パーセント表示）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>複数の製品やラインをまとめた歩留まり率は、率を平均せず「良品数の合計÷投入数の合計」で計算し直す</li><li>原価計算の方法（標準原価・実際原価など）は会社の方針に合わせる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-cost"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>読み終わったら、この部署の問題で理解度を確かめましょう。</p>
+      <a class="btn" href="quiz/index.html">問題に挑戦</a>
+      <a class="btn btn-outline" href="../index.html">ほかの部署</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../static/js/progress.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜営業部（営業事務含む） | Word・Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word・Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">部署別</a>
+          <a href="../../certifications/index.html">資格</a>
+          <a href="../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../en/departments/excel-sales/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a> › <a href="../index.html">部署別</a> › Excel｜営業部（営業事務含む）</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">営業部（営業事務含む）</h1>
+</div>
+<p class="lead">売上・見積・顧客のデータを整え、数字で状況をつかみ、ミスのない書類を素早く作る。</p>
+<p class="tags"><strong class="tags-label">主なデータ・文書</strong><span class="tag">売上管理</span><span class="tag">見積書テンプレート</span><span class="tag">顧客・案件リスト</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#sales">売上管理表</a></li>
+      
+      <li><a href="#quote">見積書テンプレート</a></li>
+      
+      <li><a href="#customers">顧客・案件リスト</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="sales">
+      <h2><span class="lesson-no">1</span>売上管理表</h2>
+      <p>売上管理表は「日付・顧客・担当者・数量・単価・金額」を1行1件で記録します。金額は =数量*単価 の数式にして、手入力による計算ミスを防ぎます。</p><p>担当者別や月別の売上はピボットテーブルで集計すると便利です。日付を行に置くと、月・四半期単位でグループ化できます。</p><p>目標との比較には達成率（=実績/目標）、前年との比較には前年比（=今年/前年）を使います。縦棒と折れ線を組み合わせた複合グラフにすると、売上と達成率を1枚で見せられ、会議資料にそのまま使えます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F3</span><span class="xl-fx">fx</span><span class="xl-formula">=D3*E3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">顧客</td><td class="th">担当</td><td class="th">数量</td><td class="th">単価</td><td class="th">金額</td></tr>
+        
+        <tr><th>2</th><td class="">6/2</td><td class="">A商事</td><td class="">田中</td><td class="num">10</td><td class="num">3000</td><td class="num">30,000</td></tr>
+        
+        <tr><th>3</th><td class="">6/3</td><td class="">B工業</td><td class="">山本</td><td class="num sel">5</td><td class="num sel">12,000</td><td class="num active">60,000</td></tr>
+        
+        <tr><th>4</th><td class="">6/5</td><td class="">A商事</td><td class="">山本</td><td class="num">20</td><td class="num">3000</td><td class="num">60,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>金額は =数量*単価 で自動計算する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>顧客名は「株式会社」の有無などで表記がばらつきやすい。顧客リストから選ぶ形にすると集計がずれない</li><li>返品や値引きはマイナスの行で記録すると、合計が実態と合う</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt+F1</kbd></td><td>選択したデータからグラフを作成</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-sales"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="quote">
+      <h2><span class="lesson-no">2</span>見積書テンプレート</h2>
+      <p>見積書は毎回一から作らず、宛先・日付・明細・合計の欄を決めたテンプレートを用意します。明細は「品名・数量・単価・金額」で、金額は =数量*単価、小計は SUM、消費税は =小計*税率 で自動計算させます。</p><p>商品コードを入れると品名や単価が自動で入るようにするには、別シートに商品マスタ（商品の一覧表）を作り、XLOOKUP 関数（古いバージョンでは VLOOKUP）で参照します。例：=XLOOKUP(A2, 商品マスタ!A:A, 商品マスタ!B:B, &#34;&#34;)</p><p>入力してほしいセル以外は「シートの保護」でロックしておくと、数式を誤って消す事故を防げます。「Excel テンプレート（*.xltx）」形式で保存すると、開くたびに新しいブックとして使えるので、元のひな形を上書きしません。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B2</span><span class="xl-fx">fx</span><span class="xl-formula">=XLOOKUP(A2,商品マスタ!A:A,商品マスタ!B:B,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">コード</td><td class="th">品名</td><td class="th">数量</td><td class="th">単価</td><td class="th">金額</td></tr>
+        
+        <tr><th>2</th><td class="hl">P-01</td><td class="active">コピー用紙</td><td class="num">10</td><td class="num">500</td><td class="num">5000</td></tr>
+        
+        <tr><th>3</th><td class="">P-02</td><td class="">トナー</td><td class="num">2</td><td class="num">8000</td><td class="num">16,000</td></tr>
+        
+        <tr><th>4</th><td class=""></td><td class="">小計</td><td class=""></td><td class=""></td><td class="num">21,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class="">消費税（10%）</td><td class=""></td><td class=""></td><td class="num">2100</td></tr>
+        
+        <tr><th>6</th><td class=""></td><td class="">合計</td><td class=""></td><td class=""></td><td class="num">23,100</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>コードを入れると XLOOKUP で商品マスタから品名を取り出す</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>消費税の端数（1円未満）は ROUNDDOWN などで会社のルールに合わせて処理する。請求書（インボイス）では、端数処理は1枚につき税率ごとに1回と決められている</li><li>XLOOKUP の4つ目の引数に &#34;&#34; を入れておくと、コードが空欄のときに #N/A エラーではなく空白になる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-quote"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="customers">
+      <h2><span class="lesson-no">3</span>顧客・案件リスト</h2>
+      <p>顧客・案件リストは「顧客・案件名・見込額・確度・次回連絡日・状態」を1行1案件で管理します。1つのセルに複数の情報を入れず、項目ごとに列を分けるのが、集計しやすくするコツです。</p><p>状態（提案中・見積提出・受注・失注など）は入力規則のリストで選ぶ形にし、COUNTIFS で状態ごとの件数、SUMIFS で見込額の合計を出します。</p><p>次回連絡日が今日より前の行に色を付けるには、条件付き書式の「数式を使用して、書式設定するセルを決定」で =AND($E2&lt;&gt;&#34;&#34;, $E2&lt;TODAY()) のような条件を設定します。フィルターで担当者を絞り込めば、自分の案件だけを確認できます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name"></span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">顧客</td><td class="th">案件</td><td class="th">見込額</td><td class="th">確度</td><td class="th">次回連絡</td><td class="th">状態</td></tr>
+        
+        <tr><th>2</th><td class="">A商事</td><td class="">複合機入替</td><td class="num">1,200,000</td><td class="">A</td><td class="">7/10</td><td class="">見積提出</td></tr>
+        
+        <tr><th>3</th><td class="hl">C物産</td><td class="hl">保守契約</td><td class="num hl">360,000</td><td class="hl">B</td><td class="hl">7/2</td><td class="hl">提案中</td></tr>
+        
+        <tr><th>4</th><td class="">D電機</td><td class="">PC更新</td><td class="num">2,500,000</td><td class="">C</td><td class="">7/20</td><td class="">提案中</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>今日が7/5の例。次回連絡日（7/2）を過ぎた行を条件付き書式で強調する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>条件付き書式の数式で $E2 のように列だけを固定すると、行全体に色を付けられる</li><li>顧客の個人情報を含むファイルは、保存場所や共有範囲など社内のルールに沿って管理する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-customers"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>読み終わったら、この部署の問題で理解度を確かめましょう。</p>
+      <a class="btn" href="quiz/index.html">問題に挑戦</a>
+      <a class="btn btn-outline" href="../index.html">ほかの部署</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../static/js/progress.js"></script>
+  
+</body>
+</html>

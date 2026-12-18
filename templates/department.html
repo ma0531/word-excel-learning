@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_figure.html" import figure %}
+{% block title %}{{ group.name }}｜{{ dept.name }}{% endblock %}
+{% block body_class %}theme-{{ group.app }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('departments') }}">{{ t('dept_crumb') }}</a> › {{ group.name }}｜{{ dept.name }}</nav>
+<div class="level-head">
+  <span class="app-badge">{{ group.name }}</span>
+  <h1 class="page-title">{{ dept.name }}</h1>
+</div>
+<p class="lead">{{ dept.summary }}</p>
+<p class="tags"><strong class="tags-label">{{ t('dept_items') }}</strong>{% for it in dept.data_items %}<span class="tag">{{ it }}</span>{% endfor %}</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>{{ t('toc') }}</h2>
+    <ol>
+      {% for tp in dept.topics %}
+      <li><a href="#{{ tp.id }}">{{ tp.title }}</a></li>
+      {% endfor %}
+    </ol>
+    <p class="progress-text" data-level-progress="dept-{{ dept.id }}" data-total="{{ dept.topics | length }}"></p>
+  </aside>
+
+  <div class="lessons">
+    {% for ls in dept.topics %}
+    <article class="lesson" id="{{ ls.id }}">
+      <h2><span class="lesson-no">{{ loop.index }}</span>{{ ls.title }}</h2>
+      {% for p in ls.body %}<p>{{ p }}</p>{% endfor %}
+      {% for fig in ls.figures %}{{ figure(fig) }}{% endfor %}
+      {% if ls.points %}
+      <div class="points">
+        <h3>{{ t('points') }}</h3>
+        <ul>{% for pt in ls.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if ls.shortcuts %}
+      <table class="shortcuts">
+        <thead><tr><th>{{ t('shortcut_key') }}</th><th>{{ t('shortcut_action') }}</th></tr></thead>
+        <tbody>
+          {% for key, desc in ls.shortcuts %}
+          <tr><td><kbd>{{ key }}</kbd></td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-{{ dept.id }}-{{ ls.id }}"> {{ t('mark_done') }}
+      </label>
+    </article>
+    {% endfor %}
+
+    <div class="next-step">
+      <p>{{ t('dept_next_text') }}</p>
+      <a class="btn" href="{{ lurl('department_quiz', dept_id=dept.id) }}">{{ t('dept_quiz_btn') }}</a>
+      <a class="btn btn-outline" href="{{ lurl('departments') }}">{{ t('dept_other') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
