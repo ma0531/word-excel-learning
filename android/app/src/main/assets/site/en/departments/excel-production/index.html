@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜Production, Purchasing &amp; Logistics | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">By Department</a>
+          <a href="../../certifications/index.html">Certifications</a>
+          <a href="../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../departments/excel-production/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">By Department</a> › Excel｜Production, Purchasing &amp; Logistics</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">Production, Purchasing &amp; Logistics</h1>
+</div>
+<p class="lead">Use inventory, order and cost data to prevent stockouts and overstock, and make manufacturing costs visible.</p>
+<p class="tags"><strong class="tags-label">Main data &amp; documents</strong><span class="tag">Inventory sheet</span><span class="tag">Orders &amp; delivery dates</span><span class="tag">Cost and yield totals</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#inventory">Inventory sheet</a></li>
+      
+      <li><a href="#ordering">Orders and delivery dates</a></li>
+      
+      <li><a href="#cost">Totaling cost and yield</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-production" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="inventory">
+      <h2><span class="lesson-no">1</span>Inventory sheet</h2>
+      <p>An inventory sheet lists part number, name, opening stock, received, shipped, current stock and safety stock. Current stock is =opening+received−shipped.</p><p>Record every movement in a log on another sheet (one per row) and total received and shipped per part with SUMIFS, so the log and the stock figures never disagree.</p><p>When current stock falls below safety stock (the minimum kept to avoid running out), color it with conditional formatting as the trigger to reorder.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2+D2-E2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Part</td><td class="th">Name</td><td class="th">Opening</td><td class="th">In</td><td class="th">Out</td><td class="th">Current</td><td class="th">Safety</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="">Bolt M6</td><td class="num">500</td><td class="num">1000</td><td class="num">1200</td><td class="num hl active">300</td><td class="num">400</td></tr>
+        
+        <tr><th>3</th><td class="">A-102</td><td class="">Nut M6</td><td class="num">800</td><td class="num">0</td><td class="num">250</td><td class="num">550</td><td class="num">300</td></tr>
+        
+        <tr><th>4</th><td class="">B-201</td><td class="">Washer</td><td class="num">1200</td><td class="num">500</td><td class="num">900</td><td class="num">800</td><td class="num">500</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The part whose current stock (300) is below safety stock (400) is highlighted</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Do regular stocktakes to compare the real count with the sheet. If they differ, find the cause before correcting</li><li>For part numbers like &#34;00123&#34;, set the format to Text before typing so the leading zeros aren&#39;t dropped</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-inventory"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="ordering">
+      <h2><span class="lesson-no">2</span>Orders and delivery dates</h2>
+      <p>Record one order per row: order date, supplier, part, quantity, due date, received date and status. When the goods arrive, enter the received date so the status becomes &#34;Received&#34;.</p><p>Status can be shown automatically with nested IFs, e.g. =IF(F2&lt;&gt;&#34;&#34;, &#34;Received&#34;, IF(E2&lt;TODAY(), &#34;Late&#34;, &#34;On order&#34;)). Days left until the due date are =E2-TODAY().</p><p>To count business days (excluding weekends and holidays), use WORKDAY: =WORKDAY(A2, 10, Holidays) returns the date 10 business days after the order date. NETWORKDAYS returns the number of business days between two dates.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(F3&lt;&gt;&#34;&#34;,&#34;Received&#34;,IF(E3&lt;TODAY(),&#34;Late&#34;,&#34;On order&#34;))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Ordered</td><td class="th">Supplier</td><td class="th">Part</td><td class="th">Qty</td><td class="th">Due</td><td class="th">Received</td><td class="th">Status</td></tr>
+        
+        <tr><th>2</th><td class="">6/3</td><td class="">Maruyama Works</td><td class="">A-101</td><td class="num">1000</td><td class="">6/14</td><td class="">6/13</td><td class="">Received</td></tr>
+        
+        <tr><th>3</th><td class="">6/5</td><td class="">Towa Trading</td><td class="">B-201</td><td class="num">500</td><td class="">6/17</td><td class=""></td><td class="hl active">Late</td></tr>
+        
+        <tr><th>4</th><td class="">6/10</td><td class="">Maruyama Works</td><td class="">A-102</td><td class="num">800</td><td class="">6/24</td><td class=""></td><td class="">On order</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Example where today is 6/18: a row past its due date with no received date shows &#34;Late&#34;</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Keep a list of holiday dates on another sheet and pass it as the third argument of WORKDAY or NETWORKDAYS</li><li>Counting late deliveries per supplier with COUNTIFS helps you evaluate and review suppliers</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-ordering"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="cost">
+      <h2><span class="lesson-no">3</span>Totaling cost and yield</h2>
+      <p>Cost per unit is the total cost (materials + labor + overhead) divided by the number produced (=total cost/units). Lining up products shows which ones cost the most.</p><p>Yield rate is the share of good units out of the units started: =good units/units started. The defect rate is =defects/units started (or 1 − yield).</p><p>Summarize daily or per-line production in a PivotTable and chart the yield rate as a line to spot when defects increased.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=C3/B3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Product</td><td class="th">Started</td><td class="th">Good</td><td class="th">Defects</td><td class="th">Yield</td></tr>
+        
+        <tr><th>2</th><td class="">Product A</td><td class="num">1000</td><td class="num">970</td><td class="num">30</td><td class="">97.0%</td></tr>
+        
+        <tr><th>3</th><td class="">Product B</td><td class="num sel">800</td><td class="num sel">744</td><td class="num">56</td><td class="active">93.0%</td></tr>
+        
+        <tr><th>4</th><td class="">Product C</td><td class="num">1200</td><td class="num">1188</td><td class="num">12</td><td class="">99.0%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Yield = good units ÷ units started (shown as a percentage)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>For the combined yield of several products or lines, don&#39;t average the rates; recalculate from total good units ÷ total units started</li><li>Follow your company&#39;s costing method (standard cost, actual cost, etc.)</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-cost"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you&#39;ve finished reading, check your understanding with this department&#39;s quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the quiz</a>
+      <a class="btn btn-outline" href="../index.html">Other departments</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

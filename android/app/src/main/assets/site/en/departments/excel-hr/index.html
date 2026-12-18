@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜Human Resources | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">By Department</a>
+          <a href="../../certifications/index.html">Certifications</a>
+          <a href="../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../departments/excel-hr/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">By Department</a> › Excel｜Human Resources</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">Human Resources</h1>
+</div>
+<p class="lead">Total attendance, staffing and recruiting data correctly to understand working hours and hiring in numbers.</p>
+<p class="tags"><strong class="tags-label">Main data &amp; documents</strong><span class="tag">Attendance &amp; staff data</span><span class="tag">Recruiting progress tracking</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#attendance">Totaling attendance data</a></li>
+      
+      <li><a href="#headcount">Managing staff data (employee list)</a></li>
+      
+      <li><a href="#recruiting">Tracking recruiting progress</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="attendance">
+      <h2><span class="lesson-no">1</span>Totaling attendance data</h2>
+      <p>An attendance sheet lists date, clock-in, clock-out, break and hours worked. Excel stores times as fractions of a day (1 day = 1), so hours worked is simply =clock-out−clock-in−break.</p><p>Total hours can exceed 24. With the number format [h]:mm, a total shows correctly as &#34;25:30&#34; (with h:mm it would show &#34;1:30&#34;, dropping the full day).</p><p>To turn time into a number for payroll (such as 7.5 hours), use =hours worked*24. For overtime, =MAX(0, hours worked−scheduled hours) keeps the result from going negative.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUM(E2:E4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">In</td><td class="th">Out</td><td class="th">Break</td><td class="th">Worked</td></tr>
+        
+        <tr><th>2</th><td class="">7/1</td><td class="">9:00</td><td class="">18:00</td><td class="">1:00</td><td class="">8:00</td></tr>
+        
+        <tr><th>3</th><td class="">7/2</td><td class="">8:45</td><td class="">19:30</td><td class="">1:00</td><td class="">9:45</td></tr>
+        
+        <tr><th>4</th><td class="">7/3</td><td class="">9:00</td><td class="">17:30</td><td class="">0:45</td><td class="">7:45</td></tr>
+        
+        <tr><th>5</th><td class="">Total</td><td class=""></td><td class=""></td><td class=""></td><td class="hl active">25:30</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Format the total cell as [h]:mm so times over 24 hours display correctly</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>For night shifts that cross midnight (e.g. 22:00 to 6:00), use =out−in+(out&lt;in). (out&lt;in) becomes TRUE, which adds one day</li><li>Check limits on working hours and overtime pay rules with your labor team or company rules</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-attendance"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="headcount">
+      <h2><span class="lesson-no">2</span>Managing staff data (employee list)</h2>
+      <p>Keep one employee per row: employee ID, name, department, hire date, employment type and so on. Using the employee ID, which never duplicates even for people with the same name, as the key lets you link other tables such as attendance or reviews with XLOOKUP.</p><p>Count staff by department or employment type with COUNTIFS or a PivotTable. Years of service (full years) is =DATEDIF(hire date, TODAY(), &#34;Y&#34;) (DATEDIF doesn&#39;t appear in the function suggestions, so type it in full).</p><p>Because it contains personal information, limit where it&#39;s saved and who can see it, and leave names and other unneeded columns out of summaries you hand out.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=DATEDIF(D2,TODAY(),&#34;Y&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">ID</td><td class="th">Name</td><td class="th">Dept</td><td class="th">Hired</td><td class="th">Years</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="">Ken Aoki</td><td class="">Sales</td><td class="hl">2015/4/1</td><td class="num active">11</td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="">Aya Inoue</td><td class="">HR</td><td class="">2020/10/1</td><td class="num">6</td></tr>
+        
+        <tr><th>4</th><td class="">E003</td><td class="">Makoto Okada</td><td class="">Accounting</td><td class="">2023/4/1</td><td class="num">3</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Example as of December 2026: DATEDIF gives full years from the hire date to today</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Don&#39;t delete rows for people who leave; mark them in a status column so you can still track headcount over time</li><li>Prevent duplicate employee IDs with Data Validation or a duplicate check (COUNTIF of 2 or more)</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-headcount"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="recruiting">
+      <h2><span class="lesson-no">3</span>Tracking recruiting progress</h2>
+      <p>Record one applicant per row: applicant ID, date applied, position, source, stage (screening, first interview, final interview, offer, etc.) and next scheduled date. Make the stage a Data Validation list.</p><p>Counting people at each stage with COUNTIFS shows how numbers shrink from applied to screened to interviewed to offered (the hiring funnel). The pass rate is =people at this stage/people at the previous stage.</p><p>Totaling applications and offers by source (job sites, referrals, etc.) shows which sources work best. Handle applicants&#39; personal information, including after selection ends, according to company rules.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C3</span><span class="xl-fx">fx</span><span class="xl-formula">=B3/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Stage</td><td class="th">People</td><td class="th">Pass rate</td></tr>
+        
+        <tr><th>2</th><td class="">Applied</td><td class="num sel">120</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">Passed screening</td><td class="num sel">48</td><td class="active">40%</td></tr>
+        
+        <tr><th>4</th><td class="">Passed 1st interview</td><td class="num">20</td><td class="">42%</td></tr>
+        
+        <tr><th>5</th><td class="">Offer</td><td class="num">6</td><td class="">30%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Pass rate = people at this stage ÷ people at the previous stage</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Recording the date of each stage lets you calculate average days per stage and see where the process stalls</li><li>Building summaries on applicant IDs instead of names means you can share them without exposing personal information</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-recruiting"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you&#39;ve finished reading, check your understanding with this department&#39;s quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the quiz</a>
+      <a class="btn btn-outline" href="../index.html">Other departments</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜Accounting &amp; Finance | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">By Department</a>
+          <a href="../../certifications/index.html">Certifications</a>
+          <a href="../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../departments/excel-accounting/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">By Department</a> › Excel｜Accounting &amp; Finance</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">Accounting &amp; Finance</h1>
+</div>
+<p class="lead">Total journal and expense data accurately, and make budgets, actuals and cash flow easy to see.</p>
+<p class="tags"><strong class="tags-label">Main data &amp; documents</strong><span class="tag">Journal entries</span><span class="tag">Expense reports</span><span class="tag">Budget vs. actual</span><span class="tag">Cash flow plan</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#journal">Summarizing journal entries</a></li>
+      
+      <li><a href="#expense">Totaling and checking expense reports</a></li>
+      
+      <li><a href="#budget">Budget vs. actual report</a></li>
+      
+      <li><a href="#cashflow">Cash flow plan</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="4"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="journal">
+      <h2><span class="lesson-no">1</span>Summarizing journal entries</h2>
+      <p>Journal data exported from accounting software (usually CSV) is a table with one line per entry: date, account, debit, credit and description. When you open it in Excel, first turn it into a table (Ctrl+T) so you can filter and sort it.</p><p>Use SUMIFS to total each account (e.g. =SUMIFS($C:$C, $B:$B, &#34;Travel&#34;)). To build a month-by-account summary, a PivotTable does it without writing any formulas.</p><p>In double-entry bookkeeping, total debits always equal total credits. Checking that =SUM(debit column)-SUM(credit column) is 0 helps you catch missing rows or typing mistakes.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS($C:$C,$B:$B,F2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Account</td><td class="th">Debit</td><td class="th">Credit</td><td class="th"></td><td class="th">Account</td><td class="th">Debit total</td></tr>
+        
+        <tr><th>2</th><td class="">4/1</td><td class="">Travel</td><td class="num">1200</td><td class=""></td><td class=""></td><td class="hl">Travel</td><td class="num active">2000</td></tr>
+        
+        <tr><th>3</th><td class="">4/1</td><td class="">Cash</td><td class=""></td><td class="num">1200</td><td class=""></td><td class="">Supplies</td><td class="num">3300</td></tr>
+        
+        <tr><th>4</th><td class="">4/5</td><td class="">Travel</td><td class="num">800</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">4/5</td><td class="">Cash</td><td class=""></td><td class="num">800</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>6</th><td class="">4/8</td><td class="">Supplies</td><td class="num">3300</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>7</th><td class="">4/8</td><td class="">Bank</td><td class=""></td><td class="num">3300</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>SUMIFS adds up the debit amounts (column C) for the account named in column F</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Inconsistent account names (extra spaces, different spellings) make SUMIFS totals wrong. Clean them with TRIM or Find &amp; Replace first</li><li>Keep the exported data untouched on its own sheet and build summaries on another sheet, so you can always start over</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl+T</kbd></td><td>Format the range as a table</td></tr>
+          
+          <tr><td><kbd>Ctrl+Shift+L</kbd></td><td>Turn filters on/off</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-journal"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="expense">
+      <h2><span class="lesson-no">2</span>Totaling and checking expense reports</h2>
+      <p>Enter expense claims one per row: date, employee, category (transport, meetings, etc.), amount and whether there is a receipt. Make the category a drop-down list with Data &gt; Data Validation to prevent variations like &#34;Transport&#34; and &#34;Transport &#34;.</p><p>Use SUMIFS for totals by employee and category, and COUNTIFS for counts (e.g. =SUMIFS(D:D, B:B, &#34;Sato&#34;, C:C, &#34;Transport&#34;)).</p><p>Use conditional formatting to color claims over the limit or rows with no receipt, so nothing slips through the review.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(D:D,B:B,&#34;Sato&#34;,C:C,&#34;Transport&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Employee</td><td class="th">Category</td><td class="th">Amount</td><td class="th">Receipt</td><td class="th"></td><td class="th">Sato transport</td></tr>
+        
+        <tr><th>2</th><td class="">5/7</td><td class="">Sato</td><td class="">Transport</td><td class="num">680</td><td class="">Yes</td><td class=""></td><td class="num active">1920</td></tr>
+        
+        <tr><th>3</th><td class="">5/9</td><td class="">Suzuki</td><td class="">Meeting</td><td class="num">5400</td><td class="">Yes</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">5/12</td><td class="">Sato</td><td class="">Transport</td><td class="num">1240</td><td class="hl">No</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">5/14</td><td class="">Sato</td><td class="">Meeting</td><td class="num">3200</td><td class="">Yes</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>SUMIFS totals claims that are both &#34;Sato&#34; and &#34;Transport&#34;. The row with no receipt stands out with conditional formatting</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Enter dates as real dates (like 5/7) so you can total by month or group them in a PivotTable</li><li>Follow your company&#39;s accounting rules on how receipts and invoices must be kept (including any electronic record-keeping laws)</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-expense"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="budget">
+      <h2><span class="lesson-no">3</span>Budget vs. actual report</h2>
+      <p>A budget vs. actual report lists each account with its budget, actual, variance (actual − budget) and achievement rate (actual ÷ budget). Put the formulas in first, so entering each month&#39;s actuals shows the variance right away.</p><p>Variance is =C2-B2 and the rate is =C2/B2 shown as a percentage. An account with a budget of 0 gives a #DIV/0! error, so wrap it in IFERROR, like =IFERROR(C2/B2, &#34;-&#34;).</p><p>For expense accounts, actual above budget means overspending. Color rates over 100% with conditional formatting to spot the accounts that need attention at a glance.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Account</td><td class="th">Budget</td><td class="th">Actual</td><td class="th">Variance</td><td class="th">Rate</td></tr>
+        
+        <tr><th>2</th><td class="">Advertising</td><td class="num">500,000</td><td class="num">620,000</td><td class="num">120,000</td><td class="hl active">124%</td></tr>
+        
+        <tr><th>3</th><td class="">Travel</td><td class="num">300,000</td><td class="num">255,000</td><td class="num">-45,000</td><td class="">85%</td></tr>
+        
+        <tr><th>4</th><td class="">Supplies</td><td class="num">100,000</td><td class="num">98,000</td><td class="num">-2000</td><td class="">98%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Advertising, an expense account over 100%, is highlighted with conditional formatting</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>For sales accounts it&#39;s the opposite: under 100% means the target was missed. Use separate color rules for expenses and sales</li><li>Add a year-to-date column next to the monthly figures to see progress against the annual budget</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-budget"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="cashflow">
+      <h2><span class="lesson-no">4</span>Cash flow plan</h2>
+      <p>A cash flow plan calculates, month by month, opening balance + cash in − cash out = closing balance, to check that you won&#39;t run short of cash. Even a profitable company can fail if customer payments arrive late and it can&#39;t pay its bills, so this is a basic finance tool.</p><p>Put months across the top and rows for opening balance, cash in (customer payments, etc.), cash out (suppliers, payroll, etc.) and closing balance. The closing balance is =opening+cash in−cash out, and the next month&#39;s opening balance simply refers to the previous month&#39;s closing balance cell.</p><p>Turn months with a negative balance, or below a set amount, red with conditional formatting so you can arrange a loan or adjust payment timing early.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=B5</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Apr</td><td class="th">May</td><td class="th">Jun</td></tr>
+        
+        <tr><th>2</th><td class="">Opening</td><td class="num">3,000,000</td><td class="num active">2,600,000</td><td class="num">1,900,000</td></tr>
+        
+        <tr><th>3</th><td class="">Cash in</td><td class="num">4,500,000</td><td class="num">3,800,000</td><td class="num">5,200,000</td></tr>
+        
+        <tr><th>4</th><td class="">Cash out</td><td class="num">4,900,000</td><td class="num">4,500,000</td><td class="num">4,700,000</td></tr>
+        
+        <tr><th>5</th><td class="">Closing</td><td class="num hl">2,600,000</td><td class="num">1,900,000</td><td class="num">2,400,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>May&#39;s opening balance refers to April&#39;s closing balance (B5)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Record cash in the month it actually arrives, not the month of the sale. Watch the payment terms on receivables</li><li>Track planned and actual figures on separate rows (or sheets) and look into the reasons for any gaps</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-cashflow"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you&#39;ve finished reading, check your understanding with this department&#39;s quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the quiz</a>
+      <a class="btn btn-outline" href="../index.html">Other departments</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

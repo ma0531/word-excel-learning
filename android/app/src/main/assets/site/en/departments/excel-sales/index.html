@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜Sales (incl. Sales Admin) | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">By Department</a>
+          <a href="../../certifications/index.html">Certifications</a>
+          <a href="../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../departments/excel-sales/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">By Department</a> › Excel｜Sales (incl. Sales Admin)</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">Sales (incl. Sales Admin)</h1>
+</div>
+<p class="lead">Keep sales, quote and customer data in order, read the situation from the numbers, and produce error-free documents quickly.</p>
+<p class="tags"><strong class="tags-label">Main data &amp; documents</strong><span class="tag">Sales tracking</span><span class="tag">Quote template</span><span class="tag">Customer &amp; deal list</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#sales">Sales tracking sheet</a></li>
+      
+      <li><a href="#quote">Quote template</a></li>
+      
+      <li><a href="#customers">Customer &amp; deal list</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="3"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="sales">
+      <h2><span class="lesson-no">1</span>Sales tracking sheet</h2>
+      <p>Record one sale per row: date, customer, rep, quantity, unit price and amount. Make the amount a formula, =quantity*unit price, so there are no manual calculation errors.</p><p>A PivotTable is handy for sales by rep or by month. Put dates in Rows and you can group them by month or quarter.</p><p>Compare with targets using the achievement rate (=actual/target) and with last year using year-over-year growth (=this year/last year). A combo chart with columns and a line shows sales and the rate in one chart, ready for a meeting.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F3</span><span class="xl-fx">fx</span><span class="xl-formula">=D3*E3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Customer</td><td class="th">Rep</td><td class="th">Qty</td><td class="th">Price</td><td class="th">Amount</td></tr>
+        
+        <tr><th>2</th><td class="">6/2</td><td class="">A Trading</td><td class="">Tanaka</td><td class="num">10</td><td class="num">3000</td><td class="num">30,000</td></tr>
+        
+        <tr><th>3</th><td class="">6/3</td><td class="">B Industries</td><td class="">Yamamoto</td><td class="num sel">5</td><td class="num sel">12,000</td><td class="num active">60,000</td></tr>
+        
+        <tr><th>4</th><td class="">6/5</td><td class="">A Trading</td><td class="">Yamamoto</td><td class="num">20</td><td class="num">3000</td><td class="num">60,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The amount is calculated automatically with =quantity*price</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Customer names easily vary (&#34;Inc.&#34; or not). Picking them from a customer list keeps totals consistent</li><li>Record returns and discounts as negative rows so the totals match reality</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Alt+F1</kbd></td><td>Create a chart from the selected data</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-sales"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="quote">
+      <h2><span class="lesson-no">2</span>Quote template</h2>
+      <p>Don&#39;t build each quote from scratch: prepare a template with set areas for the recipient, date, line items and totals. Each line has item, quantity, unit price and amount; the amount is =quantity*price, the subtotal uses SUM, and tax is =subtotal*tax rate, all calculated automatically.</p><p>To fill in the item name and price from a product code, keep a product master list on another sheet and look it up with XLOOKUP (VLOOKUP in older versions). Example: =XLOOKUP(A2, Products!A:A, Products!B:B, &#34;&#34;)</p><p>Lock everything except the input cells with Protect Sheet so nobody deletes a formula by accident. Saving as an Excel Template (*.xltx) opens a new workbook each time, so the original template is never overwritten.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B2</span><span class="xl-fx">fx</span><span class="xl-formula">=XLOOKUP(A2,Products!A:A,Products!B:B,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Code</td><td class="th">Item</td><td class="th">Qty</td><td class="th">Price</td><td class="th">Amount</td></tr>
+        
+        <tr><th>2</th><td class="hl">P-01</td><td class="active">Copy paper</td><td class="num">10</td><td class="num">500</td><td class="num">5000</td></tr>
+        
+        <tr><th>3</th><td class="">P-02</td><td class="">Toner</td><td class="num">2</td><td class="num">8000</td><td class="num">16,000</td></tr>
+        
+        <tr><th>4</th><td class=""></td><td class="">Subtotal</td><td class=""></td><td class=""></td><td class="num">21,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class="">Tax (10%)</td><td class=""></td><td class=""></td><td class="num">2100</td></tr>
+        
+        <tr><th>6</th><td class=""></td><td class="">Total</td><td class=""></td><td class=""></td><td class="num">23,100</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Entering a code makes XLOOKUP pull the item name from the product master</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Round tax fractions with ROUNDDOWN or similar, following your company&#39;s rule. (Under Japan&#39;s invoice system, rounding happens once per tax rate per invoice.)</li><li>Putting &#34;&#34; as the fourth argument of XLOOKUP shows a blank instead of #N/A when the code is empty</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-quote"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="customers">
+      <h2><span class="lesson-no">3</span>Customer &amp; deal list</h2>
+      <p>Manage one deal per row: customer, deal, expected value, likelihood, next contact date and status. Don&#39;t put several pieces of information in one cell; one column per item is what makes the list easy to total.</p><p>Make status (proposing, quote sent, won, lost, etc.) a Data Validation list, then use COUNTIFS for counts by status and SUMIFS for the total expected value.</p><p>To color rows whose next contact date has passed, use conditional formatting with &#34;Use a formula to determine which cells to format&#34; and a rule like =AND($E2&lt;&gt;&#34;&#34;, $E2&lt;TODAY()). Filter by rep to see only your own deals.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name"></span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Customer</td><td class="th">Deal</td><td class="th">Value</td><td class="th">Likely</td><td class="th">Next contact</td><td class="th">Status</td></tr>
+        
+        <tr><th>2</th><td class="">A Trading</td><td class="">Copier upgrade</td><td class="num">1,200,000</td><td class="">A</td><td class="">7/10</td><td class="">Quote sent</td></tr>
+        
+        <tr><th>3</th><td class="hl">C Goods</td><td class="hl">Support contract</td><td class="num hl">360,000</td><td class="hl">B</td><td class="hl">7/2</td><td class="hl">Proposing</td></tr>
+        
+        <tr><th>4</th><td class="">D Electric</td><td class="">PC refresh</td><td class="num">2,500,000</td><td class="">C</td><td class="">7/20</td><td class="">Proposing</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Example where today is 7/5: the row whose next contact date (7/2) has passed is highlighted</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Locking only the column, as in $E2, in a conditional formatting formula colors the whole row</li><li>Files with customers&#39; personal information should be stored and shared according to company rules</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-customers"> Mark this lesson as completed
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>When you&#39;ve finished reading, check your understanding with this department&#39;s quiz.</p>
+      <a class="btn" href="quiz/index.html">Take the quiz</a>
+      <a class="btn btn-outline" href="../index.html">Other departments</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

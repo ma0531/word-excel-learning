@@ -1,0 +1,1092 @@
+{
+  "_comment": "English version of data/departments.json. Keep the department/topic ids, the quiz order and each answer the same as the Japanese file.",
+  "groups": [
+    {
+      "app": "excel",
+      "name": "Excel",
+      "departments": [
+        {
+          "id": "excel-accounting",
+          "name": "Accounting & Finance",
+          "summary": "Total journal and expense data accurately, and make budgets, actuals and cash flow easy to see.",
+          "data_items": ["Journal entries", "Expense reports", "Budget vs. actual", "Cash flow plan"],
+          "topics": [
+            {
+              "id": "journal",
+              "title": "Summarizing journal entries",
+              "body": [
+                "Journal data exported from accounting software (usually CSV) is a table with one line per entry: date, account, debit, credit and description. When you open it in Excel, first turn it into a table (Ctrl+T) so you can filter and sort it.",
+                "Use SUMIFS to total each account (e.g. =SUMIFS($C:$C, $B:$B, \"Travel\")). To build a month-by-account summary, a PivotTable does it without writing any formulas.",
+                "In double-entry bookkeeping, total debits always equal total credits. Checking that =SUM(debit column)-SUM(credit column) is 0 helps you catch missing rows or typing mistakes."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "G2",
+                  "formula": "=SUMIFS($C:$C,$B:$B,F2)",
+                  "highlight": ["F2"],
+                  "rows": [
+                    ["Date", "Account", "Debit", "Credit", "", "Account", "Debit total"],
+                    ["4/1", "Travel", 1200, "", "", "Travel", 2000],
+                    ["4/1", "Cash", "", 1200, "", "Supplies", 3300],
+                    ["4/5", "Travel", 800, "", "", "", ""],
+                    ["4/5", "Cash", "", 800, "", "", ""],
+                    ["4/8", "Supplies", 3300, "", "", "", ""],
+                    ["4/8", "Bank", "", 3300, "", "", ""]
+                  ],
+                  "caption": "SUMIFS adds up the debit amounts (column C) for the account named in column F"
+                }
+              ],
+              "points": [
+                "Inconsistent account names (extra spaces, different spellings) make SUMIFS totals wrong. Clean them with TRIM or Find & Replace first",
+                "Keep the exported data untouched on its own sheet and build summaries on another sheet, so you can always start over"
+              ],
+              "shortcuts": [
+                ["Ctrl+T", "Format the range as a table"],
+                ["Ctrl+Shift+L", "Turn filters on/off"]
+              ]
+            },
+            {
+              "id": "expense",
+              "title": "Totaling and checking expense reports",
+              "body": [
+                "Enter expense claims one per row: date, employee, category (transport, meetings, etc.), amount and whether there is a receipt. Make the category a drop-down list with Data > Data Validation to prevent variations like \"Transport\" and \"Transport \".",
+                "Use SUMIFS for totals by employee and category, and COUNTIFS for counts (e.g. =SUMIFS(D:D, B:B, \"Sato\", C:C, \"Transport\")).",
+                "Use conditional formatting to color claims over the limit or rows with no receipt, so nothing slips through the review."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "G2",
+                  "formula": "=SUMIFS(D:D,B:B,\"Sato\",C:C,\"Transport\")",
+                  "highlight": ["E4"],
+                  "rows": [
+                    ["Date", "Employee", "Category", "Amount", "Receipt", "", "Sato transport"],
+                    ["5/7", "Sato", "Transport", 680, "Yes", "", 1920],
+                    ["5/9", "Suzuki", "Meeting", 5400, "Yes", "", ""],
+                    ["5/12", "Sato", "Transport", 1240, "No", "", ""],
+                    ["5/14", "Sato", "Meeting", 3200, "Yes", "", ""]
+                  ],
+                  "caption": "SUMIFS totals claims that are both \"Sato\" and \"Transport\". The row with no receipt stands out with conditional formatting"
+                }
+              ],
+              "points": [
+                "Enter dates as real dates (like 5/7) so you can total by month or group them in a PivotTable",
+                "Follow your company's accounting rules on how receipts and invoices must be kept (including any electronic record-keeping laws)"
+              ]
+            },
+            {
+              "id": "budget",
+              "title": "Budget vs. actual report",
+              "body": [
+                "A budget vs. actual report lists each account with its budget, actual, variance (actual − budget) and achievement rate (actual ÷ budget). Put the formulas in first, so entering each month's actuals shows the variance right away.",
+                "Variance is =C2-B2 and the rate is =C2/B2 shown as a percentage. An account with a budget of 0 gives a #DIV/0! error, so wrap it in IFERROR, like =IFERROR(C2/B2, \"-\").",
+                "For expense accounts, actual above budget means overspending. Color rates over 100% with conditional formatting to spot the accounts that need attention at a glance."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "E2",
+                  "formula": "=C2/B2",
+                  "highlight": ["E2"],
+                  "rows": [
+                    ["Account", "Budget", "Actual", "Variance", "Rate"],
+                    ["Advertising", 500000, 620000, 120000, "124%"],
+                    ["Travel", 300000, 255000, -45000, "85%"],
+                    ["Supplies", 100000, 98000, -2000, "98%"]
+                  ],
+                  "caption": "Advertising, an expense account over 100%, is highlighted with conditional formatting"
+                }
+              ],
+              "points": [
+                "For sales accounts it's the opposite: under 100% means the target was missed. Use separate color rules for expenses and sales",
+                "Add a year-to-date column next to the monthly figures to see progress against the annual budget"
+              ]
+            },
+            {
+              "id": "cashflow",
+              "title": "Cash flow plan",
+              "body": [
+                "A cash flow plan calculates, month by month, opening balance + cash in − cash out = closing balance, to check that you won't run short of cash. Even a profitable company can fail if customer payments arrive late and it can't pay its bills, so this is a basic finance tool.",
+                "Put months across the top and rows for opening balance, cash in (customer payments, etc.), cash out (suppliers, payroll, etc.) and closing balance. The closing balance is =opening+cash in−cash out, and the next month's opening balance simply refers to the previous month's closing balance cell.",
+                "Turn months with a negative balance, or below a set amount, red with conditional formatting so you can arrange a loan or adjust payment timing early."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "C2",
+                  "formula": "=B5",
+                  "highlight": ["B5"],
+                  "rows": [
+                    ["Item", "Apr", "May", "Jun"],
+                    ["Opening", 3000000, 2600000, 1900000],
+                    ["Cash in", 4500000, 3800000, 5200000],
+                    ["Cash out", 4900000, 4500000, 4700000],
+                    ["Closing", 2600000, 1900000, 2400000]
+                  ],
+                  "caption": "May's opening balance refers to April's closing balance (B5)"
+                }
+              ],
+              "points": [
+                "Record cash in the month it actually arrives, not the month of the sale. Watch the payment terms on receivables",
+                "Track planned and actual figures on separate rows (or sheets) and look into the reasons for any gaps"
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "You want to total only the debit amounts for the account \"Travel\" in journal data. Which function fits best?",
+              "choices": ["SUMIFS", "COUNTIF", "AVERAGE", "VLOOKUP"],
+              "answer": 0,
+              "explanation": "SUMIFS (or SUMIF for a single condition) adds up the numbers in rows that match a condition. COUNTIF counts rows instead.",
+              "level": 2
+            },
+            {
+              "q": "In double-entry journal data, which of these must always match?",
+              "choices": ["Total debits and total credits", "Number of entries and number of accounts", "Cash and bank balances", "Number of dates and number of descriptions"],
+              "answer": 0,
+              "explanation": "Every transaction records the same amount as a debit and a credit, so total debits always equal total credits. If they don't, look for missing rows or typos.",
+              "level": 1
+            },
+            {
+              "q": "What is the best way to prevent variations like \"Transport\" and \"Transport \" in the category column of an expense report?",
+              "choices": ["Use Data Validation to choose from a list", "Merge the cells", "Make the text bold", "Widen the column"],
+              "answer": 0,
+              "explanation": "A Data Validation list allows only set words to be entered, so totals don't get split.",
+              "level": 1
+            },
+            {
+              "q": "For an account with a budget of 0, the rate =C2/B2 shows #DIV/0!. Which formula shows \"-\" instead?",
+              "choices": ["=IFERROR(C2/B2,\"-\")", "=IF(C2/B2,\"-\")", "=ISERROR(C2/B2)", "=ROUND(C2/B2,\"-\")"],
+              "answer": 0,
+              "explanation": "IFERROR(value, value_if_error) shows the second value only when the calculation results in an error. ISERROR just returns TRUE or FALSE.",
+              "level": 3
+            },
+            {
+              "q": "In a budget vs. actual report for expenses, which account needs the most attention?",
+              "choices": ["One at a 120% rate", "One at a 90% rate", "One with a negative variance", "One with a large budget"],
+              "answer": 0,
+              "explanation": "For expenses, actual above budget means overspending, so check the reasons for accounts over 100% (for sales accounts, under 100% is the warning sign).",
+              "level": 2
+            },
+            {
+              "q": "Which formula gives the closing balance in a cash flow plan?",
+              "choices": ["Opening balance + cash in − cash out", "Cash in − cash out", "Opening balance + cash out − cash in", "Sales − expenses"],
+              "answer": 0,
+              "explanation": "Add cash in to the opening balance and subtract cash out to get the closing balance, which becomes the next month's opening balance.",
+              "level": 2
+            },
+            {
+              "q": "Which feature builds a month-by-account summary of journal data without writing formulas?",
+              "choices": ["PivotTable", "Conditional formatting", "Freeze Panes", "Flash Fill"],
+              "answer": 0,
+              "explanation": "With a PivotTable, just put accounts in Rows and dates (grouped by month) in Columns.",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "id": "excel-sales",
+          "name": "Sales (incl. Sales Admin)",
+          "summary": "Keep sales, quote and customer data in order, read the situation from the numbers, and produce error-free documents quickly.",
+          "data_items": ["Sales tracking", "Quote template", "Customer & deal list"],
+          "topics": [
+            {
+              "id": "sales",
+              "title": "Sales tracking sheet",
+              "body": [
+                "Record one sale per row: date, customer, rep, quantity, unit price and amount. Make the amount a formula, =quantity*unit price, so there are no manual calculation errors.",
+                "A PivotTable is handy for sales by rep or by month. Put dates in Rows and you can group them by month or quarter.",
+                "Compare with targets using the achievement rate (=actual/target) and with last year using year-over-year growth (=this year/last year). A combo chart with columns and a line shows sales and the rate in one chart, ready for a meeting."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "F3",
+                  "formula": "=D3*E3",
+                  "range": ["D3:E3"],
+                  "rows": [
+                    ["Date", "Customer", "Rep", "Qty", "Price", "Amount"],
+                    ["6/2", "A Trading", "Tanaka", 10, 3000, 30000],
+                    ["6/3", "B Industries", "Yamamoto", 5, 12000, 60000],
+                    ["6/5", "A Trading", "Yamamoto", 20, 3000, 60000]
+                  ],
+                  "caption": "The amount is calculated automatically with =quantity*price"
+                }
+              ],
+              "points": [
+                "Customer names easily vary (\"Inc.\" or not). Picking them from a customer list keeps totals consistent",
+                "Record returns and discounts as negative rows so the totals match reality"
+              ],
+              "shortcuts": [
+                ["Alt+F1", "Create a chart from the selected data"]
+              ]
+            },
+            {
+              "id": "quote",
+              "title": "Quote template",
+              "body": [
+                "Don't build each quote from scratch: prepare a template with set areas for the recipient, date, line items and totals. Each line has item, quantity, unit price and amount; the amount is =quantity*price, the subtotal uses SUM, and tax is =subtotal*tax rate, all calculated automatically.",
+                "To fill in the item name and price from a product code, keep a product master list on another sheet and look it up with XLOOKUP (VLOOKUP in older versions). Example: =XLOOKUP(A2, Products!A:A, Products!B:B, \"\")",
+                "Lock everything except the input cells with Protect Sheet so nobody deletes a formula by accident. Saving as an Excel Template (*.xltx) opens a new workbook each time, so the original template is never overwritten."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "B2",
+                  "formula": "=XLOOKUP(A2,Products!A:A,Products!B:B,\"\")",
+                  "highlight": ["A2"],
+                  "rows": [
+                    ["Code", "Item", "Qty", "Price", "Amount"],
+                    ["P-01", "Copy paper", 10, 500, 5000],
+                    ["P-02", "Toner", 2, 8000, 16000],
+                    ["", "Subtotal", "", "", 21000],
+                    ["", "Tax (10%)", "", "", 2100],
+                    ["", "Total", "", "", 23100]
+                  ],
+                  "caption": "Entering a code makes XLOOKUP pull the item name from the product master"
+                }
+              ],
+              "points": [
+                "Round tax fractions with ROUNDDOWN or similar, following your company's rule. (Under Japan's invoice system, rounding happens once per tax rate per invoice.)",
+                "Putting \"\" as the fourth argument of XLOOKUP shows a blank instead of #N/A when the code is empty"
+              ]
+            },
+            {
+              "id": "customers",
+              "title": "Customer & deal list",
+              "body": [
+                "Manage one deal per row: customer, deal, expected value, likelihood, next contact date and status. Don't put several pieces of information in one cell; one column per item is what makes the list easy to total.",
+                "Make status (proposing, quote sent, won, lost, etc.) a Data Validation list, then use COUNTIFS for counts by status and SUMIFS for the total expected value.",
+                "To color rows whose next contact date has passed, use conditional formatting with \"Use a formula to determine which cells to format\" and a rule like =AND($E2<>\"\", $E2<TODAY()). Filter by rep to see only your own deals."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "highlight": ["A3:F3"],
+                  "rows": [
+                    ["Customer", "Deal", "Value", "Likely", "Next contact", "Status"],
+                    ["A Trading", "Copier upgrade", 1200000, "A", "7/10", "Quote sent"],
+                    ["C Goods", "Support contract", 360000, "B", "7/2", "Proposing"],
+                    ["D Electric", "PC refresh", 2500000, "C", "7/20", "Proposing"]
+                  ],
+                  "caption": "Example where today is 7/5: the row whose next contact date (7/2) has passed is highlighted"
+                }
+              ],
+              "points": [
+                "Locking only the column, as in $E2, in a conditional formatting formula colors the whole row",
+                "Files with customers' personal information should be stored and shared according to company rules"
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "On a sales sheet, which formula calculates the amount from quantity (D2) and unit price (E2)?",
+              "choices": ["=D2*E2", "=D2+E2", "=SUM(D2)", "=D2&E2"],
+              "answer": 0,
+              "explanation": "Amount = quantity × price, so =D2*E2. The & operator joins text together.",
+              "level": 1
+            },
+            {
+              "q": "Which function fits best for pulling the item name or price from a product master using a product code?",
+              "choices": ["XLOOKUP", "SUMIF", "COUNTIF", "CONCAT"],
+              "answer": 0,
+              "explanation": "XLOOKUP (or VLOOKUP) finds a value in a table and returns the matching value from another column.",
+              "level": 3
+            },
+            {
+              "q": "You want the quote form to open as a new workbook every time. Which file type should you save it as?",
+              "choices": ["Excel Template (.xltx)", "CSV (.csv)", "Text (.txt)", "PDF (.pdf)"],
+              "answer": 0,
+              "explanation": "A template saved as .xltx opens as a new workbook, so you never overwrite the original.",
+              "level": 3
+            },
+            {
+              "q": "How do you stop the formula cells on a quote from being deleted by mistake?",
+              "choices": ["Leave non-input cells locked and turn on Protect Sheet", "Hide the formula columns", "Make the formulas bold", "Freeze the panes"],
+              "answer": 0,
+              "explanation": "All cells are Locked by default. Unlock only the input cells, then protect the sheet, and the formula cells can't be edited.",
+              "level": 2
+            },
+            {
+              "q": "Which function counts the deals whose status is \"Won\"?",
+              "choices": ["COUNTIF", "SUMIF", "AVERAGEIF", "MAXIFS"],
+              "answer": 0,
+              "explanation": "COUNTIF (COUNTIFS for several conditions) counts the cells that match a condition.",
+              "level": 2
+            },
+            {
+              "q": "Next contact dates are in column E. Which conditional formatting formula colors the whole row when the date is before today? (Range selected from A2)",
+              "choices": ["=$E2<TODAY()", "=E$2<TODAY()", "=TODAY()", "=$E2>TODAY()"],
+              "answer": 0,
+              "explanation": "Locking only the column ($E2) makes every cell in the row check the date in column E, so the whole row is colored.",
+              "level": 3
+            },
+            {
+              "q": "Which shortcut instantly creates a chart from the selected sales data?",
+              "choices": ["Alt+F1", "Ctrl+F1", "Shift+F3", "Ctrl+G"],
+              "answer": 0,
+              "explanation": "Alt+F1 creates a default chart on the same sheet (F11 creates it on a new chart sheet).",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "id": "excel-production",
+          "name": "Production, Purchasing & Logistics",
+          "summary": "Use inventory, order and cost data to prevent stockouts and overstock, and make manufacturing costs visible.",
+          "data_items": ["Inventory sheet", "Orders & delivery dates", "Cost and yield totals"],
+          "topics": [
+            {
+              "id": "inventory",
+              "title": "Inventory sheet",
+              "body": [
+                "An inventory sheet lists part number, name, opening stock, received, shipped, current stock and safety stock. Current stock is =opening+received−shipped.",
+                "Record every movement in a log on another sheet (one per row) and total received and shipped per part with SUMIFS, so the log and the stock figures never disagree.",
+                "When current stock falls below safety stock (the minimum kept to avoid running out), color it with conditional formatting as the trigger to reorder."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "F2",
+                  "formula": "=C2+D2-E2",
+                  "highlight": ["F2"],
+                  "rows": [
+                    ["Part", "Name", "Opening", "In", "Out", "Current", "Safety"],
+                    ["A-101", "Bolt M6", 500, 1000, 1200, 300, 400],
+                    ["A-102", "Nut M6", 800, 0, 250, 550, 300],
+                    ["B-201", "Washer", 1200, 500, 900, 800, 500]
+                  ],
+                  "caption": "The part whose current stock (300) is below safety stock (400) is highlighted"
+                }
+              ],
+              "points": [
+                "Do regular stocktakes to compare the real count with the sheet. If they differ, find the cause before correcting",
+                "For part numbers like \"00123\", set the format to Text before typing so the leading zeros aren't dropped"
+              ]
+            },
+            {
+              "id": "ordering",
+              "title": "Orders and delivery dates",
+              "body": [
+                "Record one order per row: order date, supplier, part, quantity, due date, received date and status. When the goods arrive, enter the received date so the status becomes \"Received\".",
+                "Status can be shown automatically with nested IFs, e.g. =IF(F2<>\"\", \"Received\", IF(E2<TODAY(), \"Late\", \"On order\")). Days left until the due date are =E2-TODAY().",
+                "To count business days (excluding weekends and holidays), use WORKDAY: =WORKDAY(A2, 10, Holidays) returns the date 10 business days after the order date. NETWORKDAYS returns the number of business days between two dates."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "G3",
+                  "formula": "=IF(F3<>\"\",\"Received\",IF(E3<TODAY(),\"Late\",\"On order\"))",
+                  "highlight": ["G3"],
+                  "rows": [
+                    ["Ordered", "Supplier", "Part", "Qty", "Due", "Received", "Status"],
+                    ["6/3", "Maruyama Works", "A-101", 1000, "6/14", "6/13", "Received"],
+                    ["6/5", "Towa Trading", "B-201", 500, "6/17", "", "Late"],
+                    ["6/10", "Maruyama Works", "A-102", 800, "6/24", "", "On order"]
+                  ],
+                  "caption": "Example where today is 6/18: a row past its due date with no received date shows \"Late\""
+                }
+              ],
+              "points": [
+                "Keep a list of holiday dates on another sheet and pass it as the third argument of WORKDAY or NETWORKDAYS",
+                "Counting late deliveries per supplier with COUNTIFS helps you evaluate and review suppliers"
+              ]
+            },
+            {
+              "id": "cost",
+              "title": "Totaling cost and yield",
+              "body": [
+                "Cost per unit is the total cost (materials + labor + overhead) divided by the number produced (=total cost/units). Lining up products shows which ones cost the most.",
+                "Yield rate is the share of good units out of the units started: =good units/units started. The defect rate is =defects/units started (or 1 − yield).",
+                "Summarize daily or per-line production in a PivotTable and chart the yield rate as a line to spot when defects increased."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "E3",
+                  "formula": "=C3/B3",
+                  "range": ["B3:C3"],
+                  "rows": [
+                    ["Product", "Started", "Good", "Defects", "Yield"],
+                    ["Product A", 1000, 970, 30, "97.0%"],
+                    ["Product B", 800, 744, 56, "93.0%"],
+                    ["Product C", 1200, 1188, 12, "99.0%"]
+                  ],
+                  "caption": "Yield = good units ÷ units started (shown as a percentage)"
+                }
+              ],
+              "points": [
+                "For the combined yield of several products or lines, don't average the rates; recalculate from total good units ÷ total units started",
+                "Follow your company's costing method (standard cost, actual cost, etc.)"
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "On an inventory sheet, which formula gives current stock from opening stock (C2), received (D2) and shipped (E2)?",
+              "choices": ["=C2+D2-E2", "=C2-D2+E2", "=D2-E2", "=SUM(C2:E2)"],
+              "answer": 0,
+              "explanation": "Current stock = opening + what came in − what went out. SUM(C2:E2) would add the shipped amount too.",
+              "level": 1
+            },
+            {
+              "q": "What is the minimum stock level you decide to keep to avoid running out called?",
+              "choices": ["Safety stock", "Excess stock", "Work in progress", "Dead stock"],
+              "answer": 0,
+              "explanation": "A rule to reorder when stock falls below safety stock helps prevent stockouts.",
+              "level": 2
+            },
+            {
+              "q": "Typing the part number \"00123\" turns it into \"123\". How do you keep the leading zeros?",
+              "choices": ["Set the format to Text before typing", "Make the text bold", "Widen the column", "Merge the cells before typing"],
+              "answer": 0,
+              "explanation": "Numbers lose leading zeros. Setting the format to Text (or typing an apostrophe first) keeps them as typed.",
+              "level": 1
+            },
+            {
+              "q": "1,000 units were started and 960 were good. What is the yield rate?",
+              "choices": ["96%", "4%", "104%", "960%"],
+              "answer": 0,
+              "explanation": "Yield = good ÷ started = 960 ÷ 1000 = 96%. 4% is the defect rate.",
+              "level": 2
+            },
+            {
+              "q": "Which function returns the date 10 business days (excluding weekends and holidays) after the order date?",
+              "choices": ["WORKDAY", "NETWORKDAYS", "EDATE", "TODAY"],
+              "answer": 0,
+              "explanation": "WORKDAY(start, days, holidays) returns a date that many business days later. NETWORKDAYS returns the number of business days between two dates.",
+              "level": 3
+            },
+            {
+              "q": "Product A: 100 started, 90 good. Product B: 900 started, 891 good. What is the combined yield rate?",
+              "choices": ["98.1%", "94.5%", "99.0%", "90.0%"],
+              "answer": 0,
+              "explanation": "From the totals: (90+891) ÷ (100+900) = 98.1%. Simply averaging 90% and 99% (94.5%) ignores the different volumes and is wrong.",
+              "level": 4
+            }
+          ]
+        },
+        {
+          "id": "excel-hr",
+          "name": "Human Resources",
+          "summary": "Total attendance, staffing and recruiting data correctly to understand working hours and hiring in numbers.",
+          "data_items": ["Attendance & staff data", "Recruiting progress tracking"],
+          "topics": [
+            {
+              "id": "attendance",
+              "title": "Totaling attendance data",
+              "body": [
+                "An attendance sheet lists date, clock-in, clock-out, break and hours worked. Excel stores times as fractions of a day (1 day = 1), so hours worked is simply =clock-out−clock-in−break.",
+                "Total hours can exceed 24. With the number format [h]:mm, a total shows correctly as \"25:30\" (with h:mm it would show \"1:30\", dropping the full day).",
+                "To turn time into a number for payroll (such as 7.5 hours), use =hours worked*24. For overtime, =MAX(0, hours worked−scheduled hours) keeps the result from going negative."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "E5",
+                  "formula": "=SUM(E2:E4)",
+                  "highlight": ["E5"],
+                  "rows": [
+                    ["Date", "In", "Out", "Break", "Worked"],
+                    ["7/1", "9:00", "18:00", "1:00", "8:00"],
+                    ["7/2", "8:45", "19:30", "1:00", "9:45"],
+                    ["7/3", "9:00", "17:30", "0:45", "7:45"],
+                    ["Total", "", "", "", "25:30"]
+                  ],
+                  "caption": "Format the total cell as [h]:mm so times over 24 hours display correctly"
+                }
+              ],
+              "points": [
+                "For night shifts that cross midnight (e.g. 22:00 to 6:00), use =out−in+(out<in). (out<in) becomes TRUE, which adds one day",
+                "Check limits on working hours and overtime pay rules with your labor team or company rules"
+              ]
+            },
+            {
+              "id": "headcount",
+              "title": "Managing staff data (employee list)",
+              "body": [
+                "Keep one employee per row: employee ID, name, department, hire date, employment type and so on. Using the employee ID, which never duplicates even for people with the same name, as the key lets you link other tables such as attendance or reviews with XLOOKUP.",
+                "Count staff by department or employment type with COUNTIFS or a PivotTable. Years of service (full years) is =DATEDIF(hire date, TODAY(), \"Y\") (DATEDIF doesn't appear in the function suggestions, so type it in full).",
+                "Because it contains personal information, limit where it's saved and who can see it, and leave names and other unneeded columns out of summaries you hand out."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "E2",
+                  "formula": "=DATEDIF(D2,TODAY(),\"Y\")",
+                  "highlight": ["D2"],
+                  "rows": [
+                    ["ID", "Name", "Dept", "Hired", "Years"],
+                    ["E001", "Ken Aoki", "Sales", "2015/4/1", 11],
+                    ["E002", "Aya Inoue", "HR", "2020/10/1", 6],
+                    ["E003", "Makoto Okada", "Accounting", "2023/4/1", 3]
+                  ],
+                  "caption": "Example as of December 2026: DATEDIF gives full years from the hire date to today"
+                }
+              ],
+              "points": [
+                "Don't delete rows for people who leave; mark them in a status column so you can still track headcount over time",
+                "Prevent duplicate employee IDs with Data Validation or a duplicate check (COUNTIF of 2 or more)"
+              ]
+            },
+            {
+              "id": "recruiting",
+              "title": "Tracking recruiting progress",
+              "body": [
+                "Record one applicant per row: applicant ID, date applied, position, source, stage (screening, first interview, final interview, offer, etc.) and next scheduled date. Make the stage a Data Validation list.",
+                "Counting people at each stage with COUNTIFS shows how numbers shrink from applied to screened to interviewed to offered (the hiring funnel). The pass rate is =people at this stage/people at the previous stage.",
+                "Totaling applications and offers by source (job sites, referrals, etc.) shows which sources work best. Handle applicants' personal information, including after selection ends, according to company rules."
+              ],
+              "figures": [
+                {
+                  "type": "sheet",
+                  "active": "C3",
+                  "formula": "=B3/B2",
+                  "range": ["B2:B3"],
+                  "rows": [
+                    ["Stage", "People", "Pass rate"],
+                    ["Applied", 120, ""],
+                    ["Passed screening", 48, "40%"],
+                    ["Passed 1st interview", 20, "42%"],
+                    ["Offer", 6, "30%"]
+                  ],
+                  "caption": "Pass rate = people at this stage ÷ people at the previous stage"
+                }
+              ],
+              "points": [
+                "Recording the date of each stage lets you calculate average days per stage and see where the process stalls",
+                "Building summaries on applicant IDs instead of names means you can share them without exposing personal information"
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Of 120 applicants, 48 passed document screening. What is the screening pass rate?",
+              "choices": ["40%", "48%", "60%", "72%"],
+              "answer": 0,
+              "explanation": "Pass rate = passed ÷ applied = 48 ÷ 120 = 40%.",
+              "level": 1
+            },
+            {
+              "q": "Which column in an employee list is best as the key for linking to other tables such as attendance?",
+              "choices": ["Employee ID", "Name", "Department", "Hire date"],
+              "answer": 0,
+              "explanation": "Names can be shared by two people, and departments or hire dates overlap. An employee ID is unique to one person, so it makes a good key.",
+              "level": 2
+            },
+            {
+              "q": "The total of hours worked shows \"1:30\" (it should be 25 hours 30 minutes). Which number format shows it correctly?",
+              "choices": ["[h]:mm", "h:mm", "hh:mm:ss", "yyyy/m/d"],
+              "answer": 0,
+              "explanation": "Putting h in square brackets, as in [h]:mm, displays times over 24 hours as they are.",
+              "level": 3
+            },
+            {
+              "q": "Which formula turns hours worked of \"8:30\" (cell E2) into the number 8.5 for payroll?",
+              "choices": ["=E2*24", "=E2*60", "=E2/24", "=HOUR(E2)"],
+              "answer": 0,
+              "explanation": "Excel times are fractions of a day, so multiplying by 24 gives hours. HOUR(E2) returns only the hour part, 8.",
+              "level": 3
+            },
+            {
+              "q": "Which formula gives years of service (full years) from the hire date (D2) to today?",
+              "choices": ["=DATEDIF(D2,TODAY(),\"Y\")", "=YEAR(D2)", "=TODAY()-D2", "=DAYS(D2,\"Y\")"],
+              "answer": 0,
+              "explanation": "DATEDIF(start, end, \"Y\") returns full years. TODAY()-D2 gives a number of days.",
+              "level": 3
+            },
+            {
+              "q": "A night shift starts at 22:00 (B2) and ends at 6:00 the next morning (C2). =C2-B2 goes negative. Which formula correctly gives 8:00?",
+              "choices": ["=C2-B2+(C2<B2)", "=ABS(C2-B2)", "=B2-C2", "=C2+B2"],
+              "answer": 0,
+              "explanation": "(C2<B2) is TRUE (= 1 day) when the shift crosses midnight, so one day is added and the result is 8:00. ABS would give 16:00.",
+              "level": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "app": "word",
+      "name": "Word",
+      "departments": [
+        {
+          "id": "word-legal",
+          "name": "Legal",
+          "summary": "Draft contracts and terms accurately, and exchange revisions with others while keeping a record of every change.",
+          "data_items": ["Contracts", "Terms of service", "Compliance documents", "Managing redlines"],
+          "topics": [
+            {
+              "id": "contract",
+              "title": "Drafting contracts",
+              "body": [
+                "Contracts are structured in levels such as \"Article 1 (Purpose)\" and \"Article 2 (Fees)\", with paragraphs and items under each. Typing numbers by hand means they go wrong when you add or remove an article, so link Home > Multilevel List to the heading styles and let Word number them automatically.",
+                "When the text refers to another article, as in \"as set out in Article 5\", use Cross-reference on the References tab (or Insert tab). If the article numbers change, updating fields (F9) fixes the referenced numbers automatically.",
+                "Party names, contract amounts and dates appear many times and must be exactly right. Check every occurrence with Find (Ctrl+F) and fix them all at once with Replace (Ctrl+H) so none are missed."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "Service Agreement", "align": "center", "bold": true, "size": "lg"},
+                    {"text": "ABC Co., Ltd. (the \"Client\") and XYZ Co., Ltd. (the \"Contractor\") agree as follows.", "first": 1},
+                    {"text": "Article 1 (Purpose)", "bold": true, "note": "Heading + auto number"},
+                    {"text": "This Agreement sets out the services the Client entrusts to the Contractor.", "indent": 1},
+                    {"text": "Article 2 (Fees)", "bold": true},
+                    {"text": "1. The Client shall pay the Contractor a monthly fee of ___.", "indent": 1},
+                    {"text": "2. Payment shall be made as set out in Article 5.", "indent": 1, "note": "Cross-reference"}
+                  ],
+                  "caption": "With automatic article numbers and cross-references, adding an article never breaks the numbering"
+                }
+              ],
+              "points": [
+                "Whether the clauses are legally sound is for the legal team or a lawyer to judge. Word is the tool for drafting accurately and tracking changes",
+                "Cross-reference numbers don't always update on their own. Before printing or making a PDF, press Ctrl+A then F9 to update everything"
+              ],
+              "shortcuts": [
+                ["Ctrl+F", "Find (Navigation pane)"],
+                ["Ctrl+H", "Replace"],
+                ["F9", "Update the selected fields"]
+              ]
+            },
+            {
+              "id": "terms",
+              "title": "Writing terms of service",
+              "body": [
+                "Terms of service have many articles and are revised again and again. Building them with heading styles (Heading 1, Heading 2) lets you see all the articles in the Navigation pane and generate a table of contents automatically.",
+                "When you revise them, don't overwrite the old version; save a new one. A history line at the end, such as \"Established: April 1, 2024 / Revised: October 1, 2026\", shows at once which version it is.",
+                "When making a PDF to post online, go to File > Export > Create PDF/XPS, and under Options choose to create bookmarks using headings, so readers can jump to each article from the PDF's bookmarks."
+              ],
+              "figures": [
+                {
+                  "type": "steps",
+                  "items": [
+                    "Apply Heading 1 and 2 to articles and paragraphs",
+                    "Check the structure in View > Navigation Pane",
+                    "Insert a table of contents from References > Table of Contents",
+                    "After revising, right-click the TOC > Update Field",
+                    "Export to PDF (create bookmarks from headings)"
+                  ],
+                  "caption": "Using heading styles gives you both the table of contents and PDF bookmarks automatically"
+                }
+              ],
+              "points": [
+                "A side-by-side table of the old and new wording makes it easy to explain changes to users and colleagues",
+                "Put the version or date in the file name (e.g. Terms_2026-10-01.docx) to avoid mixing up versions"
+              ]
+            },
+            {
+              "id": "compliance",
+              "title": "Writing compliance documents",
+              "body": [
+                "Compliance documents such as a code of conduct, anti-harassment policy or information security policy are read by every employee. Avoid jargon and state clearly what must and must not be done (\"must\", \"must not\").",
+                "Put the version number, date established, date revised and owning department on the cover or in the header/footer so everyone can tell which is the latest. For confidential documents, Design > Watermark adds faint text such as \"CONFIDENTIAL\" behind the page.",
+                "Distribute the finished document as a non-editable PDF, or set File > Info > Protect Document > Restrict Editing to prevent unintended changes."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "CONFIDENTIAL", "align": "right", "dim": true, "note": "Watermark"},
+                    {"text": "Information Security Policy", "align": "center", "bold": true, "size": "lg"},
+                    {"text": "Version 3 / Established: Apr 1, 2022 / Revised: Apr 1, 2026 / Owner: IT Dept.", "align": "center", "dim": true, "note": "Version & dates"},
+                    {"text": "1. Basic principle", "bold": true},
+                    {"text": "All directors and employees must follow this policy to protect our customers' and our own information.", "indent": 1},
+                    {"text": "2. Prohibited actions", "bold": true},
+                    {"text": "Information used for work must not be taken outside the company without permission.", "indent": 1}
+                  ],
+                  "caption": "State the version, dates and owning department, and add a watermark to confidential documents"
+                }
+              ],
+              "points": [
+                "Mark as Final is only a reminder not to edit, and anyone can turn it off. To really prevent edits, use Restrict Editing with a password",
+                "Review the content regularly as laws and company rules change, and record the review date too"
+              ]
+            },
+            {
+              "id": "redline",
+              "title": "Managing redlines (Track Changes)",
+              "body": [
+                "When exchanging contract drafts, turn on Track Changes before editing (Review > Track Changes, or Ctrl+Shift+E) so others can see what you changed. Added text is underlined and deleted text is struck through.",
+                "Leave reasons and questions with Review > New Comment. The recipient then settles each change with Accept or Reject.",
+                "If you receive a version edited without Track Changes, use Review > Compare against the original, and the differences appear as tracked changes. Before sending, use File > Info > Check for Issues > Inspect Document to find leftover comments and personal information such as author names."
+              ],
+              "figures": [
+                {
+                  "type": "steps",
+                  "items": [
+                    "Turn on Review > Track Changes (Ctrl+Shift+E)",
+                    "Edit (additions underlined, deletions struck through)",
+                    "Explain changes in comments and send",
+                    "Settle returned changes with Accept or Reject",
+                    "Run Inspect Document before sending"
+                  ],
+                  "caption": "Redlining a contract with Track Changes and comments records what changed and why"
+                }
+              ],
+              "points": [
+                "If you edit with Track Changes off, the other side can't tell what you changed. Always check before you start editing",
+                "Switching the view between Simple Markup and All Markup lets you see both the clean text and every change"
+              ],
+              "shortcuts": [
+                ["Ctrl+Shift+E", "Turn Track Changes on/off"]
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Which feature adds faint text such as \"CONFIDENTIAL\" behind the page?",
+              "choices": ["Watermark", "Page Color", "Drop Cap", "WordArt"],
+              "answer": 0,
+              "explanation": "Design > Watermark puts text such as \"CONFIDENTIAL\" or \"DO NOT COPY\" behind every page.",
+              "level": 2
+            },
+            {
+              "q": "How do you make article numbers renumber automatically when you add an article to a contract?",
+              "choices": ["Link a multilevel list to the heading styles", "Type the numbers and make them bold", "Put a page break after each article", "Put each article in a text box"],
+              "answer": 0,
+              "explanation": "When numbering is linked to the heading styles, the numbers update automatically as articles are added or removed.",
+              "level": 3
+            },
+            {
+              "q": "Which shortcut turns Track Changes on and off?",
+              "choices": ["Ctrl+Shift+E", "Ctrl+Shift+C", "Ctrl+E", "Ctrl+Alt+M"],
+              "answer": 0,
+              "explanation": "Ctrl+Shift+E toggles Track Changes. Ctrl+E centers text and Ctrl+Alt+M inserts a comment.",
+              "level": 3
+            },
+            {
+              "q": "The other party sent back a contract edited without Track Changes. How do you see what differs from the original?",
+              "choices": ["Review > Compare the two documents", "View > View Side by Side and compare by eye", "Compare the word counts", "Print both as PDFs and compare"],
+              "answer": 0,
+              "explanation": "Compare shows the differences between two documents as tracked changes in one document. View Side by Side only places them next to each other.",
+              "level": 3
+            },
+            {
+              "q": "You want \"as set out in Article 5\" in the text to follow along when article numbers change. Which feature do you use?",
+              "choices": ["Cross-reference", "Footnote", "Delete bookmark", "Remove hyperlink"],
+              "answer": 0,
+              "explanation": "A cross-reference to the heading number updates (with F9) when the article numbers change.",
+              "level": 4
+            },
+            {
+              "q": "Which feature finds and removes leftover comments and author names before you send a contract outside the company?",
+              "choices": ["Inspect Document", "Spelling & Grammar", "Check Compatibility", "Read Aloud"],
+              "answer": 0,
+              "explanation": "File > Info > Check for Issues > Inspect Document finds comments, tracked changes and personal information and lets you remove them.",
+              "level": 4
+            },
+            {
+              "q": "Which statement about Mark as Final is correct?",
+              "choices": ["It's a reminder not to edit, and anyone can turn it off", "Nobody can ever edit it without a password", "It converts the document to PDF automatically", "It accepts all tracked changes"],
+              "answer": 0,
+              "explanation": "Mark as Final makes the document read-only as a signal, but anyone can click Edit Anyway. To really prevent edits, use Restrict Editing with a password.",
+              "level": 4
+            }
+          ]
+        },
+        {
+          "id": "word-general",
+          "name": "General Affairs",
+          "summary": "Create company rules, manuals and notices that anyone can understand, in a consistent style.",
+          "data_items": ["Company rules", "Manuals", "Facility guides", "Company-wide notices"],
+          "topics": [
+            {
+              "id": "rules",
+              "title": "Writing company rules",
+              "body": [
+                "Company rules such as work rules or travel expense rules are built from chapters, articles and paragraphs, like \"Chapter 1 General Provisions\" and \"Article 1 (Purpose)\". Linking numbering to the heading styles renumbers the articles automatically as you add or remove them.",
+                "Rules gain a new version with every revision. End with a line such as \"Supplementary provision: These rules take effect on April 1, 2026.\" to record when they apply. When circulating a draft revision, turn on Track Changes so the changes are clear.",
+                "To keep several sets of rules in the same format, save a document with the styles set as a Word Template (*.dotx) and create new rules from it."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "Travel Expense Rules", "align": "center", "bold": true, "size": "lg"},
+                    {"text": "Chapter 1  General Provisions", "bold": true, "note": "Heading 1"},
+                    {"text": "Article 1 (Purpose)", "bold": true, "indent": 1, "note": "Heading 2"},
+                    {"text": "These rules set out how travel expenses are handled when employees travel on business.", "indent": 2},
+                    {"text": "Article 2 (Scope)", "bold": true, "indent": 1},
+                    {"text": "These rules apply to all employees.", "indent": 2},
+                    {"text": "Supplementary provision: These rules take effect on April 1, 2026.", "dim": true, "note": "Effective date"}
+                  ],
+                  "caption": "Build chapters and articles with heading styles, and state the effective date at the end"
+                }
+              ],
+              "points": [
+                "Changing work rules may require legal steps such as filing with the labor standards office. Check the content with your HR and labor team",
+                "Using the same terms across all rules (e.g. always \"employee\") keeps readers from getting confused"
+              ]
+            },
+            {
+              "id": "manual",
+              "title": "Creating work manuals",
+              "body": [
+                "Write procedures as a numbered list with only one action per step; it makes them much easier to follow. For on-screen steps, paste screenshots (Insert > Screenshot, or Win+Shift+S on Windows) and use arrow or box shapes to show where to click.",
+                "Number images like \"Figure 1\" with References > Insert Caption, and the numbers update automatically when you add figures. For long manuals, generate the table of contents from heading styles.",
+                "If images keep shifting, set text wrapping to In Line with Text, or place each image and its explanation in a table to fix the layout."
+              ],
+              "figures": [
+                {
+                  "type": "steps",
+                  "items": [
+                    "Create chapters with heading styles",
+                    "Write steps as a numbered list (one action per step)",
+                    "Paste screenshots and mark where to click",
+                    "Number images with Insert Caption",
+                    "Add a table of contents from References"
+                  ],
+                  "caption": "Headings, numbered lists and captions keep numbers and the TOC in order even after edits"
+                }
+              ],
+              "points": [
+                "Put the version and last-updated date on the cover so outdated manuals don't stay in use",
+                "Write button and menu names exactly as they appear on screen"
+              ],
+              "shortcuts": [
+                ["Win+Shift+S", "Snip part of the screen to the clipboard (Windows)"]
+              ]
+            },
+            {
+              "id": "facility",
+              "title": "Creating facility guides",
+              "body": [
+                "Facility guides, such as how to use meeting rooms, floor maps and visitor information, work better with diagrams and tables than with text. For a floor map, paste an image or draw a simple layout with shapes and text boxes.",
+                "Put the list of meeting rooms (name, capacity, equipment, location) in a table, and use a table style to color the header row. When a table runs over several pages, select it and use Repeat Header Rows on the Table Layout tab so the header row appears on every page.",
+                "If it will be printed for posting, set Layout > Size and Orientation before you start. Use large text that can be read from a distance, and keep the message focused."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "Meeting Room Guide", "align": "center", "bold": true, "size": "lg"},
+                    {"text": "Room | Capacity | Equipment | Floor", "bold": true, "note": "Header row"},
+                    {"text": "Room A | 6 | Monitor | 3F"},
+                    {"text": "Room B | 12 | Projector, web camera | 3F"},
+                    {"text": "Main Hall | 40 | Microphone, projector | 5F"},
+                    {"text": "Book rooms via \"Room Booking\" on the intranet.", "dim": true}
+                  ],
+                  "caption": "Put the room list in a table and make the header row stand out"
+                }
+              ],
+              "points": [
+                "Select all the shapes of a floor map and Group them to move and resize them together",
+                "For visitor guides, cover what first-timers get lost on, such as the route from the station and where reception is"
+              ]
+            },
+            {
+              "id": "notice",
+              "title": "Writing company-wide notices",
+              "body": [
+                "A typical company notice has the document number and date at the top right, the audience (e.g. \"To all employees\") on the left, the sender (department) on the right below it, and the subject centered.",
+                "Lead with the conclusion and keep it short. List the key points, such as dates, who it applies to and deadlines, as bullet points after the main text.",
+                "For notices you send in the same format again and again, keep a template where only the date and subject need changing. It saves time and prevents missing items."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "GA 2026-015", "align": "right", "note": "Document no."},
+                    {"text": "December 1, 2026", "align": "right", "note": "Date"},
+                    {"text": "To all employees", "note": "Audience"},
+                    {"text": "General Affairs Dept.", "align": "right", "note": "Sender"},
+                    {"text": "Year-End Holiday Closure", "align": "center", "bold": true, "size": "lg", "note": "Subject"},
+                    {"text": "Please note the year-end holiday closure below.", "first": 1},
+                    {"text": "1. Closed: Tue, Dec 29, 2026 – Mon, Jan 4, 2027", "indent": 1},
+                    {"text": "2. Emergency contact: General Affairs (ext. 100)", "indent": 1}
+                  ],
+                  "caption": "Include the document number, date, audience, sender and subject, and list the key points"
+                }
+              ],
+              "points": [
+                "Japanese notices often wrap the key points between \"記\" (details) and \"以上\" (end). In Japanese Word, typing 記 and pressing Enter inserts 以上 automatically",
+                "Always double-check dates against a calendar, especially when you write the day of the week"
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "In Japanese company notices, which pair of words opens and closes the bulleted list of key points?",
+              "choices": ["\"記\" (details) and \"以上\" (end)", "\"拝啓\" and \"敬具\" (Dear / Sincerely)", "\"前略\" and \"草々\" (informal opening/closing)", "\"件名\" and \"本文\" (subject / body)"],
+              "answer": 0,
+              "explanation": "Key points start with 記, are listed as bullets, and end with 以上.",
+              "level": 1
+            },
+            {
+              "q": "How do you make several shapes used for a floor map move together?",
+              "choices": ["Group them", "Bring them to front", "Set no fill", "Copy the shapes"],
+              "answer": 0,
+              "explanation": "Select the shapes and Group them, and they move and resize like a single shape.",
+              "level": 2
+            },
+            {
+              "q": "On Windows, which shortcut snips part of the screen to the clipboard?",
+              "choices": ["Win+Shift+S", "Ctrl+Shift+S", "Alt+S", "Win+D"],
+              "answer": 0,
+              "explanation": "Win+Shift+S lets you select an area; the image is copied and can be pasted into Word.",
+              "level": 2
+            },
+            {
+              "q": "Which feature numbers manual images as \"Figure 1\", \"Figure 2\" and renumbers them when you add a figure?",
+              "choices": ["Insert Caption", "Insert Footnote", "Page Number", "Numbering"],
+              "answer": 0,
+              "explanation": "Numbers added with References > Insert Caption are fields, so they renumber as figures are added or removed.",
+              "level": 3
+            },
+            {
+              "q": "A meeting room table runs onto a second page. How do you show the header row on page 2 as well?",
+              "choices": ["Turn on Repeat Header Rows", "Copy the header row onto page 2", "Split the table in two", "Type the headings in the page header"],
+              "answer": 0,
+              "explanation": "Select the header row and turn on Repeat Header Rows, and it appears automatically at the top of each continued page.",
+              "level": 3
+            },
+            {
+              "q": "You want headings and body text formatted the same across several sets of company rules. Which format should the styled base document be saved in?",
+              "choices": ["Word Template (.dotx)", "Plain Text (.txt)", "PDF (.pdf)", "Web Page (.htm)"],
+              "answer": 0,
+              "explanation": "Creating new documents from a .dotx template lets anyone produce rules with the same styles.",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "id": "word-hr",
+          "name": "Human Resources",
+          "summary": "Create job postings, offer letters and training materials that are both accurate and easy to read.",
+          "data_items": ["Job postings", "Offer letters & employment notices", "Training handbooks"],
+          "topics": [
+            {
+              "id": "job-posting",
+              "title": "Writing job postings",
+              "body": [
+                "A job posting covers the position, duties, employment type, location, working hours, days off, pay, requirements and selection process. A two-column table with items on the left and details on the right makes it easy for readers to find what they need.",
+                "Japan's Employment Security Act requires employers to state working conditions such as duties, contract period, place of work, working hours, pay and social insurance when recruiting (since April 2024 this also includes the possible scope of changes to duties and place of work). Use a template with all the items so nothing is left out.",
+                "Recruiting limited by gender or age is prohibited by law in principle. Check with your HR and labor team whether any exception applies."
+              ],
+              "figures": [
+                {
+                  "type": "doc",
+                  "lines": [
+                    {"text": "Job Posting (Full-time)", "align": "center", "bold": true, "size": "lg"},
+                    {"text": "Position | Sales administrator", "note": "Two-column table"},
+                    {"text": "Duties | Order data entry, quotes and invoices, phone support"},
+                    {"text": "Location | Head office (Chiyoda, Tokyo). Scope of change: any company office"},
+                    {"text": "Hours | 9:00–18:00 (60-minute break)"},
+                    {"text": "Pay | From ¥230,000/month (more with experience)"},
+                    {"text": "How to apply | Email your résumé and work history"}
+                  ],
+                  "caption": "A two-column table of items and details makes the information easy to find"
+                }
+              ],
+              "points": [
+                "Always check that figures such as pay and hours match the actual working conditions and company rules",
+                "Use light borders and color only the item column for a clean, readable table"
+              ]
+            },
+            {
+              "id": "offer",
+              "title": "Offer letters and employment notices",
+              "body": [
+                "Write an offer letter as a formal business letter that clearly states the offer, the planned start date, the documents to return (such as an acceptance form) and the deadline.",
+                "For letters where names and start dates differ by person, use Mail Merge on the Mailings tab with a list made in Excel to create a personalized letter for each person at once. Finally, use Finish & Merge to produce individual documents or print them.",
+                "When signing an employment contract, Japan's Labor Standards Act requires working conditions such as pay and hours to be given in writing (a notice of employment conditions). Check with your HR and labor team before changing the template's items."
+              ],
+              "figures": [
+                {
+                  "type": "steps",
+                  "items": [
+                    "Make a list of names, start dates, etc. in Excel",
+                    "Create the offer letter in Word",
+                    "Select Recipients > Use an Existing List and pick the Excel file",
+                    "Insert Merge Field to add Name and other fields",
+                    "Check with Preview Results, then Finish & Merge"
+                  ],
+                  "caption": "Mail Merge creates an offer letter with each person's name and start date in one go"
+                }
+              ],
+              "points": [
+                "After merging, use the preview to check for doubled titles (e.g. \"Mr. Mr.\") and broken date formats",
+                "Limit where the list of candidates' personal information is saved and who can see it"
+              ]
+            },
+            {
+              "id": "handbook",
+              "title": "Creating training handbooks",
+              "body": [
+                "A handbook for new-employee training consists of a cover, table of contents, chapters and appendices (glossary, contacts). Add a cover from Insert > Cover Page and generate the table of contents from heading styles.",
+                "To change the header or page orientation by chapter, separate chapters with Layout > Breaks > Section Break (Next Page). Turning off Link to Previous in the header/footer lets each chapter have different content.",
+                "Use Different First Page in the header/footer so no page number appears on the cover. For reflection worksheets, create writing space with tables or lines."
+              ],
+              "figures": [
+                {
+                  "type": "steps",
+                  "items": [
+                    "Add a cover from Insert > Cover Page",
+                    "Apply Heading 1 to chapters and Heading 2 to sections",
+                    "Put a Section Break (Next Page) between chapters",
+                    "Turn off Link to Previous and add chapter names",
+                    "Add a TOC from References > Table of Contents"
+                  ],
+                  "caption": "Section breaks let you change headers and orientation chapter by chapter"
+                }
+              ],
+              "points": [
+                "A page break (Ctrl+Enter) only starts a new page. To change headers or orientation, use a section break",
+                "For handbooks used every year, put the year and version on the cover and keep a list of what changed"
+              ],
+              "shortcuts": [
+                ["Ctrl+Enter", "Page break"]
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is the best way to lay out the items and details of a job posting so they are easy to read?",
+              "choices": ["A two-column table", "One long paragraph", "A different font for each item", "Put everything in text boxes"],
+              "answer": 0,
+              "explanation": "A two-column table with items on the left and details on the right lets readers find information quickly.",
+              "level": 1
+            },
+            {
+              "q": "Which document states working conditions such as pay and hours in writing when an employment contract is made?",
+              "choices": ["Notice of employment conditions", "Work rules", "Résumé", "Offer acceptance form"],
+              "answer": 0,
+              "explanation": "Japan's Labor Standards Act requires working conditions to be stated at hiring, and this notice is that document.",
+              "level": 2
+            },
+            {
+              "q": "Which feature creates offer letters with each person's name from an Excel list, all at once?",
+              "choices": ["Mail Merge", "Track Changes", "Style Set", "Insert Caption"],
+              "answer": 0,
+              "explanation": "Mail Merge on the Mailings tab merges each row of the Excel list into the document.",
+              "level": 3
+            },
+            {
+              "q": "In Mail Merge, which step produces the individual documents or prints them after previewing?",
+              "choices": ["Finish & Merge", "Select Recipients", "Insert Merge Field", "Rules"],
+              "answer": 0,
+              "explanation": "Under Finish & Merge, choose Edit Individual Documents or Print Documents.",
+              "level": 3
+            },
+            {
+              "q": "Which setting keeps the page number off the cover of a training handbook only?",
+              "choices": ["Different First Page", "Different Odd & Even Pages", "Page Borders", "Columns"],
+              "answer": 0,
+              "explanation": "Turning on Different First Page in the header/footer lets page 1 have its own (blank) header and footer.",
+              "level": 3
+            },
+            {
+              "q": "What do you put between chapters so each chapter can have a different header?",
+              "choices": ["A section break", "A page break", "A line break", "A column break"],
+              "answer": 0,
+              "explanation": "Split the document into sections with section breaks and turn off Link to Previous to set a different header per chapter. A page break can't change the header.",
+              "level": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

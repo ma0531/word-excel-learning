@@ -370,5 +370,73 @@
   "ai_notice": {
     "ja": "⚠このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります⚠",
     "en": "⚠ This site was created with generative AI, so it may contain incorrect information ⚠"
+  },
+  "nav_dept": {
+    "ja": "部署別",
+    "en": "By Department"
+  },
+  "dept_title": {
+    "ja": "部署別に学ぶWord・Excel",
+    "en": "Word & Excel by Department"
+  },
+  "dept_crumb": {
+    "ja": "部署別",
+    "en": "By Department"
+  },
+  "dept_lead": {
+    "ja": "部署ごとによく扱うデータや文書に合わせて、必要な知識と問題をまとめました。自分の部署や、これから配属される部署から始めてみましょう。",
+    "en": "Knowledge and quizzes organized around the data and documents each department handles most. Start with your own department, or the one you're about to join."
+  },
+  "dept_group_excel": {
+    "ja": "Excelを使う仕事",
+    "en": "Work done in Excel"
+  },
+  "dept_group_word": {
+    "ja": "Wordを使う仕事",
+    "en": "Work done in Word"
+  },
+  "dept_items": {
+    "ja": "主なデータ・文書",
+    "en": "Main data & documents"
+  },
+  "dept_meta": {
+    "ja": "トピック {topics} 個・クイズ {quiz} 問",
+    "en": "{topics} topics · {quiz} quiz questions"
+  },
+  "dept_study": {
+    "ja": "知識を学ぶ",
+    "en": "Study"
+  },
+  "dept_quiz_btn": {
+    "ja": "問題に挑戦",
+    "en": "Take the quiz"
+  },
+  "dept_quiz_title": {
+    "ja": "{app}｜{dept}の問題",
+    "en": "{app} | {dept} Quiz"
+  },
+  "dept_next_text": {
+    "ja": "読み終わったら、この部署の問題で理解度を確かめましょう。",
+    "en": "When you've finished reading, check your understanding with this department's quiz."
+  },
+  "dept_back": {
+    "ja": "{dept}の知識に戻る",
+    "en": "Back to {dept}"
+  },
+  "dept_level_note": {
+    "ja": "問題の Lv. は難しさの目安です（Lv.1 基本〜Lv.4 上級）。",
+    "en": "The Lv. on each question shows its difficulty (Lv.1 basic to Lv.4 advanced)."
+  },
+  "dept_other": {
+    "ja": "ほかの部署",
+    "en": "Other departments"
+  },
+  "home_dept_title": {
+    "ja": "部署別に学ぶ",
+    "en": "Learn by Department"
+  },
+  "home_dept_desc": {
+    "ja": "経理・営業・生産管理・人事・法務・総務など、部署でよく使うデータや文書に合わせた知識と問題。",
+    "en": "Knowledge and quizzes for the data and documents used in accounting, sales, production, HR, legal, general affairs and more."
   }
 }

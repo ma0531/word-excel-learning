@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dept_title') }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › {{ t('dept_crumb') }}</nav>
+<h1 class="page-title">{{ t('dept_title') }}</h1>
+<p class="lead">{{ t('dept_lead') }}</p>
+
+{% for g in data.groups %}
+<section class="theme-{{ g.app }}">
+  <h2 class="section-title">{{ t('dept_group_' ~ g.app) }}</h2>
+  <div class="level-list">
+    {% for d in g.departments %}
+    <div class="level-card dept-card">
+      <div class="level-head">
+        <span class="app-badge">{{ g.name }}</span>
+        <h3>{{ d.name }}</h3>
+      </div>
+      <p>{{ d.summary }}</p>
+      <p class="tags" aria-label="{{ t('dept_items') }}">{% for it in d.data_items %}<span class="tag">{{ it }}</span>{% endfor %}</p>
+      <p class="meta">{{ t('dept_meta', topics=d.topics|length, quiz=d.quiz|length) }}</p>
+      <p class="progress-text" data-level-progress="dept-{{ d.id }}" data-total="{{ d.topics | length }}"></p>
+      <div class="actions">
+        <a class="btn" href="{{ lurl('department', dept_id=d.id) }}">{{ t('dept_study') }}</a>
+        <a class="btn btn-outline" href="{{ lurl('department_quiz', dept_id=d.id) }}">{{ t('dept_quiz_btn') }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

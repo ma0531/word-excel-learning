@@ -126,6 +126,14 @@ def load_json(name: str, lang: str = DEFAULT_LANG) -> dict:
         data = json.load(f)
     if name in APPS:
         _normalize_course(data)
+    elif name == "departments":
+        for g in data["groups"]:
+            for d in g["departments"]:
+                for tp in d.get("topics", []):
+                    tp["figures"] = [normalize_figure(f) for f in tp.get("figures", [])]
+                for q in d.get("quiz", []):
+                    if q.get("figure"):
+                        q["figure"] = normalize_figure(q["figure"])
     return data
 
 
@@ -261,6 +269,40 @@ def certification_detail(lang, cert_id):
     if cert is None:
         abort(404)
     return render_template("certification_detail.html", cert=cert, note=data["note"], checked_at=data.get("checked_at"))
+
+
+def get_department(dept_id: str, lang: str):
+    """部署別データ（data/departments.json）から (グループ, 部署) を返す"""
+    for g in load_json("departments", lang)["groups"]:
+        for d in g["departments"]:
+            if d["id"] == dept_id:
+                return g, d
+    abort(404)
+
+
+@route("/departments/")
+def departments(lang):
+    return render_template("departments.html", data=load_json("departments", lang))
+
+
+@route("/departments/<dept_id>/")
+def department(lang, dept_id):
+    group, dept = get_department(dept_id, lang)
+    return render_template("department.html", group=group, dept=dept)
+
+
+@route("/departments/<dept_id>/quiz/")
+def department_quiz(lang, dept_id):
+    group, dept = get_department(dept_id, lang)
+    return render_template(
+        "department_quiz.html",
+        group=group,
+        dept=dept,
+        title=t("dept_quiz_title", app=group["name"], dept=dept["name"]),
+        questions=dept["quiz"],
+        quiz_key=f"dept-{dept['id']}",
+        count=len(dept["quiz"]),
+    )
 
 
 @route("/sites/")

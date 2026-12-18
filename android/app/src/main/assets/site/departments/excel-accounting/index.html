@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel｜経理部・財務部 | Word・Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word・Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html">部署別</a>
+          <a href="../../certifications/index.html">資格</a>
+          <a href="../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../en/departments/excel-accounting/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a> › <a href="../index.html">部署別</a> › Excel｜経理部・財務部</nav>
+<div class="level-head">
+  <span class="app-badge">Excel</span>
+  <h1 class="page-title">経理部・財務部</h1>
+</div>
+<p class="lead">仕訳や経費のデータを正確に集計し、予算と実績、お金の出入りを見える化する。</p>
+<p class="tags"><strong class="tags-label">主なデータ・文書</strong><span class="tag">仕訳データ</span><span class="tag">経費精算</span><span class="tag">予算実績管理</span><span class="tag">資金繰り表</span></p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#journal">仕訳データの集計</a></li>
+      
+      <li><a href="#expense">経費精算の集計とチェック</a></li>
+      
+      <li><a href="#budget">予算実績管理表</a></li>
+      
+      <li><a href="#cashflow">資金繰り表</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="4"></p>
+  </aside>
+
+  <div class="lessons">
+    
+    <article class="lesson" id="journal">
+      <h2><span class="lesson-no">1</span>仕訳データの集計</h2>
+      <p>会計ソフトから書き出した仕訳データ（CSV）は、「日付・勘定科目・借方金額・貸方金額・摘要」が1行ずつ並んだ表です。Excelで開いたら、まずテーブル（Ctrl+T）にして、フィルターや並べ替えができる状態にします。</p><p>勘定科目ごとの合計は SUMIFS 関数で求めます（例：=SUMIFS($C:$C, $B:$B, &#34;旅費交通費&#34;)）。月別・科目別の表にまとめたいときは、ピボットテーブルを使うと数式を書かずに集計できます。</p><p>複式簿記では借方の合計と貸方の合計は必ず一致します。=SUM(借方の列)-SUM(貸方の列) が 0 になるかを確かめると、取り込み漏れや入力ミスに気付けます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS($C:$C,$B:$B,F2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">勘定科目</td><td class="th">借方</td><td class="th">貸方</td><td class="th"></td><td class="th">科目</td><td class="th">借方合計</td></tr>
+        
+        <tr><th>2</th><td class="">4/1</td><td class="">旅費交通費</td><td class="num">1200</td><td class=""></td><td class=""></td><td class="hl">旅費交通費</td><td class="num active">2000</td></tr>
+        
+        <tr><th>3</th><td class="">4/1</td><td class="">現金</td><td class=""></td><td class="num">1200</td><td class=""></td><td class="">消耗品費</td><td class="num">3300</td></tr>
+        
+        <tr><th>4</th><td class="">4/5</td><td class="">旅費交通費</td><td class="num">800</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">4/5</td><td class="">現金</td><td class=""></td><td class="num">800</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>6</th><td class="">4/8</td><td class="">消耗品費</td><td class="num">3300</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>7</th><td class="">4/8</td><td class="">普通預金</td><td class=""></td><td class="num">3300</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>F列の科目名を条件に、C列（借方）の金額を SUMIFS で合計する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>科目名や摘要に表記ゆれ（全角・半角、余分なスペース）があると SUMIFS の結果が合わない。TRIM 関数や置換で整えてから集計する</li><li>書き出した元データは別シートにそのまま残し、集計は別のシートで行うと、やり直しがきく</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl+T</kbd></td><td>表をテーブルにする</td></tr>
+          
+          <tr><td><kbd>Ctrl+Shift+L</kbd></td><td>フィルターのオン／オフ</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-journal"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="expense">
+      <h2><span class="lesson-no">2</span>経費精算の集計とチェック</h2>
+      <p>経費精算の一覧は「日付・社員・区分（交通費・会議費など）・金額・領収書の有無」を1行1件で入力します。区分は［データ］→［データの入力規則］でリストから選ぶ形にすると、「交通費」「交通費 」のような表記ゆれを防げます。</p><p>社員別・区分別の合計は SUMIFS、件数は COUNTIFS で求めます（例：=SUMIFS(D:D, B:B, &#34;佐藤&#34;, C:C, &#34;交通費&#34;)）。</p><p>上限金額を超えた申請や、領収書が「なし」の行には条件付き書式で色を付けると、確認漏れを防げます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">G2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(D:D,B:B,&#34;佐藤&#34;,C:C,&#34;交通費&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">社員</td><td class="th">区分</td><td class="th">金額</td><td class="th">領収書</td><td class="th"></td><td class="th">佐藤の交通費</td></tr>
+        
+        <tr><th>2</th><td class="">5/7</td><td class="">佐藤</td><td class="">交通費</td><td class="num">680</td><td class="">あり</td><td class=""></td><td class="num active">1920</td></tr>
+        
+        <tr><th>3</th><td class="">5/9</td><td class="">鈴木</td><td class="">会議費</td><td class="num">5400</td><td class="">あり</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">5/12</td><td class="">佐藤</td><td class="">交通費</td><td class="num">1240</td><td class="hl">なし</td><td class=""></td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">5/14</td><td class="">佐藤</td><td class="">会議費</td><td class="num">3200</td><td class="">あり</td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>SUMIFS で「佐藤」かつ「交通費」の金額を合計。領収書が「なし」の行は条件付き書式で目立たせる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>日付は「5/7」のように日付として入力しておくと、月ごとの集計やピボットテーブルでのグループ化ができる</li><li>領収書や請求書の保存方法（電子帳簿保存法への対応など）は、会社の経理規程に従う</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-expense"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="budget">
+      <h2><span class="lesson-no">3</span>予算実績管理表</h2>
+      <p>予算実績管理表は、勘定科目ごとに「予算」「実績」「差異（実績−予算）」「達成率（実績÷予算）」を並べた表です。毎月の実績を入れるだけで差異が分かるよう、数式を先に入れておきます。</p><p>差異は =C2-B2、達成率は =C2/B2 でパーセント表示にします。予算が 0 の科目があると #DIV/0! エラーになるので、=IFERROR(C2/B2, &#34;-&#34;) のように IFERROR で囲みます。</p><p>費用の科目では「実績が予算を上回る＝使いすぎ」です。条件付き書式で達成率が100%を超えたセルに色を付けると、注意が必要な科目がひと目で分かります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">科目</td><td class="th">予算</td><td class="th">実績</td><td class="th">差異</td><td class="th">達成率</td></tr>
+        
+        <tr><th>2</th><td class="">広告宣伝費</td><td class="num">500,000</td><td class="num">620,000</td><td class="num">120,000</td><td class="hl active">124%</td></tr>
+        
+        <tr><th>3</th><td class="">旅費交通費</td><td class="num">300,000</td><td class="num">255,000</td><td class="num">-45,000</td><td class="">85%</td></tr>
+        
+        <tr><th>4</th><td class="">消耗品費</td><td class="num">100,000</td><td class="num">98,000</td><td class="num">-2000</td><td class="">98%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>費用の科目で達成率が100%を超えた「広告宣伝費」を条件付き書式で強調</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>売上の科目は逆に、達成率が100%未満だと「未達」。費用と売上で色分けのルールを分ける</li><li>月ごとの数字に加えて累計（年度の初めからの合計）も並べると、年間予算に対する進み具合が分かる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-budget"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="cashflow">
+      <h2><span class="lesson-no">4</span>資金繰り表</h2>
+      <p>資金繰り表は、月ごとに「前月繰越（月初の残高）＋入金−出金＝次月繰越（月末の残高）」を計算し、将来お金が足りなくなる月がないかを確かめる表です。利益が出ていても入金が遅れると支払いができなくなる（黒字倒産）ことがあるため、財務の基本となる表です。</p><p>月を横に並べ、行に「前月繰越」「入金（売上入金など）」「出金（仕入支払・人件費など）」「次月繰越」を置きます。次月繰越は =前月繰越+入金合計-出金合計、翌月の前月繰越は =前の月の次月繰越 のようにセルを参照してつなげます。</p><p>残高がマイナス、または決めた金額を下回る月は条件付き書式で赤くし、早めに借入や支払時期の調整を検討できるようにします。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=B5</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">項目</td><td class="th">4月</td><td class="th">5月</td><td class="th">6月</td></tr>
+        
+        <tr><th>2</th><td class="">前月繰越</td><td class="num">3,000,000</td><td class="num active">2,600,000</td><td class="num">1,900,000</td></tr>
+        
+        <tr><th>3</th><td class="">入金合計</td><td class="num">4,500,000</td><td class="num">3,800,000</td><td class="num">5,200,000</td></tr>
+        
+        <tr><th>4</th><td class="">出金合計</td><td class="num">4,900,000</td><td class="num">4,500,000</td><td class="num">4,700,000</td></tr>
+        
+        <tr><th>5</th><td class="">次月繰越</td><td class="num hl">2,600,000</td><td class="num">1,900,000</td><td class="num">2,400,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>5月の「前月繰越」は4月の「次月繰越」（B5）を参照してつなげる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>入金は「売上が立った月」ではなく「実際に入金される月」に入れる。売掛金の回収までの期間に注意する</li><li>予定と実績を別々の行（または別シート）で管理し、ずれた原因を確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-cashflow"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+
+    <div class="next-step">
+      <p>読み終わったら、この部署の問題で理解度を確かめましょう。</p>
+      <a class="btn" href="quiz/index.html">問題に挑戦</a>
+      <a class="btn btn-outline" href="../index.html">ほかの部署</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../static/js/progress.js"></script>
+  
+</body>
+</html>
