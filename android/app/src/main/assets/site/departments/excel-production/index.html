@@ -52,8 +52,22 @@
       
       <li><a href="#cost">原価と歩留まりの集計</a></li>
       
+      <li><a href="#reorder">発注点と発注量</a></li>
+      
+      <li><a href="#turnover">在庫回転率と回転日数</a></li>
+      
+      <li><a href="#plan">生産計画と実績（達成率・稼働率）</a></li>
+      
+      <li><a href="#pareto">不良の原因別集計とパレート図</a></li>
+      
+      <li><a href="#shipping">出荷・配送の管理</a></li>
+      
+      <li><a href="#supplier">仕入先の見積比較</a></li>
+      
+      <li><a href="#lot">ロット・使用期限の管理（先入れ先出し）</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-production" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-production" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -178,6 +192,287 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-production-cost"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="reorder">
+      <h2><span class="lesson-no">4</span>発注点と発注量</h2>
+      <p>発注点は「在庫がこの数を下回ったら発注する」という目安です。一般的に =1日あたりの平均使用量×リードタイム（発注から入荷までの日数）＋安全在庫 で求めます。</p><p>1日あたりの平均使用量は、出庫履歴から =SUMIFS(出庫数, 品番, A2)/日数 で計算できます。現在庫が発注点以下になった品番には、=IF(現在庫&lt;=発注点, &#34;発注&#34;, &#34;&#34;) で印を付けます。</p><p>発注量は、次の入荷までに使う量や最小発注単位（ロット）を考えて決めます。ROUNDUP や CEILING.MATH で、発注単位の倍数に切り上げられます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=B2*C2+D2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">品番</td><td class="th">1日平均</td><td class="th">リードタイム</td><td class="th">安全在庫</td><td class="th">発注点</td><td class="th">現在庫</td><td class="th">判定</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="num">50</td><td class="num">5</td><td class="num">100</td><td class="num hl active">350</td><td class="num">300</td><td class="">発注</td></tr>
+        
+        <tr><th>3</th><td class="">A-102</td><td class="num">20</td><td class="num">7</td><td class="num">60</td><td class="num">200</td><td class="num">550</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>発注点＝1日平均×リードタイム＋安全在庫。現在庫が発注点以下なら「発注」</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>使用量が季節で変わる品番は、発注点を定期的に見直す</li><li>=CEILING.MATH(必要数, 100) で 100 個単位に切り上げられる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-reorder"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="turnover">
+      <h2><span class="lesson-no">5</span>在庫回転率と回転日数</h2>
+      <p>在庫回転率は、一定期間に在庫が何回入れ替わったかを表します。=期間の出庫額（または売上原価）/平均在庫額 で求め、平均在庫は =(期首在庫+期末在庫)/2 が簡単な目安です。</p><p>在庫回転日数は、今の在庫が何日分あるかの目安で、=期間の日数/在庫回転率 で求めます。年間の回転率が 12 回なら、365÷12＝約30日分です。</p><p>品番別に回転日数を出して並べ替えると、動きの遅い在庫（滞留在庫）が見つかります。滞留在庫は保管コストや劣化の原因になるため、処分や発注量の見直しを検討します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=365/D2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">品番</td><td class="th">年間出庫額</td><td class="th">平均在庫額</td><td class="th">回転率</td><td class="th">回転日数</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="num">6,000,000</td><td class="num">500,000</td><td class="num">12</td><td class="num active">30</td></tr>
+        
+        <tr><th>3</th><td class="">C-310</td><td class="num">800,000</td><td class="num">400,000</td><td class="num">2</td><td class="num hl">183</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>C-310 は約半年分の在庫を抱えている。回転日数が長い品番は見直しの候補</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>回転率は高いほど在庫が効率よく動いている。ただし高すぎると欠品の危険もある</li><li>金額で計算するか数量で計算するかを、表の中でそろえる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-turnover"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="plan">
+      <h2><span class="lesson-no">6</span>生産計画と実績（達成率・稼働率）</h2>
+      <p>生産計画表は、日付×ライン（または製品）で計画数を並べ、実績数を入れて達成率（=実績/計画）を見る表です。計画と実績を同じ形の表にしておくと、比較が簡単です。</p><p>設備の稼働率は =稼働時間/計画稼働時間 で求めます。例えば 8 時間の予定で 7 時間動いたなら 87.5% です。止まった理由（段取り替え・故障・材料待ちなど）も記録すると、改善につながります。</p><p>達成率が一定以下の日やラインに条件付き書式で色を付け、週ごとにピボットテーブルで集計すると、遅れの傾向が見えます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">ライン</td><td class="th">計画</td><td class="th">実績</td><td class="th">達成率</td><td class="th">稼働時間</td><td class="th">稼働率</td></tr>
+        
+        <tr><th>2</th><td class="">第1ライン</td><td class="num">1200</td><td class="num">1188</td><td class="active">99%</td><td class="">7.8h</td><td class="">98%</td></tr>
+        
+        <tr><th>3</th><td class="">第2ライン</td><td class="num">900</td><td class="num">720</td><td class="hl">80%</td><td class="">6.5h</td><td class="">81%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>計画8時間に対する稼働率。第2ラインは稼働率の低さが未達の原因と考えられる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>時刻で記録した稼働時間を数値の時間にするには、時刻×24 にする</li><li>停止理由は入力規則のリストで選ばせると、集計しやすい</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-plan"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="pareto">
+      <h2><span class="lesson-no">7</span>不良の原因別集計とパレート図</h2>
+      <p>不良が出たら「日付・ライン・製品・不良の種類（原因）・数量」を1行1件で記録します。原因別の件数は COUNTIFS、数量は SUMIFS で集計します。</p><p>原因を多い順に並べて棒グラフにし、累積比率を折れ線で重ねたものをパレート図と呼びます。Excel 2016 以降は［挿入］→「統計グラフ」→「パレート図」で、元データから直接作れます。</p><p>上位の2〜3個の原因で不良の大半を占めることが多いため、パレート図で「どこから対策するか」を決めます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(不良記録!E:E,不良記録!D:D,A2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">原因</td><td class="th">件数</td><td class="th">数量</td><td class="th">累積比率</td></tr>
+        
+        <tr><th>2</th><td class="hl">キズ</td><td class="num hl">42</td><td class="num active">420</td><td class="">52%</td></tr>
+        
+        <tr><th>3</th><td class="hl">寸法不良</td><td class="num hl">25</td><td class="num">250</td><td class="">83%</td></tr>
+        
+        <tr><th>4</th><td class="">異物混入</td><td class="num">9</td><td class="num">90</td><td class="">94%</td></tr>
+        
+        <tr><th>5</th><td class="">その他</td><td class="num">5</td><td class="num">50</td><td class="">100%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>上位2つ（キズ・寸法不良）で不良の8割以上を占める</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>原因の分類は事前に決め、入力規則のリストで選ばせる</li><li>「その他」が多すぎるときは分類を見直す</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-pareto"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="shipping">
+      <h2><span class="lesson-no">8</span>出荷・配送の管理</h2>
+      <p>出荷予定表は「出荷日・受注番号・届け先・品番・数量・重量・配送業者・状態」を1行1件で記録します。毎朝、フィルターで今日の出荷分だけを表示して作業指示に使います。</p><p>届け先別・配送業者別の件数や重量の合計は SUMIFS・COUNTIFS で集計できます。トラックの手配に使う地域別の合計重量なども、同じ方法で出せます。</p><p>出荷日が土日に当たらないかは WEEKDAY 関数で確認できます。=WEEKDAY(A2, 2) は月曜を1、日曜を7として返すので、6以上なら週末です。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(E:E,C:C,&#34;関東&#34;,A:A,TODAY())</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">出荷日</td><td class="th">受注番号</td><td class="th">地域</td><td class="th">届け先</td><td class="th">重量kg</td><td class="th">本日の関東</td></tr>
+        
+        <tr><th>2</th><td class="">12/18</td><td class="">S-1201</td><td class="hl">関東</td><td class="">A商事</td><td class="num">120</td><td class="num active">200</td></tr>
+        
+        <tr><th>3</th><td class="">12/18</td><td class="">S-1202</td><td class="">関西</td><td class="">B工業</td><td class="num">300</td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">12/18</td><td class="">S-1203</td><td class="hl">関東</td><td class="">D電機</td><td class="num">80</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>今日の出荷のうち、関東向けの重量合計を SUMIFS で求める</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>受注番号で受注一覧と結び付けておくと、問い合わせにすぐ答えられる</li><li>出荷済みの行は削除せず「状態」で管理し、実績として残す</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-shipping"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="supplier">
+      <h2><span class="lesson-no">9</span>仕入先の見積比較</h2>
+      <p>同じ品目を複数の仕入先から見積もってもらったら、仕入先を列、品目を行にした比較表にまとめます。最安値は =MIN(B2:D2) で求めます。</p><p>最安値の仕入先名を取り出すには、=INDEX($B$1:$D$1, MATCH(MIN(B2:D2), B2:D2, 0)) とします。MATCH で最安値が何列目かを調べ、INDEX で見出し行からその列の名前を取り出します。</p><p>価格だけでなく、納期・最小発注数・品質の実績も並べて比べます。条件付き書式の「上位/下位ルール」で各行の最安値に色を付けると見やすくなります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=INDEX($B$1:$D$1,MATCH(MIN(B2:D2),B2:D2,0))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">品目</td><td class="th">丸山製作所</td><td class="th">東和商会</td><td class="th">北辰工業</td><td class="th">最安</td></tr>
+        
+        <tr><th>2</th><td class="">ボルトM6</td><td class="num">12</td><td class="num hl">10</td><td class="num">11</td><td class="active">東和商会</td></tr>
+        
+        <tr><th>3</th><td class="">ナットM6</td><td class="num hl">8</td><td class="num">9</td><td class="num">9</td><td class="">丸山製作所</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>各行の最安値の列を MATCH で探し、INDEX で見出しの仕入先名を取り出す</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>単価が同じ仕入先が複数あると、MATCH は左側の最初の1つを返す</li><li>見積の有効期限も列に入れ、期限切れの見積で発注しないようにする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-supplier"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="lot">
+      <h2><span class="lesson-no">10</span>ロット・使用期限の管理（先入れ先出し）</h2>
+      <p>使用期限や品質保証期間がある材料・製品は、ロット番号ごとに「入荷日・期限・数量」を記録します。古いものから先に使う・出荷する「先入れ先出し」が基本です。</p><p>期限が近い順に並べ替える、または SORT 関数で =SORT(A2:D50, 3, 1) のように期限の列で並べた一覧を作ると、次に使うロットがすぐ分かります。</p><p>期限まで30日以内のロットに色を付けるには、条件付き書式で =$C2-TODAY()&lt;=30 のような数式のルールを設定します。期限切れは別の色にします。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name"></span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">ロット</td><td class="th">入荷日</td><td class="th">期限</td><td class="th">数量</td></tr>
+        
+        <tr><th>2</th><td class="">L-1101</td><td class="">11/01</td><td class="">2027/5/1</td><td class="num">200</td></tr>
+        
+        <tr><th>3</th><td class="hl">L-1015</td><td class="hl">10/15</td><td class="hl">2027/1/10</td><td class="num hl">80</td></tr>
+        
+        <tr><th>4</th><td class="">L-1203</td><td class="">12/03</td><td class="">2027/6/3</td><td class="num">300</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>今日が12/18の例。期限まで30日以内のロット（L-1015）を色で示し、先に使う</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ロット番号は入荷のたびに一意の番号を付ける</li><li>期限切れの在庫は数量を残したまま「使用不可」の状態にし、勝手に使われないようにする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-lot"> このレッスンを学習済みにする
       </label>
     </article>
     

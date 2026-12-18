@@ -52,8 +52,22 @@
       
       <li><a href="#customers">Customer &amp; deal list</a></li>
       
+      <li><a href="#target">Target achievement and year-over-year</a></li>
+      
+      <li><a href="#ranking">Rankings by rep and product</a></li>
+      
+      <li><a href="#abc">ABC analysis (finding best sellers)</a></li>
+      
+      <li><a href="#invoice">Invoices and expected payments</a></li>
+      
+      <li><a href="#dashboard">Sales dashboard</a></li>
+      
+      <li><a href="#commission">Calculating sales commissions</a></li>
+      
+      <li><a href="#pipeline">Weighted sales pipeline</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -191,6 +205,288 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-sales-customers"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="target">
+      <h2><span class="lesson-no">4</span>Target achievement and year-over-year</h2>
+      <p>Sales figures are often judged on two things: against the target and against last year. Achievement is =actual/target and year-over-year is =this year/last year, both shown as percentages.</p><p>Year-over-year above 100% means growth and below 100% means decline. To show the rate of change, use =this year/last year−1 (e.g. 95% year-over-year is a 5% decrease).</p><p>A target or last-year figure of 0 or blank gives an error, so wrap it as =IFERROR(actual/target, &#34;-&#34;).</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Rep</td><td class="th">Target</td><td class="th">Actual</td><td class="th">Achieved</td><td class="th">Last year</td><td class="th">YoY</td></tr>
+        
+        <tr><th>2</th><td class="">Tanaka</td><td class="num">5,000,000</td><td class="num">5,600,000</td><td class="hl active">112%</td><td class="num">5,200,000</td><td class="">108%</td></tr>
+        
+        <tr><th>3</th><td class="">Yamamoto</td><td class="num">4,000,000</td><td class="num">3,400,000</td><td class="">85%</td><td class="num">3,800,000</td><td class="">89%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Achievement = actual ÷ target; YoY = this year&#39;s actual ÷ last year&#39;s actual</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Showing both lets you say things like &#34;below target, but still up on last year&#34;</li><li>Look at year-to-date totals as well as monthly figures</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-target"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="ranking">
+      <h2><span class="lesson-no">5</span>Rankings by rep and product</h2>
+      <p>Use RANK.EQ to rank values. =RANK.EQ(C2, $C$2:$C$10, 0) ranks from largest (set the third argument to 1 to rank from smallest).</p><p>To build a ranking without sorting the original table, SORTBY in Microsoft 365 is handy: =SORTBY(A2:A10, C2:C10, -1) lists reps by sales from highest.</p><p>For just the top three, use LARGE (=LARGE(C2:C10, 1) is the largest value) or combine with TAKE.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=RANK.EQ(C2,$C$2:$C$5,0)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Rep</td><td class="th">Deals</td><td class="th">Sales</td><td class="th">Rank</td></tr>
+        
+        <tr><th>2</th><td class="">Tanaka</td><td class="num">12</td><td class="num sel">5,600,000</td><td class="num active">1</td></tr>
+        
+        <tr><th>3</th><td class="">Yamamoto</td><td class="num">9</td><td class="num sel">3,400,000</td><td class="num">3</td></tr>
+        
+        <tr><th>4</th><td class="">Sasaki</td><td class="num">15</td><td class="num sel">4,100,000</td><td class="num">2</td></tr>
+        
+        <tr><th>5</th><td class="">Kobayashi</td><td class="num">6</td><td class="num sel">2,900,000</td><td class="num">4</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>With an absolute range, the rank stays within the same range when copied down</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Ties get the same rank and the next rank is skipped (two 1sts are followed by 3rd)</li><li>State in the heading what the ranking is based on: deals, sales, achievement, etc.</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-ranking"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="abc">
+      <h2><span class="lesson-no">6</span>ABC analysis (finding best sellers)</h2>
+      <p>ABC analysis sorts products or customers by sales from highest and splits them into groups A, B and C by cumulative share. A common rule is A up to about 70% of cumulative sales, B up to about 90%, and C for the rest (thresholds vary by company).</p><p>The steps: sort by sales descending → share (=sales/total) → cumulative share (=previous cumulative + this share) → assign the rank with IF or IFS.</p><p>Use it to set priorities, such as keeping more stock of A items so they never run out and reviewing whether to keep C items. As a chart it becomes a Pareto chart.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=E2+D3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Product</td><td class="th">Sales</td><td class="th"></td><td class="th">Share</td><td class="th">Cumul.</td><td class="th">Rank</td></tr>
+        
+        <tr><th>2</th><td class="">Item A</td><td class="num">5000</td><td class=""></td><td class="">50%</td><td class="">50%</td><td class="">A</td></tr>
+        
+        <tr><th>3</th><td class="">Item B</td><td class="num">2500</td><td class=""></td><td class="">25%</td><td class="hl active">75%</td><td class="">B</td></tr>
+        
+        <tr><th>4</th><td class="">Item C</td><td class="num">1500</td><td class=""></td><td class="">15%</td><td class="">90%</td><td class="">B</td></tr>
+        
+        <tr><th>5</th><td class="">Item D</td><td class="num">1000</td><td class=""></td><td class="">10%</td><td class="">100%</td><td class="">C</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Sort by sales and split into A/B/C by cumulative share (here at 70% and 90%)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Sort first, then calculate the running total. In the wrong order the result means nothing</li><li>A small number of top items often make up most of sales (the Pareto principle)</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-abc"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="invoice">
+      <h2><span class="lesson-no">7</span>Invoices and expected payments</h2>
+      <p>Build invoices as a template like quotes, with formulas for line amounts, subtotal, tax and total. Under Japan&#39;s qualified invoice system, invoices must show items such as the registration number and the totals and tax for each rate.</p><p>For terms like &#34;close at month-end, pay at the end of next month&#34;, use EOMONTH: =EOMONTH(invoice date, 1) gives the last day of the next month (0 gives the end of the same month).</p><p>Keep an invoice list with invoice date, customer, amount, due date and paid date, and color rows past due with no paid date using conditional formatting so missed payments stand out.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=EOMONTH(A2,1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Invoiced</td><td class="th">Customer</td><td class="th">Amount</td><td class="th">Due</td><td class="th">Paid</td></tr>
+        
+        <tr><th>2</th><td class="">2026/11/30</td><td class="">A Trading</td><td class="num">330,000</td><td class="hl active">2026/12/31</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">2026/10/31</td><td class="">B Industries</td><td class="num">110,000</td><td class="">2026/11/30</td><td class="">2026/11/30</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>For &#34;pay by end of next month&#34; terms, the due date is =EOMONTH(invoice date,1)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Number invoices sequentially so numbers never repeat</li><li>If EOMONTH shows a plain number, change the format to Date</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-invoice"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="dashboard">
+      <h2><span class="lesson-no">8</span>Sales dashboard</h2>
+      <p>A dashboard puts key numbers and charts, such as sales, achievement and year-over-year, on one sheet so the situation can be shared at a glance in meetings.</p><p>Turn the source data into a table, build PivotTables and PivotCharts, then add Insert &gt; Slicer for reps or regions and a Timeline for periods. Connecting one slicer to several PivotTables filters them all at once.</p><p>Choose charts by purpose: lines for trends, bars for comparisons, pies or 100% stacked bars for shares. Don&#39;t cram in numbers; show only the measures people use to make decisions.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Turn the data into a table (Ctrl+T)</span></li><li><span class="step-no">2</span><span class="step-text">Summarize by rep and month in a PivotTable</span></li><li><span class="step-no">3</span><span class="step-text">Create a PivotChart</span></li><li><span class="step-no">4</span><span class="step-text">Add slicers and a timeline</span></li><li><span class="step-no">5</span><span class="step-text">After adding data, Refresh All</span></li>
+  </ol>
+  
+  <figcaption>Building table → pivot → chart → slicer means one Refresh brings everything up to date</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>PivotTables don&#39;t refresh on their own. Remember Data &gt; Refresh All (Ctrl+Alt+F5)</li><li>Give colors a fixed meaning (e.g. red for below target)</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl+Alt+F5</kbd></td><td>Refresh All</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-dashboard"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="commission">
+      <h2><span class="lesson-no">9</span>Calculating sales commissions</h2>
+      <p>When the commission rate depends on sales, make a rate table (&#34;from X yen, Y%&#34;) and look up the rate with an approximate match.</p><p>With XLOOKUP, use =XLOOKUP(sales, table lower limits, table rates, , -1); match mode -1 means exact match or the next smaller value. With VLOOKUP, use =VLOOKUP(sales, table, 2, TRUE) and keep the table sorted by lower limit ascending.</p><p>The payout is =sales*rate, rounded according to company rules (e.g. ROUNDDOWN to whole yen).</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=XLOOKUP(B2,$E$2:$E$4,$F$2:$F$4,,-1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Rep</td><td class="th">Sales</td><td class="th">Rate</td><td class="th"></td><td class="th">From</td><td class="th">Rate</td></tr>
+        
+        <tr><th>2</th><td class="">Tanaka</td><td class="num">5,600,000</td><td class="active">3%</td><td class=""></td><td class="num">0</td><td class="">1%</td></tr>
+        
+        <tr><th>3</th><td class="">Yamamoto</td><td class="num">3,400,000</td><td class="">3%</td><td class=""></td><td class="num hl">3,000,000</td><td class="hl">3%</td></tr>
+        
+        <tr><th>4</th><td class="">Kobayashi</td><td class="num">2,900,000</td><td class="">1%</td><td class=""></td><td class="num">6,000,000</td><td class="">5%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Sales of 5.6 million fall in the &#34;3 to 6 million&#34; band, so 3%</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>For approximate match, sort the lower limits ascending and start the first row at 0</li><li>Keep the rate table in one place so only the table needs changing when rates change</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-commission"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="pipeline">
+      <h2><span class="lesson-no">10</span>Weighted sales pipeline</h2>
+      <p>Simply adding up expected values in a deal list overstates sales because it includes deals you won&#39;t win. Turn the likelihood into a number and total value × likelihood to get a weighted forecast.</p><p>Set, for example, A = 80%, B = 50%, C = 20%, convert with XLOOKUP, and total everything at once with =SUMPRODUCT(value range, likelihood range).</p><p>Add an expected close date column and SUMIFS can also give &#34;this month&#34; and &#34;next month&#34; forecasts.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:B4,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Deal</td><td class="th">Value</td><td class="th">Likely</td><td class="th">Weighted</td></tr>
+        
+        <tr><th>2</th><td class="">Copier upgrade</td><td class="num">1,200,000</td><td class="">80%</td><td class="num">960,000</td></tr>
+        
+        <tr><th>3</th><td class="">Support contract</td><td class="num">360,000</td><td class="">50%</td><td class="num">180,000</td></tr>
+        
+        <tr><th>4</th><td class="">PC refresh</td><td class="num">2,500,000</td><td class="">20%</td><td class="num">500,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class=""></td><td class="">Total</td><td class="num hl active">1,640,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The values add up to 4.06 million, but weighted by likelihood they are 1.64 million</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Agree as a team on what likelihood each stage means</li><li>A weighted total is a forecast, not promised sales</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-pipeline"> Mark this lesson as completed
       </label>
     </article>
     
