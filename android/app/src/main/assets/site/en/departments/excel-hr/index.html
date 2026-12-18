@@ -52,8 +52,22 @@
       
       <li><a href="#recruiting">Tracking recruiting progress</a></li>
       
+      <li><a href="#overtime">Totaling overtime and checking limits</a></li>
+      
+      <li><a href="#leave">Managing paid annual leave</a></li>
+      
+      <li><a href="#composition">Headcount by department and age mix</a></li>
+      
+      <li><a href="#attrition">Turnover and retention rates</a></li>
+      
+      <li><a href="#payroll-check">Month-on-month payroll checks</a></li>
+      
+      <li><a href="#training">Tracking training completion</a></li>
+      
+      <li><a href="#evaluation">Totaling performance evaluations</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -182,6 +196,293 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-hr-recruiting"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="overtime">
+      <h2><span class="lesson-no">4</span>Totaling overtime and checking limits</h2>
+      <p>Total overtime per employee per month from attendance data with SUMIFS. Keep it as time with the [h]:mm format, or multiply by 24 to work in hours.</p><p>Under Japan&#39;s Labor Standards Act, even with an Article 36 agreement, overtime is in principle capped at 45 hours a month and 360 hours a year (separate caps apply under special clauses).</p><p>To spot people approaching the cap early, set conditional formatting such as yellow above 40 hours and red above 45 hours a month.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D3</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(Attendance!F:F,Attendance!A:A,A3,Attendance!B:B,D$1)*24</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">ID</td><td class="th">Name</td><td class="th">Oct</td><td class="th">Nov</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="">Ken Aoki</td><td class="num">22.5</td><td class="num">31.0</td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="">Aya Inoue</td><td class="num">38.0</td><td class="num hl active">43.5</td></tr>
+        
+        <tr><th>4</th><td class="">E003</td><td class="">Makoto Okada</td><td class="num">12.0</td><td class="num">15.5</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Inoue, over 40 hours in November, is highlighted so work can be adjusted before the 45-hour cap</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Follow your company&#39;s Article 36 agreement and labor team on how the limits apply</li><li>Total during the month too, so you don&#39;t only notice at month-end</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-overtime"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="leave">
+      <h2><span class="lesson-no">5</span>Managing paid annual leave</h2>
+      <p>A leave sheet lists employee, grant date, days granted, days taken and days remaining; remaining is =granted−taken (plus any carry-over). Counting taken days from a list of leave dates with COUNTIFS reduces typing errors.</p><p>Under Japan&#39;s Labor Standards Act, employers must ensure that employees granted 10 or more days of paid leave a year take at least 5 of them within a year of the grant date.</p><p>Color employees who are still below 5 days after a set time so you know when to encourage them to take leave.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTIFS(LeaveLog!A:A,A2,LeaveLog!B:B,&#34;&gt;=&#34;&amp;B2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Name</td><td class="th">Granted</td><td class="th">Days</td><td class="th">Expires</td><td class="th">Taken</td><td class="th">Left</td></tr>
+        
+        <tr><th>2</th><td class="">Ken Aoki</td><td class="">2026/4/1</td><td class="num">20</td><td class="">2027/3/31</td><td class="num active">9</td><td class="num">11</td></tr>
+        
+        <tr><th>3</th><td class="hl">Aya Inoue</td><td class="hl">2026/4/1</td><td class="num hl">15</td><td class="hl">2027/3/31</td><td class="num hl">2</td><td class="num hl">13</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Counts days taken since the grant date. Inoue, still under 5 days, is highlighted</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If half days are allowed, record them as 0.5</li><li>Employers must keep a leave register. Check its format and retention period with your labor team</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-leave"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="composition">
+      <h2><span class="lesson-no">6</span>Headcount by department and age mix</h2>
+      <p>Count staff by department and employment type from the employee list with COUNTIFS. Age is =DATEDIF(birth date, reference date, &#34;Y&#34;), and age bands can be counted with ranges such as =COUNTIFS(age, &#34;&gt;=30&#34;, age, &#34;&lt;40&#34;).</p><p>A department × age band cross-tab can be built with a PivotTable: right-click the age field, choose Group, and set start 20 and interval 10.</p><p>Showing the age mix by gender as back-to-back horizontal bars (a population pyramid) helps when planning hiring and development.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTIFS(Staff!$F:$F,&#34;&gt;=&#34;&amp;A2,Staff!$F:$F,&#34;&lt;&#34;&amp;A2+10,Staff!$C:$C,C$1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Band</td><td class="th"></td><td class="th">Sales</td><td class="th">HR</td><td class="th">Accounting</td></tr>
+        
+        <tr><th>2</th><td class="num">20</td><td class="">20s</td><td class="num hl active">8</td><td class="num">2</td><td class="num">3</td></tr>
+        
+        <tr><th>3</th><td class="num">30</td><td class="">30s</td><td class="num">12</td><td class="num">3</td><td class="num">4</td></tr>
+        
+        <tr><th>4</th><td class="num">40</td><td class="">40s</td><td class="num">9</td><td class="num">2</td><td class="num">5</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>COUNTIFS uses the band&#39;s lower limit in column A. Joining the operator and value with &amp; is the key</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Calculate ages on a common reference date (e.g. April 1) and state that date on the table</li><li>Be careful sharing counts so small that individuals could be identified</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-composition"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="attrition">
+      <h2><span class="lesson-no">7</span>Turnover and retention rates</h2>
+      <p>The turnover rate is the share of people who left during a period. A common formula is =leavers in the period / headcount at the start (some companies use average headcount instead, so use one definition consistently).</p><p>Retention can be =1−turnover, or the share of hires still employed after a set time (e.g. graduates still with the company three years later).</p><p>Calculating turnover by department and hire year and charting the trend shows where and when leaving is increasing, which can lead to check-ins or changes in assignments.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Dept</td><td class="th">Start HC</td><td class="th">Leavers</td><td class="th">Turnover</td></tr>
+        
+        <tr><th>2</th><td class="">Sales</td><td class="num">50</td><td class="num">6</td><td class="active">12%</td></tr>
+        
+        <tr><th>3</th><td class="">HR</td><td class="num">10</td><td class="num">0</td><td class="hl">0%</td></tr>
+        
+        <tr><th>4</th><td class="">Company</td><td class="num">100</td><td class="num">8</td><td class="">8%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Turnover = leavers in the period ÷ headcount at the start (agree the definition internally)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Also decide whether retirements and transfers count</li><li>In small departments one leaver moves the rate a lot. Read it together with headcount</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-attrition"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="payroll-check">
+      <h2><span class="lesson-no">8</span>Month-on-month payroll checks</h2>
+      <p>Before payroll is paid, check whether anyone&#39;s pay changed a lot from last month. Bring last month&#39;s figures alongside with XLOOKUP on the employee ID, and calculate the difference (=this month−last month) and rate (=this month/last month−1).</p><p>Flag people whose change exceeds, say, ±20% with =IF(ABS(rate)&gt;0.2, &#34;Check&#34;, &#34;&#34;) to catch overtime spikes, missing allowances or typing mistakes.</p><p>People who weren&#39;t there last month (joiners) or this month (leavers) aren&#39;t found by XLOOKUP, so give the fourth argument a value such as &#34;New&#34; to tell them apart.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(ABS(D3)&gt;0.2,&#34;Check&#34;,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">ID</td><td class="th">Last month</td><td class="th">This month</td><td class="th">Change</td><td class="th">Flag</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="num">310,000</td><td class="num">318,000</td><td class="">3%</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="num">280,000</td><td class="num">352,000</td><td class="">26%</td><td class="hl active">Check</td></tr>
+        
+        <tr><th>4</th><td class="">E004</td><td class="">New</td><td class="num">240,000</td><td class=""></td><td class="">Joiner</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>A 26% rise is flagged. Confirm the reason (overtime, allowances) before paying</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>ABS gives the absolute value, so increases and decreases are judged by the same threshold</li><li>Payroll data is highly confidential. Limit where even working files are saved and shared</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-payroll-check"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="training">
+      <h2><span class="lesson-no">9</span>Tracking training completion</h2>
+      <p>A matrix with employees down the side and courses across the top makes training status easy to see. Enter the completion date in each finished cell and leave the rest blank.</p><p>Count people who haven&#39;t completed a course with =COUNTBLANK(range), and courses completed per person with =COUNTA(range). Coloring blank cells for mandatory courses shows who still needs them.</p><p>For courses that must be renewed (e.g. annual security training), =EDATE(completion date, 12) gives the next due date.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B5</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTBLANK(B2:B4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Name</td><td class="th">Security</td><td class="th">Anti-harassment</td><td class="th">Excel basics</td></tr>
+        
+        <tr><th>2</th><td class="">Ken Aoki</td><td class="">4/10</td><td class="">5/22</td><td class="">6/3</td></tr>
+        
+        <tr><th>3</th><td class="">Aya Inoue</td><td class="">4/10</td><td class="hl"></td><td class="">6/3</td></tr>
+        
+        <tr><th>4</th><td class="">Makoto Okada</td><td class="hl"></td><td class="">5/22</td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">Not done</td><td class="num active">1</td><td class="num">1</td><td class="num">1</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Blank cells for mandatory courses are colored, and COUNTBLANK counts who hasn&#39;t completed each course</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Courses keep being added, so make it a table so the ranges grow automatically</li><li>Training records can back up evaluations and qualification requirements, so keep them accurate</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-training"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="evaluation">
+      <h2><span class="lesson-no">10</span>Totaling performance evaluations</h2>
+      <p>When each evaluation item has a score and a weight, the overall score is =SUMPRODUCT(score range, weight range). Also check that the weights add up to 100%.</p><p>To turn the overall score into grades such as S, A, B and C, make a threshold table and use XLOOKUP with approximate match (match mode -1) or IFS.</p><p>Count people per grade with COUNTIF and compare the distribution by department to notice lenient or strict evaluators.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:D2,$B$4:$D$4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Name</td><td class="th">Results</td><td class="th">Skills</td><td class="th">Attitude</td><td class="th">Overall</td></tr>
+        
+        <tr><th>2</th><td class="">Ken Aoki</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num active">3.9</td></tr>
+        
+        <tr><th>3</th><td class="">Aya Inoue</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3.5</td></tr>
+        
+        <tr><th>4</th><td class="">Weight</td><td class="hl">50%</td><td class="hl">30%</td><td class="hl">20%</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Overall = sum of each score × weight. Aoki: 4×0.5 + 3×0.3 + 5×0.2 = 3.9</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Make the weight row absolute before copying down</li><li>Keep evaluation data visible only to the employee and evaluators</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-evaluation"> Mark this lesson as completed
       </label>
     </article>
     

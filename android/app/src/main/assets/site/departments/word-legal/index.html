@@ -54,8 +54,20 @@
       
       <li><a href="#redline">赤入れ（変更履歴）の管理</a></li>
       
+      <li><a href="#nda">秘密保持契約（NDA）のひな形</a></li>
+      
+      <li><a href="#versions">契約書の版管理</a></li>
+      
+      <li><a href="#combine">複数人の修正を1つにまとめる（組み込み）</a></li>
+      
+      <li><a href="#lock">変更履歴のロックと編集の制限</a></li>
+      
+      <li><a href="#clauses">定型条項の登録（クイックパーツ）</a></li>
+      
+      <li><a href="#legal-terms">契約書でよく使う法令用語</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-word-legal" data-total="4"></p>
+    <p class="progress-text" data-level-progress="dept-word-legal" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -235,6 +247,195 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-word-legal-redline"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="nda">
+      <h2><span class="lesson-no">5</span>秘密保持契約（NDA）のひな形</h2>
+      <p>秘密保持契約（NDA）のように、相手ごとに当事者名・日付・目的だけが変わる契約は、ひな形（テンプレート）を作っておくと効率的です。変わる部分は、入力欄が分かるようにしておきます。</p><p>［開発］タブの「テキスト コンテンツ コントロール」や「日付選択コンテンツ コントロール」を使うと、「ここをクリックして相手方の名称を入力」のような入力欄を作れます。同じ値を複数箇所に表示したいときは、文書のプロパティやクイックパーツのフィールドを使う方法もあります。</p><p>ひな形は「Word テンプレート（*.dotx）」で保存し、法務部が管理する場所に置きます。条項を変えたら版と日付を更新し、古いひな形が使われないようにします。</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-center pl-bold pl-lg" style="">
+      <span class="pl-text">秘密保持契約書</span>
+    </div>
+    
+    <div class="pl pl-left" style="text-indent:1em;">
+      <span class="pl-text">［相手方の名称］（以下「甲」という）と当社（以下「乙」という）は、［目的］のために開示する秘密情報の取扱いについて、次のとおり契約を締結する。</span><span class="pl-note">入力欄</span>
+    </div>
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">第1条（秘密情報）</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:1em;">
+      <span class="pl-text">本契約において秘密情報とは、……をいう。</span>
+    </div>
+    
+    <div class="pl pl-right" style="">
+      <span class="pl-text">締結日：［日付を選択］</span><span class="pl-note">日付選択</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>変わる部分だけをコンテンツコントロールの入力欄にしたひな形</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>［開発］タブは［ファイル］→［オプション］→［リボンのユーザー設定］で表示する</li><li>ひな形の条項を相手先ごとに直した場合は、変更履歴を残して法務で確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-nda"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="versions">
+      <h2><span class="lesson-no">6</span>契約書の版管理</h2>
+      <p>契約交渉では、自社案・相手方の修正案・再修正案と、版がいくつもできます。ファイル名に「日付・版・誰の案か」を入れるルールを決めると、取り違えを防げます（例：業務委託契約書_A社_20261218_v3_当社修正.docx）。</p><p>OneDrive や SharePoint に保存していれば、［ファイル］→［情報］→「バージョン履歴」で過去の状態を開いたり復元したりできます。ただし相手方とやりとりした版は、届いたファイルをそのまま保管しておきます。</p><p>最終版が決まったら、PDF にして締結用の版を固定します。締結後の契約書は、契約管理の台帳（契約日・相手方・期間・更新条件など）に登録します。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">自社案 v1 を送付</span></li><li><span class="step-no">2</span><span class="step-text">相手方の修正 v2 を受領（そのまま保管）</span></li><li><span class="step-no">3</span><span class="step-text">変更履歴で再修正 v3 を作成</span></li><li><span class="step-no">4</span><span class="step-text">合意後、変更をすべて承諾して最終版</span></li><li><span class="step-no">5</span><span class="step-text">PDF にして締結・台帳に登録</span></li>
+  </ol>
+  
+  <figcaption>版ごとにファイルを残し、どの版で何が変わったかを追えるようにする</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「最終」「最新」のような言葉はファイル名に使わない（後でもっと新しい版ができるため）</li><li>契約の更新期限は台帳で管理し、自動更新の契約も見落とさない</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-versions"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="combine">
+      <h2><span class="lesson-no">7</span>複数人の修正を1つにまとめる（組み込み）</h2>
+      <p>同じ原稿を営業部・経理部・法務部など複数の人に別々に修正してもらうと、修正版のファイルがいくつもできます。［校閲］→［比較］→「組み込み」を使うと、元の文書と修正版を合わせて、1つの文書に変更履歴としてまとめられます。</p><p>組み込みを繰り返すと、全員の修正が1つの文書に集まり、それぞれの変更に誰が直したかが表示されます。重なる修正は、内容を見て承諾・元に戻すを判断します。</p><p>そもそも同時に何人もが直す場合は、OneDrive や SharePoint で共有して共同編集するほうが、ファイルが分かれずに済みます。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">［校閲］→［比較］→［組み込み］</span></li><li><span class="step-no">2</span><span class="step-text">「元の文書」に原本を指定</span></li><li><span class="step-no">3</span><span class="step-text">「変更された文書」に修正版を指定</span></li><li><span class="step-no">4</span><span class="step-text">まとめた結果を確認</span></li><li><span class="step-no">5</span><span class="step-text">他の修正版も同じ手順で組み込む</span></li>
+  </ol>
+  
+  <figcaption>組み込みを使うと、複数の修正版を変更履歴付きの1つの文書にまとめられる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「比較」は2つの文書の違いを見る機能、「組み込み」は複数の人の修正をまとめる機能</li><li>組み込む前に、各修正版で変更履歴が記録されているかを確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-combine"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="lock">
+      <h2><span class="lesson-no">8</span>変更履歴のロックと編集の制限</h2>
+      <p>社内外に修正を依頼するとき、相手が変更履歴の記録をオフにして直してしまうと、どこが変わったか分からなくなります。［校閲］→［変更履歴の記録］の▼→「変更履歴のロック」でパスワードを設定すると、ほかの人は記録をオフにできなくなります。</p><p>［校閲］→［編集の制限］では、「変更履歴」を選んで保護を開始すると、すべての編集が変更履歴として記録されます。「コメント」を選べばコメントだけを許可できます。</p><p>設定したパスワードは文書の保護や暗号化とは別のものです。パスワードを忘れると解除に困るので、管理方法を決めておきます。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">［校閲］→［変更履歴の記録］の▼</span></li><li><span class="step-no">2</span><span class="step-text">「変更履歴のロック」を選ぶ</span></li><li><span class="step-no">3</span><span class="step-text">パスワードを設定</span></li><li><span class="step-no">4</span><span class="step-text">相手に送付（記録をオフにできない）</span></li><li><span class="step-no">5</span><span class="step-text">戻ってきたら確認して承諾・元に戻す</span></li>
+  </ol>
+  
+  <figcaption>変更履歴のロックで、修正が必ず記録されるようにして送る</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「最終版にする」は誰でも解除できる。修正を確実に記録させたいなら変更履歴のロックや編集の制限を使う</li><li>ロックしても、変更を承諾・元に戻すには解除が必要</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-lock"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="clauses">
+      <h2><span class="lesson-no">9</span>定型条項の登録（クイックパーツ）</h2>
+      <p>反社会的勢力の排除、損害賠償、合意管轄など、多くの契約書で同じ文言を使う条項は、クイックパーツ（定型句）に登録しておくと、正しい文言をすぐに挿入できます。</p><p>登録したい条項を選択し、［挿入］→［クイックパーツ］→「選択範囲をクイック パーツ ギャラリーに保存」で名前を付けて保存します。分類（カテゴリ）を作ると、条項の種類ごとに整理できます。</p><p>条項の文言を改訂したら、登録内容も上書きして更新します。古い文言のまま使われないよう、条項ライブラリの管理者を決めておきます。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">登録したい条項を選択</span></li><li><span class="step-no">2</span><span class="step-text">［挿入］→［クイックパーツ］</span></li><li><span class="step-no">3</span><span class="step-text">「選択範囲をクイック パーツ ギャラリーに保存」</span></li><li><span class="step-no">4</span><span class="step-text">名前・分類を付けて保存</span></li><li><span class="step-no">5</span><span class="step-text">使うときは一覧から選んで挿入</span></li>
+  </ol>
+  
+  <figcaption>よく使う条項をクイックパーツに登録し、正しい文言を素早く入れる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>名前を入力して F3 キーを押しても挿入できる</li><li>登録先を共有のテンプレートにすると、部内で同じ条項を使える</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F3</kbd></td><td>入力した名前の定型句を挿入</td></tr>
+          
+          <tr><td><kbd>Alt+F3</kbd></td><td>選択範囲を定型句として登録</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-clauses"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="legal-terms">
+      <h2><span class="lesson-no">10</span>契約書でよく使う法令用語</h2>
+      <p>契約書や規程では、つなぎの言葉の使い分けに決まりがあります。「及び」と「並びに」はどちらも「と（AND）」の意味で、単純に並べるときは「及び」、大きな区切りと小さな区切りがあるときは大きいほうに「並びに」を使います（例：A及びB並びにC）。</p><p>「又は」と「若しくは」はどちらも「か（OR）」の意味で、単純に並べるときは「又は」、区切りが2段階あるときは小さいほうに「若しくは」を使います（例：A若しくはB又はC）。</p><p>Wordの置換を使うと、「および」「又は」などのひらがな・漢字の表記ゆれを一括でそろえられます。ただし意味の区切りを変えないよう、1件ずつ確認しながら置換します。</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-left" style="">
+      <span class="pl-text">甲及び乙並びに丙は、……</span><span class="pl-note">大きな区切り＝並びに</span>
+    </div>
+    
+    <div class="pl pl-left" style="">
+      <span class="pl-text">書面若しくは電子メール又は口頭により、……</span><span class="pl-note">小さな区切り＝若しくは</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>AND は「及び＜並びに」、OR は「若しくは＜又は」（右側が大きな区切り）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>「以上」「以下」はその数を含み、「超える」「未満」は含まない</li><li>「直ちに」「速やかに」「遅滞なく」は急ぐ度合いが違うとされる。社内の用法に合わせる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-legal-terms"> このレッスンを学習済みにする
       </label>
     </article>
     

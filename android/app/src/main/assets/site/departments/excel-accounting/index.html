@@ -54,8 +54,20 @@
       
       <li><a href="#cashflow">資金繰り表</a></li>
       
+      <li><a href="#monthly">月次推移表（科目別×月別）</a></li>
+      
+      <li><a href="#reconcile">預金・入金の照合（消し込み）</a></li>
+      
+      <li><a href="#aging">売掛金の年齢表（回収管理）</a></li>
+      
+      <li><a href="#depreciation">減価償却の試算</a></li>
+      
+      <li><a href="#tax">消費税の計算と税率別の集計</a></li>
+      
+      <li><a href="#check">集計表の検算（縦計・横計のチェック）</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="4"></p>
+    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -242,6 +254,252 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-accounting-cashflow"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="monthly">
+      <h2><span class="lesson-no">5</span>月次推移表（科目別×月別）</h2>
+      <p>月次推移表は、行に勘定科目、列に月を並べて、毎月の金額の動きを見る表です。前月や前年同月と比べて大きく変わった科目を見つけ、原因を確認するのに使います。</p><p>仕訳データから作るときは SUMIFS に複合参照を組み合わせます。例：=SUMIFS($D:$D, $B:$B, $A2, $E:$E, B$1)。科目（A列）は列を、月（1行目）は行を $ で固定すると、1つの数式を表全体にコピーできます。</p><p>前月比は =C2/B2、前月との差は =C2-B2 で求めます。差が大きいセルに条件付き書式で色を付けると、確認すべき箇所がすぐ分かります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS($D:$D,$B:$B,$A2,$E:$E,C$1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">科目</td><td class="th">4月</td><td class="th hl">5月</td><td class="th">6月</td></tr>
+        
+        <tr><th>2</th><td class="hl">旅費交通費</td><td class="num">82,000</td><td class="num active">95,000</td><td class="num">61,000</td></tr>
+        
+        <tr><th>3</th><td class="">消耗品費</td><td class="num">34,000</td><td class="num">28,000</td><td class="num">120,000</td></tr>
+        
+        <tr><th>4</th><td class="">通信費</td><td class="num">45,000</td><td class="num">45,000</td><td class="num">46,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>6月の消耗品費が急に増えている。推移表にすると「いつもと違う」数字に気付ける</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>$A2（列を固定）と C$1（行を固定）の使い分けが、集計表を1つの数式で作るコツ</li><li>急に増減した科目は、仕訳の入力ミスや計上月のずれがないかを確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-monthly"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="reconcile">
+      <h2><span class="lesson-no">6</span>預金・入金の照合（消し込み）</h2>
+      <p>銀行の入出金明細と会計帳簿（または請求一覧）を突き合わせ、一致しているかを確かめる作業を照合、入金と請求を結び付けることを「消し込み」と呼びます。</p><p>日付と金額が一致する行があるかは COUNTIFS で調べられます。例：=IF(COUNTIFS(帳簿!$A:$A, A2, 帳簿!$C:$C, C2)=0, &#34;未照合&#34;, &#34;&#34;)。「未照合」の行だけをフィルターで表示すれば、確認すべき取引がすぐ分かります。</p><p>振込手数料が差し引かれて入金額が請求額より少ないこともあります。金額の差が数百円などの小さい場合は、手数料の可能性も含めて確認します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(COUNTIFS(帳簿!$A:$A,A3,帳簿!$C:$C,C3)=0,&#34;未照合&#34;,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">日付</td><td class="th">摘要</td><td class="th">入金額</td><td class="th">照合</td></tr>
+        
+        <tr><th>2</th><td class="">6/10</td><td class="">フリコミ Aショウジ</td><td class="num">330,000</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">6/12</td><td class="">フリコミ Bコウギョウ</td><td class="num">109,340</td><td class="hl active">未照合</td></tr>
+        
+        <tr><th>4</th><td class="">6/15</td><td class="">フリコミ Cブッサン</td><td class="num">55,000</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>帳簿に同じ日付・金額がない行を「未照合」と表示する。109,340円は請求110,000円から振込手数料660円が引かれていた</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>照合の結果は「済」「未照合」などの列で残し、月末にまとめて確認する</li><li>銀行明細の摘要は半角カナのことが多い。取引先名で照合するときは ASC 関数などで表記をそろえる</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-reconcile"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="aging">
+      <h2><span class="lesson-no">7</span>売掛金の年齢表（回収管理）</h2>
+      <p>売掛金の年齢表は、未回収の請求を「支払期日からどれだけ過ぎているか」で分けた表です。長く未回収のものを早めに見つけ、営業担当と一緒に督促するために使います。</p><p>経過日数は =TODAY()-支払期日 で求めます。区分は IFS で分けられます。例：=IFS(D2&lt;=0, &#34;期日前&#34;, D2&lt;=30, &#34;30日以内&#34;, D2&lt;=60, &#34;31〜60日&#34;, TRUE, &#34;61日以上&#34;)。</p><p>区分ごとの金額は SUMIFS で集計し、取引先別にピボットテーブルでまとめると、回収が遅れがちな取引先が分かります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=IFS(D3&lt;=0,&#34;期日前&#34;,D3&lt;=30,&#34;30日以内&#34;,D3&lt;=60,&#34;31〜60日&#34;,TRUE,&#34;61日以上&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">取引先</td><td class="th">請求額</td><td class="th">支払期日</td><td class="th">経過日数</td><td class="th">区分</td></tr>
+        
+        <tr><th>2</th><td class="">A商事</td><td class="num">330,000</td><td class="">12/31</td><td class="num">-13</td><td class="">期日前</td></tr>
+        
+        <tr><th>3</th><td class="">D電機</td><td class="num">880,000</td><td class="">10/31</td><td class="num">48</td><td class="hl active">31〜60日</td></tr>
+        
+        <tr><th>4</th><td class="">E建設</td><td class="num">154,000</td><td class="">9/30</td><td class="num">79</td><td class="">61日以上</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>今日が12/18の例。経過日数で区分し、長く未回収の請求を目立たせる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>IFS は上から順に判定するので、条件は小さい日数から並べる</li><li>回収の遅れは資金繰りに直結する。年齢表は資金繰り表とあわせて見る</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-aging"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="depreciation">
+      <h2><span class="lesson-no">8</span>減価償却の試算</h2>
+      <p>パソコンや機械など長く使う資産は、買った年に全額を費用にせず、使う年数（耐用年数）に分けて費用にします。これを減価償却と呼びます。</p><p>定額法（毎年同じ額を費用にする方法）は、Excel の SLN 関数で試算できます。=SLN(取得価額, 残存価額, 耐用年数)。例：=SLN(1200000, 0, 5) は 240,000 円です。</p><p>実際の計算方法や耐用年数は、税法や会社の会計方針で決まります（税務では最後に1円を残す備忘価額などのルールもあります）。Excel は固定資産台帳の確認や予算の試算に使い、正式な金額は会計ソフトや担当者と確認します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=SLN(B2,0,C2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">資産</td><td class="th">取得価額</td><td class="th">耐用年数</td><td class="th">年間償却額</td></tr>
+        
+        <tr><th>2</th><td class="">複合機</td><td class="num">1,200,000</td><td class="num">5</td><td class="num hl active">240,000</td></tr>
+        
+        <tr><th>3</th><td class="">ノートPC</td><td class="num">200,000</td><td class="num">4</td><td class="num">50,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>定額法なら毎年同じ額。SLN 関数で年間の償却額を試算する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>耐用年数は資産の種類ごとに法令で定められている。自分で決めない</li><li>固定資産台帳では、取得日・取得価額・償却累計額・帳簿価額の列をそろえておく</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-depreciation"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="tax">
+      <h2><span class="lesson-no">9</span>消費税の計算と税率別の集計</h2>
+      <p>税込金額から消費税額を求めるには、10%なら =税込*10/110、8%（軽減税率）なら =税込*8/108 とします。税抜金額は =税込-消費税額 です。</p><p>日本の消費税は標準税率10%と、飲食料品（酒類・外食を除く）や定期購読の新聞などの軽減税率8%があります。明細に「税率」の列を作り、SUMIFS で税率ごとに合計します。</p><p>端数（1円未満）は ROUNDDOWN などで会社のルールに合わせて処理します。請求書（インボイス）では、税率ごとに合計した金額に対して1回だけ端数処理をします。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(C:C,B:B,E2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">品名</td><td class="th">税率</td><td class="th">税込</td><td class="th"></td><td class="th">税率</td><td class="th">税込合計</td></tr>
+        
+        <tr><th>2</th><td class="">弁当</td><td class="">8%</td><td class="num">1080</td><td class=""></td><td class="hl">8%</td><td class="num active">1620</td></tr>
+        
+        <tr><th>3</th><td class="">コピー用紙</td><td class="">10%</td><td class="num">5500</td><td class=""></td><td class="">10%</td><td class="num">5500</td></tr>
+        
+        <tr><th>4</th><td class="">お茶</td><td class="">8%</td><td class="num">540</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>税率の列を条件に SUMIFS で合計する。8% の合計 1,620円の消費税は 1,620×8/108＝120円</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>税率ごとの合計から税額を計算し、明細1行ずつの税額を足し上げない（インボイスのルール）</li><li>「税込」と「税抜」のどちらで入力した表か、見出しに必ず書く</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-tax"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="check">
+      <h2><span class="lesson-no">10</span>集計表の検算（縦計・横計のチェック）</h2>
+      <p>月次の集計表や予算表では、縦の合計（科目の合計）と横の合計（月の合計）を足した総計が一致するかを確かめます。一致しなければ、合計範囲の指定漏れや数式の上書きが疑われます。</p><p>チェック用のセルに =IF(ROUND(縦計の総計-横計の総計, 0)=0, &#34;OK&#34;, &#34;要確認&#34;) のような式を入れておくと、表を直すたびに自動で確認できます。ROUND は小数の誤差で一致しないのを防ぐためです。</p><p>数式を値で上書きしてしまう事故を防ぐには、数式のセルに色を付けるか、［ホーム］→［検索と選択］→［数式］で数式のセルを一括選択して確認します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D5</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(ROUND(SUM(D2:D3)-SUM(B4:C4),0)=0,&#34;OK&#34;,&#34;要確認&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">科目</td><td class="th">4月</td><td class="th">5月</td><td class="th">合計</td></tr>
+        
+        <tr><th>2</th><td class="">旅費</td><td class="num">82,000</td><td class="num">95,000</td><td class="num">177,000</td></tr>
+        
+        <tr><th>3</th><td class="">通信費</td><td class="num">45,000</td><td class="num">45,000</td><td class="num">90,000</td></tr>
+        
+        <tr><th>4</th><td class="">合計</td><td class="num">127,000</td><td class="num">140,000</td><td class="num">267,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class=""></td><td class="">検算</td><td class="hl active">OK</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>縦の合計（D列）と横の合計（4行目）の総計が一致すれば OK と表示する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>他の人が作った表を引き継いだら、まず検算の式を入れてから使う</li><li>Ctrl+Shift+@（英語キーボードは Ctrl+`）で数式を表示すると、値で上書きされたセルを見つけやすい</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-check"> このレッスンを学習済みにする
       </label>
     </article>
     

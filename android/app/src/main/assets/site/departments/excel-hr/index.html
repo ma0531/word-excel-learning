@@ -52,8 +52,22 @@
       
       <li><a href="#recruiting">採用進捗のトラッキング</a></li>
       
+      <li><a href="#overtime">残業時間の集計と上限チェック</a></li>
+      
+      <li><a href="#leave">年次有給休暇の管理</a></li>
+      
+      <li><a href="#composition">部署別人数と年齢構成</a></li>
+      
+      <li><a href="#attrition">離職率と定着率の計算</a></li>
+      
+      <li><a href="#payroll-check">給与データの前月比チェック</a></li>
+      
+      <li><a href="#training">研修の受講管理</a></li>
+      
+      <li><a href="#evaluation">人事評価の集計</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-hr" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -182,6 +196,293 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-hr-recruiting"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="overtime">
+      <h2><span class="lesson-no">4</span>残業時間の集計と上限チェック</h2>
+      <p>勤怠データから社員別・月別の残業時間を SUMIFS で集計します。時刻形式のまま集計するなら表示形式を [h]:mm に、数値で扱うなら ×24 で時間数にします。</p><p>労働基準法では、36協定を結んでも残業（時間外労働）の上限は原則として月45時間・年360時間と定められています（特別条項がある場合も別の上限があります）。</p><p>上限に近づいた社員に早めに気付けるよう、たとえば月40時間を超えたら黄色、45時間を超えたら赤になる条件付き書式を設定します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D3</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(勤怠!F:F,勤怠!A:A,A3,勤怠!B:B,D$1)*24</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">社員番号</td><td class="th">氏名</td><td class="th">10月</td><td class="th">11月</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="">青木 健</td><td class="num">22.5</td><td class="num">31.0</td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="">井上 彩</td><td class="num">38.0</td><td class="num hl active">43.5</td></tr>
+        
+        <tr><th>4</th><td class="">E003</td><td class="">岡田 誠</td><td class="num">12.0</td><td class="num">15.5</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>11月に40時間を超えた井上さんを強調。上限（原則月45時間）に達する前に業務を調整する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>上限の具体的な扱いは、会社の36協定と労務担当の判断に従う</li><li>集計は月の途中でも行い、月末になってから気付くことがないようにする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-overtime"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="leave">
+      <h2><span class="lesson-no">5</span>年次有給休暇の管理</h2>
+      <p>有給休暇の管理表は「社員・付与日・付与日数・取得日数・残日数」を並べ、残日数は =付与日数-取得日数（前年からの繰越がある場合は加える）で求めます。取得日の一覧から COUNTIFS で取得日数を数えると、入力ミスが減ります。</p><p>労働基準法により、年10日以上の有給休暇が付与される労働者には、付与日から1年以内に5日を取得させることが会社に義務付けられています。</p><p>付与日から一定の期間が過ぎても取得が5日に届かない社員に色を付けると、取得を促すタイミングが分かります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTIFS(取得記録!A:A,A2,取得記録!B:B,&#34;&gt;=&#34;&amp;B2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">氏名</td><td class="th">付与日</td><td class="th">付与日数</td><td class="th">期限</td><td class="th">取得日数</td><td class="th">残日数</td></tr>
+        
+        <tr><th>2</th><td class="">青木 健</td><td class="">2026/4/1</td><td class="num">20</td><td class="">2027/3/31</td><td class="num active">9</td><td class="num">11</td></tr>
+        
+        <tr><th>3</th><td class="hl">井上 彩</td><td class="hl">2026/4/1</td><td class="num hl">15</td><td class="hl">2027/3/31</td><td class="num hl">2</td><td class="num hl">13</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>付与日以降の取得日数を数える。取得が5日に届いていない井上さんを強調</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>半日単位の取得を認めている場合は 0.5 日として記録する</li><li>有給休暇の管理簿は保存が義務付けられている。様式や保存期間は労務担当に確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-leave"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="composition">
+      <h2><span class="lesson-no">6</span>部署別人数と年齢構成</h2>
+      <p>社員名簿から部署別・雇用形態別の人数を COUNTIFS で集計します。年齢は =DATEDIF(生年月日, 基準日, &#34;Y&#34;) で求め、年代別の人数は =COUNTIFS(年齢, &#34;&gt;=30&#34;, 年齢, &#34;&lt;40&#34;) のように範囲で数えます。</p><p>部署×年代のクロス集計はピボットテーブルで作れます。年齢のフィールドを右クリックして「グループ化」し、先頭を20、間隔を10にすると、年代ごとにまとまります。</p><p>男女別の年代構成を左右に並べた横棒グラフ（人口ピラミッド）にすると、採用や育成の計画を考える材料になります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTIFS(名簿!$F:$F,&#34;&gt;=&#34;&amp;A2,名簿!$F:$F,&#34;&lt;&#34;&amp;A2+10,名簿!$C:$C,C$1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">年代</td><td class="th"></td><td class="th">営業部</td><td class="th">人事部</td><td class="th">経理部</td></tr>
+        
+        <tr><th>2</th><td class="num">20</td><td class="">20代</td><td class="num hl active">8</td><td class="num">2</td><td class="num">3</td></tr>
+        
+        <tr><th>3</th><td class="num">30</td><td class="">30代</td><td class="num">12</td><td class="num">3</td><td class="num">4</td></tr>
+        
+        <tr><th>4</th><td class="num">40</td><td class="">40代</td><td class="num">9</td><td class="num">2</td><td class="num">5</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>A列の年代の下限を条件に COUNTIFS で数える。条件を文字と &amp; でつなぐのがポイント</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>年齢は基準日（例：4月1日）をそろえて計算し、いつ時点の数字かを表に書く</li><li>個人が特定できるほど少ない人数の集計は、社外への資料では扱いに注意する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-composition"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="attrition">
+      <h2><span class="lesson-no">7</span>離職率と定着率の計算</h2>
+      <p>離職率は、一定期間に辞めた人の割合です。よく使われる計算は =期間中の離職者数/期首の在籍者数 です（期中平均の人数を分母にするなど、会社によって定義が違うので、定義をそろえて比べます）。</p><p>定着率は =1-離職率、または入社した人のうち一定期間後も在籍している人の割合（例：新卒入社から3年後の在籍率）で表します。</p><p>部署別・入社年別に離職率を出し、推移をグラフにすると、離職が増えている部署や時期が分かり、面談や配置の見直しにつなげられます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">部署</td><td class="th">期首人数</td><td class="th">離職者</td><td class="th">離職率</td></tr>
+        
+        <tr><th>2</th><td class="">営業部</td><td class="num">50</td><td class="num">6</td><td class="active">12%</td></tr>
+        
+        <tr><th>3</th><td class="">人事部</td><td class="num">10</td><td class="num">0</td><td class="hl">0%</td></tr>
+        
+        <tr><th>4</th><td class="">全社</td><td class="num">100</td><td class="num">8</td><td class="">8%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>離職率＝期間中の離職者数÷期首の在籍者数（定義は社内でそろえる）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>定年退職や転籍を含めるかどうかも定義として決めておく</li><li>人数の少ない部署は1人の退職で率が大きく動く。人数とあわせて見る</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-attrition"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="payroll-check">
+      <h2><span class="lesson-no">8</span>給与データの前月比チェック</h2>
+      <p>給与計算の結果は、支給前に前月と比べて大きく変わった人がいないかを確認します。社員番号をキーに前月のデータを XLOOKUP で横に並べ、差額 =当月-前月 と増減率 =当月/前月-1 を計算します。</p><p>増減率が ±20% を超えた人などに =IF(ABS(増減率)&gt;0.2, &#34;要確認&#34;, &#34;&#34;) で印を付けると、残業の急増、手当の付け忘れ、入力ミスなどに気付けます。</p><p>前月にいない人（入社）や当月にいない人（退職）は XLOOKUP の結果が見つからないので、第4引数に &#34;新規&#34; などを指定して区別します。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(ABS(D3)&gt;0.2,&#34;要確認&#34;,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">社員番号</td><td class="th">前月</td><td class="th">当月</td><td class="th">増減率</td><td class="th">判定</td></tr>
+        
+        <tr><th>2</th><td class="">E001</td><td class="num">310,000</td><td class="num">318,000</td><td class="">3%</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">E002</td><td class="num">280,000</td><td class="num">352,000</td><td class="">26%</td><td class="hl active">要確認</td></tr>
+        
+        <tr><th>4</th><td class="">E004</td><td class="">新規</td><td class="num">240,000</td><td class=""></td><td class="">入社</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>前月から26%増えた人に「要確認」。理由（残業・手当など）を確かめてから支給する</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ABS は絶対値なので、増えた場合も減った場合も同じ基準で判定できる</li><li>給与データは特に機密性が高い。作業用のファイルも保存場所と共有範囲を限定する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-payroll-check"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="training">
+      <h2><span class="lesson-no">9</span>研修の受講管理</h2>
+      <p>研修の受講状況は、行に社員、列に研修名を並べたマトリクス表で管理すると分かりやすくなります。受講済みのセルには受講日を入れ、未受講は空欄にします。</p><p>研修ごとの未受講者数は =COUNTBLANK(範囲)、社員ごとの受講数は =COUNTA(範囲) で数えられます。必須研修が空欄のセルに条件付き書式で色を付けると、対象者がすぐ分かります。</p><p>受講日から一定期間で更新が必要な研修（情報セキュリティ研修を毎年など）は、=EDATE(受講日, 12) で次回の期限を求めます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B5</span><span class="xl-fx">fx</span><span class="xl-formula">=COUNTBLANK(B2:B4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">氏名</td><td class="th">情報セキュリティ</td><td class="th">ハラスメント防止</td><td class="th">Excel基礎</td></tr>
+        
+        <tr><th>2</th><td class="">青木 健</td><td class="">4/10</td><td class="">5/22</td><td class="">6/3</td></tr>
+        
+        <tr><th>3</th><td class="">井上 彩</td><td class="">4/10</td><td class="hl"></td><td class="">6/3</td></tr>
+        
+        <tr><th>4</th><td class="">岡田 誠</td><td class="hl"></td><td class="">5/22</td><td class=""></td></tr>
+        
+        <tr><th>5</th><td class="">未受講</td><td class="num active">1</td><td class="num">1</td><td class="num">1</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>必須研修が空欄のセルを色で示し、研修ごとの未受講者数を COUNTBLANK で数える</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>研修名の列は増えていくので、テーブルにして管理すると集計範囲が自動で広がる</li><li>研修の記録は評価や資格要件の根拠にもなるので、正確に残す</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-training"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="evaluation">
+      <h2><span class="lesson-no">10</span>人事評価の集計</h2>
+      <p>評価項目ごとに点数と重み（ウェイト）がある場合、総合点は =SUMPRODUCT(点数の範囲, 重みの範囲) で求めます。重みの合計が 100% になっているかも確認します。</p><p>総合点から S・A・B・C などの評価ランクを付けるには、基準表を作って XLOOKUP の近似一致（一致モード -1）や IFS を使います。</p><p>ランクごとの人数は COUNTIF で数え、部署ごとの分布を比べると、評価の甘い・辛いの偏りに気付けます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:D2,$B$4:$D$4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">氏名</td><td class="th">成果</td><td class="th">能力</td><td class="th">姿勢</td><td class="th">総合点</td></tr>
+        
+        <tr><th>2</th><td class="">青木 健</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num active">3.9</td></tr>
+        
+        <tr><th>3</th><td class="">井上 彩</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3.5</td></tr>
+        
+        <tr><th>4</th><td class="">重み</td><td class="hl">50%</td><td class="hl">30%</td><td class="hl">20%</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>総合点＝各項目の点数×重みの合計。青木さんは 4×0.5＋3×0.3＋5×0.2＝3.9</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>重みの行は絶対参照にしてから下にコピーする</li><li>評価データは本人と評価者以外に見えないよう、共有範囲を厳しく管理する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-hr-evaluation"> このレッスンを学習済みにする
       </label>
     </article>
     

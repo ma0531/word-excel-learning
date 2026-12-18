@@ -54,8 +54,20 @@
       
       <li><a href="#cashflow">Cash flow plan</a></li>
       
+      <li><a href="#monthly">Monthly trend report (account × month)</a></li>
+      
+      <li><a href="#reconcile">Bank and payment reconciliation</a></li>
+      
+      <li><a href="#aging">Receivables aging report</a></li>
+      
+      <li><a href="#depreciation">Estimating depreciation</a></li>
+      
+      <li><a href="#tax">Consumption tax and totals by rate</a></li>
+      
+      <li><a href="#check">Cross-checking totals</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="4"></p>
+    <p class="progress-text" data-level-progress="dept-excel-accounting" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -242,6 +254,252 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-accounting-cashflow"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="monthly">
+      <h2><span class="lesson-no">5</span>Monthly trend report (account × month)</h2>
+      <p>A monthly trend report lists accounts down the side and months across the top so you can follow how each amount moves. It helps you spot accounts that changed a lot from the previous month or the same month last year, and check why.</p><p>To build it from journal data, combine SUMIFS with mixed references, e.g. =SUMIFS($D:$D, $B:$B, $A2, $E:$E, B$1). Locking the column for the account (column A) and the row for the month (row 1) lets one formula be copied across the whole table.</p><p>Month-on-month change is =C2/B2 and the difference is =C2-B2. Coloring large differences with conditional formatting shows at once where to look.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS($D:$D,$B:$B,$A2,$E:$E,C$1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Account</td><td class="th">Apr</td><td class="th hl">May</td><td class="th">Jun</td></tr>
+        
+        <tr><th>2</th><td class="hl">Travel</td><td class="num">82,000</td><td class="num active">95,000</td><td class="num">61,000</td></tr>
+        
+        <tr><th>3</th><td class="">Supplies</td><td class="num">34,000</td><td class="num">28,000</td><td class="num">120,000</td></tr>
+        
+        <tr><th>4</th><td class="">Telecom</td><td class="num">45,000</td><td class="num">45,000</td><td class="num">46,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Supplies jumped in June. A trend report makes unusual numbers stand out</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Using $A2 (column locked) and C$1 (row locked) is the trick to filling a whole summary table with one formula</li><li>For accounts that rise or fall sharply, check for input mistakes or entries booked in the wrong month</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-monthly"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="reconcile">
+      <h2><span class="lesson-no">6</span>Bank and payment reconciliation</h2>
+      <p>Reconciliation means matching bank statement lines against the books (or the invoice list) to confirm they agree. Linking each payment received to the invoice it settles is called clearing (matching) receivables.</p><p>COUNTIFS checks whether a row with the same date and amount exists, e.g. =IF(COUNTIFS(Books!$A:$A, A2, Books!$C:$C, C2)=0, &#34;Unmatched&#34;, &#34;&#34;). Filter to show only &#34;Unmatched&#34; rows and you see exactly which transactions to check.</p><p>Bank fees are sometimes deducted, so the amount received can be smaller than the invoice. When the difference is small, consider fees as a possible reason.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D3</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(COUNTIFS(Books!$A:$A,A3,Books!$C:$C,C3)=0,&#34;Unmatched&#34;,&#34;&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Date</td><td class="th">Description</td><td class="th">Received</td><td class="th">Match</td></tr>
+        
+        <tr><th>2</th><td class="">6/10</td><td class="">TRANSFER A TRADING</td><td class="num">330,000</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">6/12</td><td class="">TRANSFER B INDUSTRIES</td><td class="num">109,340</td><td class="hl active">Unmatched</td></tr>
+        
+        <tr><th>4</th><td class="">6/15</td><td class="">TRANSFER C GOODS</td><td class="num">55,000</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Rows with no matching date and amount in the books show &#34;Unmatched&#34;. The 109,340 was a 110,000 invoice minus a 660 transfer fee</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Record the result (Done, Unmatched, etc.) in a column and review all open items at month-end</li><li>Bank descriptions are often abbreviated or in a different script. Normalize names before matching on them</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-reconcile"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="aging">
+      <h2><span class="lesson-no">7</span>Receivables aging report</h2>
+      <p>An aging report groups unpaid invoices by how far past the due date they are. It helps you spot long-overdue items early and follow up with the sales rep.</p><p>Days overdue is =TODAY()-due date. IFS assigns the bucket, e.g. =IFS(D2&lt;=0, &#34;Not due&#34;, D2&lt;=30, &#34;1-30 days&#34;, D2&lt;=60, &#34;31-60 days&#34;, TRUE, &#34;61+ days&#34;).</p><p>Total each bucket with SUMIFS, and summarize by customer in a PivotTable to see which customers tend to pay late.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=IFS(D3&lt;=0,&#34;Not due&#34;,D3&lt;=30,&#34;1-30 days&#34;,D3&lt;=60,&#34;31-60 days&#34;,TRUE,&#34;61+ days&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Customer</td><td class="th">Amount</td><td class="th">Due</td><td class="th">Days over</td><td class="th">Bucket</td></tr>
+        
+        <tr><th>2</th><td class="">A Trading</td><td class="num">330,000</td><td class="">12/31</td><td class="num">-13</td><td class="">Not due</td></tr>
+        
+        <tr><th>3</th><td class="">D Electric</td><td class="num">880,000</td><td class="">10/31</td><td class="num">48</td><td class="hl active">31-60 days</td></tr>
+        
+        <tr><th>4</th><td class="">E Builders</td><td class="num">154,000</td><td class="">9/30</td><td class="num">79</td><td class="">61+ days</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Example where today is 12/18: bucket by days overdue so long-unpaid invoices stand out</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>IFS checks conditions from the top, so list them from the smallest number of days</li><li>Late collections hit cash flow directly. Read the aging report together with the cash flow plan</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-aging"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="depreciation">
+      <h2><span class="lesson-no">8</span>Estimating depreciation</h2>
+      <p>Long-lived assets such as PCs and machines aren&#39;t expensed all at once in the year of purchase; the cost is spread over their useful life. This is depreciation.</p><p>The straight-line method (the same amount each year) can be estimated with SLN: =SLN(cost, salvage, life). For example, =SLN(1200000, 0, 5) is 240,000.</p><p>The actual method and useful life are set by tax law and company accounting policy (Japanese tax rules, for example, leave a memorandum value of 1 yen). Use Excel to check the fixed asset register or estimate budgets, and confirm official figures with the accounting system or your accounting team.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=SLN(B2,0,C2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Asset</td><td class="th">Cost</td><td class="th">Life (yrs)</td><td class="th">Annual dep.</td></tr>
+        
+        <tr><th>2</th><td class="">Copier</td><td class="num">1,200,000</td><td class="num">5</td><td class="num hl active">240,000</td></tr>
+        
+        <tr><th>3</th><td class="">Laptop</td><td class="num">200,000</td><td class="num">4</td><td class="num">50,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Straight-line depreciation is the same each year. SLN estimates the annual amount</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Useful lives are set by regulations for each asset type. Don&#39;t choose them yourself</li><li>In a fixed asset register, keep columns for acquisition date, cost, accumulated depreciation and book value</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-depreciation"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="tax">
+      <h2><span class="lesson-no">9</span>Consumption tax and totals by rate</h2>
+      <p>To get the tax from a tax-inclusive amount, use =inclusive*10/110 at 10%, or =inclusive*8/108 at the reduced 8% rate. The amount before tax is =inclusive−tax.</p><p>Japan&#39;s consumption tax has a standard 10% rate and a reduced 8% rate for food and drink (excluding alcohol and eating out) and subscription newspapers. Add a tax-rate column to your detail list and total each rate with SUMIFS.</p><p>Round fractions of a yen with ROUNDDOWN or similar, following company rules. On qualified invoices, rounding is done only once, on the total for each tax rate.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(C:C,B:B,E2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Rate</td><td class="th">Incl. tax</td><td class="th"></td><td class="th">Rate</td><td class="th">Total</td></tr>
+        
+        <tr><th>2</th><td class="">Bento</td><td class="">8%</td><td class="num">1080</td><td class=""></td><td class="hl">8%</td><td class="num active">1620</td></tr>
+        
+        <tr><th>3</th><td class="">Copy paper</td><td class="">10%</td><td class="num">5500</td><td class=""></td><td class="">10%</td><td class="num">5500</td></tr>
+        
+        <tr><th>4</th><td class="">Tea</td><td class="">8%</td><td class="num">540</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>SUMIFS totals by the rate column. The tax in the 8% total of 1,620 is 1,620×8/108 = 120</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Calculate tax from each rate&#39;s total, not by adding up tax line by line (the invoice rule)</li><li>Always state in the heading whether amounts include or exclude tax</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-tax"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="check">
+      <h2><span class="lesson-no">10</span>Cross-checking totals</h2>
+      <p>In monthly summaries or budgets, check that the grand total of the column totals equals the grand total of the row totals. If they differ, suspect a total that misses some cells or a formula that was overwritten.</p><p>Put a check formula such as =IF(ROUND(sum of column totals−sum of row totals, 0)=0, &#34;OK&#34;, &#34;Check&#34;) in a cell and it re-checks every time you edit. ROUND stops tiny decimal differences from causing a mismatch.</p><p>To catch formulas overwritten with values, color formula cells, or use Home &gt; Find &amp; Select &gt; Formulas to select all formula cells at once.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D5</span><span class="xl-fx">fx</span><span class="xl-formula">=IF(ROUND(SUM(D2:D3)-SUM(B4:C4),0)=0,&#34;OK&#34;,&#34;Check&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Account</td><td class="th">Apr</td><td class="th">May</td><td class="th">Total</td></tr>
+        
+        <tr><th>2</th><td class="">Travel</td><td class="num">82,000</td><td class="num">95,000</td><td class="num">177,000</td></tr>
+        
+        <tr><th>3</th><td class="">Telecom</td><td class="num">45,000</td><td class="num">45,000</td><td class="num">90,000</td></tr>
+        
+        <tr><th>4</th><td class="">Total</td><td class="num">127,000</td><td class="num">140,000</td><td class="num">267,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class=""></td><td class="">Check</td><td class="hl active">OK</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Shows OK when the column totals (column D) and row totals (row 4) agree</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>When you take over someone else&#39;s workbook, add check formulas before using it</li><li>Show formulas with Ctrl+` to spot cells where a formula was replaced by a value</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-accounting-check"> Mark this lesson as completed
       </label>
     </article>
     

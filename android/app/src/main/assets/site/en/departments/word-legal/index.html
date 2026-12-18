@@ -54,8 +54,20 @@
       
       <li><a href="#redline">Managing redlines (Track Changes)</a></li>
       
+      <li><a href="#nda">NDA templates</a></li>
+      
+      <li><a href="#versions">Version control for contracts</a></li>
+      
+      <li><a href="#combine">Combining several people&#39;s edits</a></li>
+      
+      <li><a href="#lock">Locking Track Changes and restricting editing</a></li>
+      
+      <li><a href="#clauses">Saving standard clauses (Quick Parts)</a></li>
+      
+      <li><a href="#legal-terms">Common legal wording in contracts</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-word-legal" data-total="4"></p>
+    <p class="progress-text" data-level-progress="dept-word-legal" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -235,6 +247,195 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-word-legal-redline"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="nda">
+      <h2><span class="lesson-no">5</span>NDA templates</h2>
+      <p>For contracts like non-disclosure agreements (NDAs), where only the party name, date and purpose change, a template saves time. Make the parts that change clearly visible as input fields.</p><p>Developer &gt; Plain Text Content Control and Date Picker Content Control create fields such as &#34;Click here to enter the counterparty&#39;s name&#34;. To show the same value in several places, document properties or Quick Parts fields are another option.</p><p>Save the template as a Word Template (*.dotx) in a location managed by Legal. When clauses change, update the version and date so the old template isn&#39;t used.</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-center pl-bold pl-lg" style="">
+      <span class="pl-text">Non-Disclosure Agreement</span>
+    </div>
+    
+    <div class="pl pl-left" style="text-indent:1em;">
+      <span class="pl-text">[Counterparty name] (&#34;Party A&#34;) and the Company (&#34;Party B&#34;) agree as follows on handling confidential information disclosed for [purpose].</span><span class="pl-note">Input field</span>
+    </div>
+    
+    <div class="pl pl-left pl-bold" style="">
+      <span class="pl-text">Article 1 (Confidential Information)</span>
+    </div>
+    
+    <div class="pl pl-left" style="padding-left:1em;">
+      <span class="pl-text">In this Agreement, Confidential Information means ...</span>
+    </div>
+    
+    <div class="pl pl-right" style="">
+      <span class="pl-text">Date: [Select a date]</span><span class="pl-note">Date picker</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>A template where only the changing parts are content control fields</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Show the Developer tab via File &gt; Options &gt; Customize Ribbon</li><li>If clauses are edited for a particular counterparty, keep tracked changes and have Legal review them</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-nda"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="versions">
+      <h2><span class="lesson-no">6</span>Version control for contracts</h2>
+      <p>Negotiation produces many versions: your draft, the counterparty&#39;s markup, your response. A file naming rule with date, version and whose draft it is prevents mix-ups (e.g. ServiceAgreement_CompanyA_20261218_v3_OurEdits.docx).</p><p>If files are on OneDrive or SharePoint, File &gt; Info &gt; Version History lets you open or restore earlier states. Still, keep every file exchanged with the counterparty exactly as received.</p><p>Once the final text is agreed, export it to PDF to fix the signing version. After signing, register the contract in a contract log (date, counterparty, term, renewal conditions, etc.).</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Send our draft v1</span></li><li><span class="step-no">2</span><span class="step-text">Receive their markup v2 (keep as received)</span></li><li><span class="step-no">3</span><span class="step-text">Prepare v3 with Track Changes</span></li><li><span class="step-no">4</span><span class="step-text">After agreement, accept all changes for the final</span></li><li><span class="step-no">5</span><span class="step-text">Export to PDF, sign and log</span></li>
+  </ol>
+  
+  <figcaption>Keep a file for each version so you can trace what changed when</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Avoid words like &#34;final&#34; or &#34;latest&#34; in file names, since a newer version may follow</li><li>Track renewal deadlines in the log, including contracts that renew automatically</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-versions"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="combine">
+      <h2><span class="lesson-no">7</span>Combining several people&#39;s edits</h2>
+      <p>When Sales, Accounting and Legal each edit the same draft separately, you end up with several revised files. Review &gt; Compare &gt; Combine merges the original and a revised copy into one document, with the edits shown as tracked changes.</p><p>Repeat Combine and everyone&#39;s edits collect in one document, each labeled with who made it. Where edits overlap, read them and decide whether to accept or reject.</p><p>If many people need to edit at the same time, sharing on OneDrive or SharePoint for co-authoring avoids separate files in the first place.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Review &gt; Compare &gt; Combine</span></li><li><span class="step-no">2</span><span class="step-text">Choose the original as Original document</span></li><li><span class="step-no">3</span><span class="step-text">Choose a revised copy as Revised document</span></li><li><span class="step-no">4</span><span class="step-text">Check the combined result</span></li><li><span class="step-no">5</span><span class="step-text">Combine the other copies the same way</span></li>
+  </ol>
+  
+  <figcaption>Combine merges several revised copies into one document with tracked changes</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Compare shows differences between two documents; Combine gathers several people&#39;s edits</li><li>Before combining, check that each revised copy recorded its changes</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-combine"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="lock">
+      <h2><span class="lesson-no">8</span>Locking Track Changes and restricting editing</h2>
+      <p>If someone turns Track Changes off before editing, you can&#39;t see what changed. Review &gt; Track Changes (drop-down) &gt; Lock Tracking with a password stops others from turning tracking off.</p><p>Under Review &gt; Restrict Editing, choose Tracked changes and start enforcement, and every edit is recorded as a tracked change. Choose Comments to allow comments only.</p><p>These passwords are separate from document encryption. Decide how to manage them, because a forgotten password makes unlocking difficult.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Review &gt; Track Changes drop-down</span></li><li><span class="step-no">2</span><span class="step-text">Choose Lock Tracking</span></li><li><span class="step-no">3</span><span class="step-text">Set a password</span></li><li><span class="step-no">4</span><span class="step-text">Send it (tracking can&#39;t be turned off)</span></li><li><span class="step-no">5</span><span class="step-text">Review returned changes and accept or reject</span></li>
+  </ol>
+  
+  <figcaption>Lock Tracking makes sure every edit is recorded before you send a draft out</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Anyone can turn off Mark as Final. To make sure edits are recorded, use Lock Tracking or Restrict Editing</li><li>Even when locked, you need to unlock to accept or reject changes</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-lock"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="clauses">
+      <h2><span class="lesson-no">9</span>Saving standard clauses (Quick Parts)</h2>
+      <p>Clauses that use the same wording in many contracts, such as anti-social forces exclusion, damages or jurisdiction, can be saved as Quick Parts (AutoText) so the correct wording is inserted instantly.</p><p>Select the clause and choose Insert &gt; Quick Parts &gt; Save Selection to Quick Part Gallery, then give it a name. Creating categories keeps clauses organized by type.</p><p>When the wording is revised, overwrite the saved entry too. Appoint an owner for the clause library so outdated wording doesn&#39;t get used.</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Select the clause</span></li><li><span class="step-no">2</span><span class="step-text">Insert &gt; Quick Parts</span></li><li><span class="step-no">3</span><span class="step-text">Save Selection to Quick Part Gallery</span></li><li><span class="step-no">4</span><span class="step-text">Name it and choose a category</span></li><li><span class="step-no">5</span><span class="step-text">Insert it from the gallery when needed</span></li>
+  </ol>
+  
+  <figcaption>Save standard clauses as Quick Parts to insert the correct wording quickly</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>You can also type the name and press F3 to insert it</li><li>Saving to a shared template lets the whole team use the same clauses</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>F3</kbd></td><td>Insert the AutoText whose name you typed</td></tr>
+          
+          <tr><td><kbd>Alt+F3</kbd></td><td>Save the selection as AutoText</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-clauses"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="legal-terms">
+      <h2><span class="lesson-no">10</span>Common legal wording in contracts</h2>
+      <p>Japanese contracts and rules have fixed rules for connecting words. Both 及び and 並びに mean &#34;and&#34;: use 及び for a simple list, and when there are two levels of grouping, 並びに marks the larger break (e.g. A及びB並びにC).</p><p>Both 又は and 若しくは mean &#34;or&#34;: use 又は for a simple list, and when there are two levels, 若しくは marks the smaller break (e.g. A若しくはB又はC).</p><p>In English contracts, similar care is needed with &#34;and/or&#34;, &#34;including&#34; and &#34;shall&#34;. Word&#39;s Replace can unify spelling variations, but check each match one by one so you don&#39;t change the meaning.</p>
+      
+<figure class="fig fig-doc">
+  
+  <div class="paper">
+    
+    <div class="pl pl-left" style="">
+      <span class="pl-text">甲及び乙並びに丙は、…… (A and B, and C ...)</span><span class="pl-note">Larger break = 並びに</span>
+    </div>
+    
+    <div class="pl pl-left" style="">
+      <span class="pl-text">書面若しくは電子メール又は口頭により、…… (in writing or by email, or orally ...)</span><span class="pl-note">Smaller break = 若しくは</span>
+    </div>
+    
+  </div>
+  
+  <figcaption>For AND, 及び &lt; 並びに; for OR, 若しくは &lt; 又は (the right-hand word marks the larger break)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>In Japanese, 以上 (or more) and 以下 (or less) include the number; 超える (exceeding) and 未満 (less than) don&#39;t</li><li>Words for urgency such as 直ちに, 速やかに and 遅滞なく are said to differ in degree. Follow your company&#39;s usage</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-word-legal-legal-terms"> Mark this lesson as completed
       </label>
     </article>
     

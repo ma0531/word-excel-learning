@@ -52,8 +52,22 @@
       
       <li><a href="#customers">顧客・案件リスト</a></li>
       
+      <li><a href="#target">目標達成率と前年比</a></li>
+      
+      <li><a href="#ranking">担当者別・商品別ランキング</a></li>
+      
+      <li><a href="#abc">ABC分析（売れ筋の把握）</a></li>
+      
+      <li><a href="#invoice">請求書の作成と入金予定の管理</a></li>
+      
+      <li><a href="#dashboard">売上ダッシュボード</a></li>
+      
+      <li><a href="#commission">インセンティブ（歩合）の計算</a></li>
+      
+      <li><a href="#pipeline">案件の見込み売上（加重パイプライン）</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-sales" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -191,6 +205,288 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-sales-customers"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="target">
+      <h2><span class="lesson-no">4</span>目標達成率と前年比</h2>
+      <p>営業の数字は「目標に対してどうか」「前年と比べてどうか」の2つで評価することが多くあります。達成率は =実績/目標、前年比は =今年/前年 で求め、パーセント表示にします。</p><p>前年比が 100% を超えれば前年より増加、下回れば減少です。増減率で示すときは =今年/前年-1 とします（例：前年比 95% は 5% 減）。</p><p>目標や前年の実績が 0 や空欄だとエラーになるので、=IFERROR(実績/目標, &#34;-&#34;) のように IFERROR で囲みます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">担当</td><td class="th">目標</td><td class="th">実績</td><td class="th">達成率</td><td class="th">前年実績</td><td class="th">前年比</td></tr>
+        
+        <tr><th>2</th><td class="">田中</td><td class="num">5,000,000</td><td class="num">5,600,000</td><td class="hl active">112%</td><td class="num">5,200,000</td><td class="">108%</td></tr>
+        
+        <tr><th>3</th><td class="">山本</td><td class="num">4,000,000</td><td class="num">3,400,000</td><td class="">85%</td><td class="num">3,800,000</td><td class="">89%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>達成率＝実績÷目標、前年比＝今年の実績÷前年の実績</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>達成率と前年比を並べると、「目標は未達でも前年よりは伸びている」などの見方ができる</li><li>月ごとの数字に加えて累計（年度の初めからの合計）でも見る</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-target"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="ranking">
+      <h2><span class="lesson-no">5</span>担当者別・商品別ランキング</h2>
+      <p>順位を付けるには RANK.EQ 関数を使います。=RANK.EQ(C2, $C$2:$C$10, 0) で、大きい順の順位になります（第3引数を 1 にすると小さい順）。</p><p>元の表を並べ替えずにランキング表を作るには、Microsoft 365 なら SORTBY 関数が便利です。=SORTBY(A2:A10, C2:C10, -1) で、売上の大きい順に担当者名が並びます。</p><p>上位3件だけを出したいときは LARGE 関数（=LARGE(C2:C10, 1) で1番目に大きい値）や、TAKE 関数と組み合わせる方法があります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=RANK.EQ(C2,$C$2:$C$5,0)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">担当</td><td class="th">件数</td><td class="th">売上</td><td class="th">順位</td></tr>
+        
+        <tr><th>2</th><td class="">田中</td><td class="num">12</td><td class="num sel">5,600,000</td><td class="num active">1</td></tr>
+        
+        <tr><th>3</th><td class="">山本</td><td class="num">9</td><td class="num sel">3,400,000</td><td class="num">3</td></tr>
+        
+        <tr><th>4</th><td class="">佐々木</td><td class="num">15</td><td class="num sel">4,100,000</td><td class="num">2</td></tr>
+        
+        <tr><th>5</th><td class="">小林</td><td class="num">6</td><td class="num sel">2,900,000</td><td class="num">4</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>範囲を絶対参照にしておけば、下にコピーしても同じ範囲の中での順位になる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>同じ値は同じ順位になり、次の順位は飛ぶ（1位が2人なら次は3位）</li><li>ランキングは件数・金額・達成率など、何で比べるかを見出しに明記する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-ranking"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="abc">
+      <h2><span class="lesson-no">6</span>ABC分析（売れ筋の把握）</h2>
+      <p>ABC分析は、商品や顧客を売上の大きい順に並べ、累計の構成比で A・B・C のグループに分ける方法です。一般的には累計構成比が上位約70%までを A、約90%までを B、残りを C とします（基準は会社によって異なります）。</p><p>手順は、売上の大きい順に並べ替え → 構成比（=売上/総売上）→ 累計構成比（=前の行の累計+この行の構成比）→ IF や IFS でランクを付ける、の順です。</p><p>A ランクの商品は欠品させないよう在庫を厚めにし、C ランクは取り扱いを見直す、のように重点を決めるのに使います。グラフにするとパレート図になります。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E3</span><span class="xl-fx">fx</span><span class="xl-formula">=E2+D3</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">商品</td><td class="th">売上</td><td class="th"></td><td class="th">構成比</td><td class="th">累計</td><td class="th">ランク</td></tr>
+        
+        <tr><th>2</th><td class="">商品A</td><td class="num">5000</td><td class=""></td><td class="">50%</td><td class="">50%</td><td class="">A</td></tr>
+        
+        <tr><th>3</th><td class="">商品B</td><td class="num">2500</td><td class=""></td><td class="">25%</td><td class="hl active">75%</td><td class="">B</td></tr>
+        
+        <tr><th>4</th><td class="">商品C</td><td class="num">1500</td><td class=""></td><td class="">15%</td><td class="">90%</td><td class="">B</td></tr>
+        
+        <tr><th>5</th><td class="">商品D</td><td class="num">1000</td><td class=""></td><td class="">10%</td><td class="">100%</td><td class="">C</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>売上の大きい順に並べ、累計構成比で A・B・C に分ける（この例は 70%・90% で区切り）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>並べ替えをしてから累計を計算する。順番が違うと意味がなくなる</li><li>上位の少数の商品が売上の大部分を占めることが多い（パレートの法則）</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-abc"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="invoice">
+      <h2><span class="lesson-no">7</span>請求書の作成と入金予定の管理</h2>
+      <p>請求書は見積書と同じように、明細・小計・消費税・合計を数式で計算するテンプレートにします。インボイス制度の適格請求書では、登録番号・税率ごとの合計と消費税額などの記載が必要です。</p><p>「月末締め翌月末払い」の支払期日は EOMONTH 関数で求めます。=EOMONTH(請求日, 1) で翌月の末日になります（0 なら当月末）。</p><p>請求一覧に「請求日・取引先・金額・支払期日・入金日」の列を作り、入金日が空欄で期日を過ぎた行に条件付き書式で色を付けると、入金漏れにすぐ気付けます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=EOMONTH(A2,1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">請求日</td><td class="th">取引先</td><td class="th">金額</td><td class="th">支払期日</td><td class="th">入金日</td></tr>
+        
+        <tr><th>2</th><td class="">2026/11/30</td><td class="">A商事</td><td class="num">330,000</td><td class="hl active">2026/12/31</td><td class=""></td></tr>
+        
+        <tr><th>3</th><td class="">2026/10/31</td><td class="">B工業</td><td class="num">110,000</td><td class="">2026/11/30</td><td class="">2026/11/30</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>月末締め翌月末払いなら、支払期日は =EOMONTH(請求日,1)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>請求書の番号は重複しないよう連番で管理する</li><li>EOMONTH の結果が数値で表示されたら、表示形式を日付にする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-invoice"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="dashboard">
+      <h2><span class="lesson-no">8</span>売上ダッシュボード</h2>
+      <p>ダッシュボードは、売上・達成率・前年比などの大事な数字とグラフを1枚のシートにまとめた画面です。会議や朝礼で、状況をひと目で共有できます。</p><p>元データをテーブルにしてピボットテーブルとピボットグラフを作り、［挿入］→「スライサー」で担当者や地域、「タイムライン」で期間を選べるようにします。1つのスライサーを複数のピボットテーブルにつなぐと、まとめて絞り込めます。</p><p>グラフは目的で選びます。推移は折れ線、比較は棒、構成比は円や100%積み上げ棒です。数字を詰め込みすぎず、見る人が判断に使う指標だけを載せます。</p>
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">元データをテーブルにする（Ctrl+T）</span></li><li><span class="step-no">2</span><span class="step-text">ピボットテーブルで担当別・月別に集計</span></li><li><span class="step-no">3</span><span class="step-text">ピボットグラフを作成</span></li><li><span class="step-no">4</span><span class="step-text">スライサー・タイムラインを追加</span></li><li><span class="step-no">5</span><span class="step-text">データ追加後は［すべて更新］</span></li>
+  </ol>
+  
+  <figcaption>テーブル→ピボット→グラフ→スライサーの順に作ると、更新ボタン1つで最新になる</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>ピボットテーブルは自動で更新されない。［データ］→［すべて更新］（Ctrl+Alt+F5）を忘れずに</li><li>色は意味を決めて使う（目標未達は赤など）</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl+Alt+F5</kbd></td><td>すべて更新</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-dashboard"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="commission">
+      <h2><span class="lesson-no">9</span>インセンティブ（歩合）の計算</h2>
+      <p>売上金額に応じて率が変わるインセンティブは、「○円以上なら○%」という基準表を作り、近似一致の検索で率を取り出します。</p><p>XLOOKUP なら =XLOOKUP(売上, 基準表の下限, 基準表の率, , -1) と、一致モードに -1（完全一致または次に小さい値）を指定します。VLOOKUP なら =VLOOKUP(売上, 基準表, 2, TRUE) で、基準表は下限の小さい順に並べておきます。</p><p>支給額は =売上*率 で求め、ROUNDDOWN で円未満を切り捨てるなど、社内のルールに合わせます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=XLOOKUP(B2,$E$2:$E$4,$F$2:$F$4,,-1)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">担当</td><td class="th">売上</td><td class="th">率</td><td class="th"></td><td class="th">下限</td><td class="th">率</td></tr>
+        
+        <tr><th>2</th><td class="">田中</td><td class="num">5,600,000</td><td class="active">3%</td><td class=""></td><td class="num">0</td><td class="">1%</td></tr>
+        
+        <tr><th>3</th><td class="">山本</td><td class="num">3,400,000</td><td class="">3%</td><td class=""></td><td class="num hl">3,000,000</td><td class="hl">3%</td></tr>
+        
+        <tr><th>4</th><td class="">小林</td><td class="num">2,900,000</td><td class="">1%</td><td class=""></td><td class="num">6,000,000</td><td class="">5%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>売上 560万円は「300万円以上600万円未満」に当たるので 3%</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>近似一致では、基準表の下限を小さい順に並べ、最初の行は 0 から始める</li><li>基準表は別の場所にまとめ、率が変わっても表だけ直せばよいようにする</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-commission"> このレッスンを学習済みにする
+      </label>
+    </article>
+    
+    <article class="lesson" id="pipeline">
+      <h2><span class="lesson-no">10</span>案件の見込み売上（加重パイプライン）</h2>
+      <p>案件リストの見込額をそのまま合計すると、受注できない案件まで含むため実際より大きくなります。そこで確度（受注の可能性）を数値にし、見込額×確度を合計して「加重した見込み売上」を出します。</p><p>確度を A＝80%、B＝50%、C＝20% のように決めて XLOOKUP で数値に変え、=SUMPRODUCT(見込額の範囲, 確度の範囲) で一度に合計できます。</p><p>月別の受注予定日の列を作っておけば、SUMIFS で「今月・来月の見込み」も出せます。</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D5</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMPRODUCT(B2:B4,C2:C4)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">案件</td><td class="th">見込額</td><td class="th">確度</td><td class="th">加重額</td></tr>
+        
+        <tr><th>2</th><td class="">複合機入替</td><td class="num">1,200,000</td><td class="">80%</td><td class="num">960,000</td></tr>
+        
+        <tr><th>3</th><td class="">保守契約</td><td class="num">360,000</td><td class="">50%</td><td class="num">180,000</td></tr>
+        
+        <tr><th>4</th><td class="">PC更新</td><td class="num">2,500,000</td><td class="">20%</td><td class="num">500,000</td></tr>
+        
+        <tr><th>5</th><td class=""></td><td class=""></td><td class="">合計</td><td class="num hl active">1,640,000</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>見込額の合計は 406万円だが、確度で加重すると 164万円</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>確度の基準（どの段階なら何%か）をチームでそろえる</li><li>加重額は予測であり、約束された売上ではない</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-sales-pipeline"> このレッスンを学習済みにする
       </label>
     </article>
     

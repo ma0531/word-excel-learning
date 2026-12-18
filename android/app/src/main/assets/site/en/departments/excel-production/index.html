@@ -52,8 +52,22 @@
       
       <li><a href="#cost">Totaling cost and yield</a></li>
       
+      <li><a href="#reorder">Reorder point and order quantity</a></li>
+      
+      <li><a href="#turnover">Inventory turnover and days on hand</a></li>
+      
+      <li><a href="#plan">Production plan vs. actual (achievement and uptime)</a></li>
+      
+      <li><a href="#pareto">Defects by cause and Pareto charts</a></li>
+      
+      <li><a href="#shipping">Managing shipments and deliveries</a></li>
+      
+      <li><a href="#supplier">Comparing supplier quotes</a></li>
+      
+      <li><a href="#lot">Lots and expiry dates (first in, first out)</a></li>
+      
     </ol>
-    <p class="progress-text" data-level-progress="dept-excel-production" data-total="3"></p>
+    <p class="progress-text" data-level-progress="dept-excel-production" data-total="10"></p>
   </aside>
 
   <div class="lessons">
@@ -178,6 +192,287 @@
       
       <label class="done-check">
         <input type="checkbox" data-lesson-key="dept-excel-production-cost"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="reorder">
+      <h2><span class="lesson-no">4</span>Reorder point and order quantity</h2>
+      <p>The reorder point is the stock level at which you place an order. It is commonly =average daily usage × lead time (days from order to arrival) + safety stock.</p><p>Average daily usage can be calculated from the shipping log, e.g. =SUMIFS(qty out, part, A2)/days. Mark parts at or below the reorder point with =IF(current&lt;=reorder point, &#34;Order&#34;, &#34;&#34;).</p><p>Decide the order quantity from expected usage until the next delivery and the minimum order lot. ROUNDUP or CEILING.MATH rounds up to a multiple of the lot size.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=B2*C2+D2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Part</td><td class="th">Daily avg</td><td class="th">Lead time</td><td class="th">Safety</td><td class="th">Reorder pt</td><td class="th">Current</td><td class="th">Flag</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="num">50</td><td class="num">5</td><td class="num">100</td><td class="num hl active">350</td><td class="num">300</td><td class="">Order</td></tr>
+        
+        <tr><th>3</th><td class="">A-102</td><td class="num">20</td><td class="num">7</td><td class="num">60</td><td class="num">200</td><td class="num">550</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Reorder point = daily average × lead time + safety stock. At or below it, the flag shows &#34;Order&#34;</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Review reorder points regularly for parts whose usage changes with the season</li><li>=CEILING.MATH(qty, 100) rounds up to units of 100</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-reorder"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="turnover">
+      <h2><span class="lesson-no">5</span>Inventory turnover and days on hand</h2>
+      <p>Inventory turnover shows how many times stock was replaced in a period: =cost of goods shipped (or cost of sales) / average inventory, where average inventory can simply be =(opening + closing)/2.</p><p>Days on hand estimates how many days the current stock will last: =days in period / turnover. An annual turnover of 12 means 365 ÷ 12 ≈ 30 days.</p><p>Calculating days on hand per part and sorting reveals slow-moving stock. Slow movers cost storage and can deteriorate, so consider disposing of them or ordering less.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=365/D2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Part</td><td class="th">Annual out</td><td class="th">Avg stock</td><td class="th">Turnover</td><td class="th">Days</td></tr>
+        
+        <tr><th>2</th><td class="">A-101</td><td class="num">6,000,000</td><td class="num">500,000</td><td class="num">12</td><td class="num active">30</td></tr>
+        
+        <tr><th>3</th><td class="">C-310</td><td class="num">800,000</td><td class="num">400,000</td><td class="num">2</td><td class="num hl">183</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>C-310 holds about half a year of stock. Parts with long days on hand are candidates for review</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Higher turnover means stock moves efficiently, but too high risks stockouts</li><li>Use either amounts or quantities consistently within one table</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-turnover"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="plan">
+      <h2><span class="lesson-no">6</span>Production plan vs. actual (achievement and uptime)</h2>
+      <p>A production plan lists planned quantities by date and line (or product); enter actuals and check achievement (=actual/plan). Keeping plan and actual in the same layout makes comparison easy.</p><p>Equipment uptime is =running time / planned running time. Running 7 hours of a planned 8 gives 87.5%. Recording why it stopped (changeover, breakdown, waiting for material) helps improvement.</p><p>Color days or lines below a threshold with conditional formatting and summarize by week in a PivotTable to see where delays tend to happen.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=C2/B2</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Line</td><td class="th">Plan</td><td class="th">Actual</td><td class="th">Achieved</td><td class="th">Run time</td><td class="th">Uptime</td></tr>
+        
+        <tr><th>2</th><td class="">Line 1</td><td class="num">1200</td><td class="num">1188</td><td class="active">99%</td><td class="">7.8h</td><td class="">98%</td></tr>
+        
+        <tr><th>3</th><td class="">Line 2</td><td class="num">900</td><td class="num">720</td><td class="hl">80%</td><td class="">6.5h</td><td class="">81%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Uptime against a planned 8 hours. Low uptime likely explains Line 2&#39;s shortfall</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>To turn run time recorded as a time into hours, multiply by 24</li><li>Have people choose stop reasons from a Data Validation list so they&#39;re easy to total</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-plan"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="pareto">
+      <h2><span class="lesson-no">7</span>Defects by cause and Pareto charts</h2>
+      <p>Record each defect on one row: date, line, product, defect type (cause) and quantity. Count by cause with COUNTIFS and total quantities with SUMIFS.</p><p>A Pareto chart shows causes as bars from most to least, with the cumulative percentage as a line. In Excel 2016 and later, Insert &gt; Statistic Chart &gt; Pareto builds it straight from the data.</p><p>The top two or three causes often account for most defects, so the Pareto chart tells you where to start.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">C2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(DefectLog!E:E,DefectLog!D:D,A2)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Cause</td><td class="th">Count</td><td class="th">Qty</td><td class="th">Cumul.</td></tr>
+        
+        <tr><th>2</th><td class="hl">Scratch</td><td class="num hl">42</td><td class="num active">420</td><td class="">52%</td></tr>
+        
+        <tr><th>3</th><td class="hl">Dimension</td><td class="num hl">25</td><td class="num">250</td><td class="">83%</td></tr>
+        
+        <tr><th>4</th><td class="">Foreign matter</td><td class="num">9</td><td class="num">90</td><td class="">94%</td></tr>
+        
+        <tr><th>5</th><td class="">Other</td><td class="num">5</td><td class="num">50</td><td class="">100%</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>The top two causes (scratches and dimensions) make up over 80% of defects</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Decide the cause categories in advance and use a Data Validation list</li><li>If &#34;Other&#34; gets large, review the categories</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-pareto"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="shipping">
+      <h2><span class="lesson-no">8</span>Managing shipments and deliveries</h2>
+      <p>Record each shipment on one row: ship date, order number, destination, part, quantity, weight, carrier and status. Each morning, filter to today&#39;s shipments and use the list as work instructions.</p><p>Count or total weight by destination or carrier with SUMIFS and COUNTIFS. Totals by region for booking trucks work the same way.</p><p>WEEKDAY tells you whether a ship date falls on a weekend: =WEEKDAY(A2, 2) returns 1 for Monday to 7 for Sunday, so 6 or more is a weekend.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">F2</span><span class="xl-fx">fx</span><span class="xl-formula">=SUMIFS(E:E,C:C,&#34;Kanto&#34;,A:A,TODAY())</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Ship date</td><td class="th">Order</td><td class="th">Region</td><td class="th">Customer</td><td class="th">Weight kg</td><td class="th">Kanto today</td></tr>
+        
+        <tr><th>2</th><td class="">12/18</td><td class="">S-1201</td><td class="hl">Kanto</td><td class="">A Trading</td><td class="num">120</td><td class="num active">200</td></tr>
+        
+        <tr><th>3</th><td class="">12/18</td><td class="">S-1202</td><td class="">Kansai</td><td class="">B Industries</td><td class="num">300</td><td class=""></td></tr>
+        
+        <tr><th>4</th><td class="">12/18</td><td class="">S-1203</td><td class="hl">Kanto</td><td class="">D Electric</td><td class="num">80</td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>SUMIFS totals the weight of today&#39;s shipments to Kanto</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Linking shipments to orders by order number lets you answer inquiries quickly</li><li>Don&#39;t delete shipped rows; track them by status so they remain as a record</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-shipping"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="supplier">
+      <h2><span class="lesson-no">9</span>Comparing supplier quotes</h2>
+      <p>When several suppliers quote for the same items, put suppliers across the columns and items down the rows. The lowest price is =MIN(B2:D2).</p><p>To get the cheapest supplier&#39;s name, use =INDEX($B$1:$D$1, MATCH(MIN(B2:D2), B2:D2, 0)). MATCH finds which column has the lowest price and INDEX returns that column&#39;s heading.</p><p>Compare lead times, minimum order quantities and quality records too, not only price. Coloring each row&#39;s lowest price with a Top/Bottom conditional formatting rule makes it easier to read.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">E2</span><span class="xl-fx">fx</span><span class="xl-formula">=INDEX($B$1:$D$1,MATCH(MIN(B2:D2),B2:D2,0))</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Item</td><td class="th">Maruyama</td><td class="th">Towa</td><td class="th">Hokushin</td><td class="th">Cheapest</td></tr>
+        
+        <tr><th>2</th><td class="">Bolt M6</td><td class="num">12</td><td class="num hl">10</td><td class="num">11</td><td class="active">Towa</td></tr>
+        
+        <tr><th>3</th><td class="">Nut M6</td><td class="num hl">8</td><td class="num">9</td><td class="num">9</td><td class="">Maruyama</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>MATCH finds the column of each row&#39;s lowest price; INDEX returns the supplier name from the header</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If several suppliers tie on price, MATCH returns the first one from the left</li><li>Add each quote&#39;s expiry date so you don&#39;t order on an expired quote</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-supplier"> Mark this lesson as completed
+      </label>
+    </article>
+    
+    <article class="lesson" id="lot">
+      <h2><span class="lesson-no">10</span>Lots and expiry dates (first in, first out)</h2>
+      <p>For materials or products with an expiry or shelf life, record arrival date, expiry and quantity for each lot number. The basic rule is first in, first out: use or ship the oldest first.</p><p>Sort by expiry, or build a list with SORT such as =SORT(A2:D50, 3, 1), so you can see which lot to use next.</p><p>To color lots expiring within 30 days, add a conditional formatting formula rule like =$C2-TODAY()&lt;=30. Use a different color for expired lots.</p>
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name"></span><span class="xl-fx">fx</span><span class="xl-formula"></span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Lot</td><td class="th">Arrived</td><td class="th">Expiry</td><td class="th">Qty</td></tr>
+        
+        <tr><th>2</th><td class="">L-1101</td><td class="">11/01</td><td class="">2027/5/1</td><td class="num">200</td></tr>
+        
+        <tr><th>3</th><td class="hl">L-1015</td><td class="hl">10/15</td><td class="hl">2027/1/10</td><td class="num hl">80</td></tr>
+        
+        <tr><th>4</th><td class="">L-1203</td><td class="">12/03</td><td class="">2027/6/3</td><td class="num">300</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Example where today is 12/18: the lot within 30 days of expiry (L-1015) is highlighted and used first</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Give every incoming lot a unique number</li><li>Mark expired stock as &#34;Unusable&#34; while keeping the quantity, so nobody uses it by mistake</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="dept-excel-production-lot"> Mark this lesson as completed
       </label>
     </article>
     
