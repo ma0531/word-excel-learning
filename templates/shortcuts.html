@@ -12,7 +12,7 @@
   <label>{{ t('sc_version') }}
     <select id="sc-version">
       <option value="">{{ t('sc_all') }}</option>
-      {% for v in data.versions %}<option value="{{ v.id }}">{{ v.name if v.id == 'm365' else course.name ~ ' ' ~ v.name }}</option>{% endfor %}
+      {% for v in data.versions %}<option value="{{ v.id }}">{{ t('sc_365') if v.id == 'm365' else course.name ~ ' ' ~ v.name }}</option>{% endfor %}
       <option value="web">{{ t('sc_web') }}</option>
       <option value="mac">{{ t('sc_mac') }}</option>
     </select>
@@ -36,7 +36,7 @@
     <thead>
       <tr>
         <th scope="col">{{ t('sc_key') }}</th><th scope="col">{{ t('shortcut_action') }}</th>
-        {% for v in data.versions %}<th scope="col" class="sc-mark">{{ '365' if v.id == 'm365' else v.name }}</th>{% endfor %}
+        {% for v in data.versions %}<th scope="col" class="sc-mark">{{ t('sc_365') if v.id == 'm365' else v.name }}</th>{% endfor %}
         <th scope="col">{{ t('sc_web') }}</th><th scope="col">{{ t('sc_mac') }}</th>
       </tr>
     </thead>

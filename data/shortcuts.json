@@ -21,7 +21,7 @@
   "legend": [
     {
       "mark": "○",
-      "text": "そのキーで使える（Web版は表のキーと同じ）"
+      "text": "そのキーで使える（ウェブ版は表のキーと同じ）"
     },
     {
       "mark": "×",
@@ -56,14 +56,14 @@
               "action": "ファイルを開く",
               "mac": null,
               "web": null,
-              "note": "Web版では、ブラウザー側の「開く」が動く"
+              "note": "ウェブ版では、ブラウザー側の「開く」が動く"
             },
             {
               "key": "Ctrl + S",
               "action": "上書き保存",
               "mac": null,
               "web": null,
-              "note": "Web版は自動で保存される"
+              "note": "ウェブ版は自動で保存される"
             },
             {
               "key": "F12",
@@ -282,7 +282,7 @@
               "action": "ページなどへジャンプ",
               "mac": "Cmd + Option + G",
               "web": null,
-              "note": "F5 でも同じ。Web版の Ctrl + G は「検索」"
+              "note": "F5 でも同じ。ウェブ版の Ctrl + G は「検索」"
             },
             {
               "key": "Shift + F5",
@@ -446,7 +446,7 @@
               "action": "コメントを挿入",
               "mac": "Cmd + Option + A",
               "web": "Ctrl + Alt + M",
-              "note": "Web版はコメント欄を開いているときに使える"
+              "note": "ウェブ版はコメント欄を開いているときに使える"
             },
             {
               "key": "Ctrl + Shift + E",
@@ -513,14 +513,14 @@
               "action": "ブックを開く",
               "mac": "Cmd + O",
               "web": "Ctrl + O",
-              "note": "Web版では、ブラウザー側の「開く」が動くことがある"
+              "note": "ウェブ版では、ブラウザー側の「開く」が動くことがある"
             },
             {
               "key": "Ctrl + S",
               "action": "上書き保存",
               "mac": "Cmd + S",
               "web": null,
-              "note": "Web版は自動で保存される"
+              "note": "ウェブ版は自動で保存される"
             },
             {
               "key": "F12",
@@ -742,14 +742,14 @@
               "action": "次のシートへ",
               "mac": "Ctrl + PageDown",
               "web": "Ctrl + PageDown",
-              "note": "Web版では、ブラウザーによって Ctrl + Alt + PageDown"
+              "note": "ウェブ版では、ブラウザーによって Ctrl + Alt + PageDown"
             },
             {
               "key": "Ctrl + PageUp",
               "action": "前のシートへ",
               "mac": "Option + ←",
               "web": "Ctrl + PageUp",
-              "note": "Web版では、ブラウザーによって Ctrl + Alt + PageUp"
+              "note": "ウェブ版では、ブラウザーによって Ctrl + Alt + PageUp"
             },
             {
               "key": "Shift + F11",

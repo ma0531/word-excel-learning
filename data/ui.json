@@ -235,9 +235,13 @@
     "ja": "すべて表示",
     "en": "Show all"
   },
+  "sc_365": {
+    "ja": "365（デスクトップ版）",
+    "en": "365 (desktop)"
+  },
   "sc_web": {
-    "ja": "Web版",
-    "en": "Web"
+    "ja": "365（ウェブ版）",
+    "en": "365 (web)"
   },
   "sc_mac": {
     "ja": "Mac（365）",
@@ -256,15 +260,15 @@
     "en": "Key (Windows)"
   },
   "sc_windows_note": {
-    "ja": "365・2024・2021・2019 の列は Windows のデスクトップ版です。バージョンを選ぶと、使えると確認できたものだけを表示します。",
-    "en": "The 365, 2024, 2021 and 2019 columns are for the Windows desktop apps. Choosing a version shows only shortcuts confirmed to work."
+    "ja": "365（デスクトップ版）・2024・2021・2019 の列は、Windows のパソコンにインストールして使うアプリです。365（ウェブ版）はブラウザーで使うアプリで、365 の契約がなくても、無料の Microsoft アカウントで基本機能を使えます。バージョンを選ぶと、使えると確認できたものだけを表示します。",
+    "en": "The 365 (desktop), 2024, 2021 and 2019 columns are for apps installed on a Windows computer. 365 (web) runs in a browser; its basic features are also available with a free Microsoft account, without a subscription. Choosing a version shows only shortcuts confirmed to work."
   },
   "sc_official": {
     "ja": "{app} の公式ショートカット一覧（Microsoft）",
     "en": "Official {app} shortcut list (Microsoft)"
   },
   "sc_home_desc": {
-    "ja": "Microsoft 365・2024・2021・2019・Web版・Mac で使えるかを、表で確認できます。",
+    "ja": "Microsoft 365・2024・2021・2019・ウェブ版・Mac で使えるかを、表で確認できます。",
     "en": "Check which shortcuts work in Microsoft 365, 2024, 2021, 2019, on the web and on a Mac."
   },
   "sc_course_desc": {
