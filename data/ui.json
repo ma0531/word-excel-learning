@@ -228,8 +228,8 @@
     "en": "Keyboard shortcuts"
   },
   "sc_version": {
-    "ja": "使っているバージョン",
-    "en": "Your version"
+    "ja": "使用可能なバージョン",
+    "en": "Available in"
   },
   "sc_all": {
     "ja": "すべて表示",
