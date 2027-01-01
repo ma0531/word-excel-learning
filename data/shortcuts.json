@@ -1,0 +1,1008 @@
+{
+  "note": "2027年1月時点の Microsoft 公式のショートカット一覧などをもとにしています。アプリの更新、会社の設定、キーボードの種類によって動作が変わることがあります。最新情報は公式サイトで確認してください。",
+  "versions": [
+    {
+      "id": "m365",
+      "name": "Microsoft 365"
+    },
+    {
+      "id": "2024",
+      "name": "2024"
+    },
+    {
+      "id": "2021",
+      "name": "2021"
+    },
+    {
+      "id": "2019",
+      "name": "2019"
+    }
+  ],
+  "legend": [
+    {
+      "mark": "○",
+      "text": "そのキーで使える（Web版は表のキーと同じ）"
+    },
+    {
+      "mark": "×",
+      "text": "使えない、または別の動作になる"
+    },
+    {
+      "mark": "？",
+      "text": "公式情報で確認できていない"
+    },
+    {
+      "mark": "—",
+      "text": "公式の一覧に記載がない（使えないとは限らない）"
+    }
+  ],
+  "apps": {
+    "word": {
+      "lead": "Word のショートカットキーを、使っているバージョンに合わせて調べられます。",
+      "url": "https://support.microsoft.com/ja-jp/office/95ef89dd-7142-4b50-afb2-f762f663ceb2",
+      "categories": [
+        {
+          "id": "file",
+          "title": "ファイル・画面",
+          "items": [
+            {
+              "key": "Ctrl + N",
+              "action": "新しい文書を作る",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + O",
+              "action": "ファイルを開く",
+              "mac": null,
+              "web": null,
+              "note": "Web版では、ブラウザー側の「開く」が動く"
+            },
+            {
+              "key": "Ctrl + S",
+              "action": "上書き保存",
+              "mac": null,
+              "web": null,
+              "note": "Web版は自動で保存される"
+            },
+            {
+              "key": "F12",
+              "action": "名前を付けて保存",
+              "mac": "Cmd + Shift + S",
+              "web": null
+            },
+            {
+              "key": "Ctrl + P",
+              "action": "印刷",
+              "mac": "Cmd + P",
+              "web": "Ctrl + P"
+            },
+            {
+              "key": "Ctrl + W",
+              "action": "文書を閉じる",
+              "mac": "Cmd + F4",
+              "web": null
+            },
+            {
+              "key": "Ctrl + F1",
+              "action": "リボンの表示/非表示",
+              "mac": "Cmd + Option + R",
+              "web": "Ctrl + F3"
+            },
+            {
+              "key": "Alt + Q",
+              "action": "検索ボックスで機能を探す",
+              "mac": null,
+              "web": "Alt + Q",
+              "note": "古い版では「操作アシスト」と表示される"
+            }
+          ]
+        },
+        {
+          "id": "edit",
+          "title": "編集・貼り付け",
+          "items": [
+            {
+              "key": "Ctrl + Z",
+              "action": "元に戻す",
+              "mac": "Cmd + Z",
+              "web": "Ctrl + Z"
+            },
+            {
+              "key": "Ctrl + Y",
+              "action": "やり直し・繰り返し",
+              "mac": "Cmd + Y",
+              "web": "Ctrl + Y"
+            },
+            {
+              "key": "F4",
+              "action": "直前の操作を繰り返す",
+              "mac": null,
+              "web": null,
+              "note": "Mac の F4 は「貼り付け」"
+            },
+            {
+              "key": "Ctrl + X",
+              "action": "切り取り",
+              "mac": "Cmd + X",
+              "web": "Ctrl + X"
+            },
+            {
+              "key": "Ctrl + C",
+              "action": "コピー",
+              "mac": "Cmd + C",
+              "web": "Ctrl + C"
+            },
+            {
+              "key": "Ctrl + V",
+              "action": "貼り付け",
+              "mac": "Cmd + V",
+              "web": "Ctrl + V"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "文字だけを貼り付け",
+              "mac": "Cmd + Shift + V",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "2021・2019 では「書式の貼り付け」になる"
+            },
+            {
+              "key": "Ctrl + Alt + C",
+              "action": "書式のコピー",
+              "mac": "Cmd + Option + C",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "2021・2019 では Ctrl + Shift + C"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "書式の貼り付け",
+              "mac": "Cmd + Option + V",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "2021・2019 では「形式を選択して貼り付け」が開く"
+            },
+            {
+              "key": "Ctrl + Shift + C",
+              "action": "書式のコピー（以前のキー）",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "365・2024 では Ctrl + Alt + C に変更"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "書式の貼り付け（以前のキー）",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "365・2024 では Ctrl + Alt + V に変更"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "形式を選択して貼り付け（以前のキー）",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "365・2024 では「ホーム」→「貼り付け」の▼から選ぶ。Mac は Cmd + Control + V"
+            },
+            {
+              "key": "Ctrl + F",
+              "action": "検索",
+              "mac": "Cmd + F",
+              "web": "Ctrl + F"
+            },
+            {
+              "key": "Ctrl + H",
+              "action": "置換",
+              "mac": "Control + H",
+              "web": "Ctrl + H"
+            },
+            {
+              "key": "Shift + Enter",
+              "action": "段落を変えずに改行する",
+              "mac": "Shift + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Enter",
+              "action": "改ページを入れる",
+              "mac": "Cmd + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + K",
+              "action": "ハイパーリンクを挿入",
+              "mac": null,
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "移動・選択",
+          "items": [
+            {
+              "key": "Ctrl + A",
+              "action": "すべて選択",
+              "mac": "Cmd + A",
+              "web": "Ctrl + A"
+            },
+            {
+              "key": "Ctrl + Home",
+              "action": "文書の先頭へ",
+              "mac": "Cmd + Home",
+              "web": "Ctrl + Home"
+            },
+            {
+              "key": "Ctrl + End",
+              "action": "文書の末尾へ",
+              "mac": "Cmd + End",
+              "web": "Ctrl + End"
+            },
+            {
+              "key": "Home / End",
+              "action": "行の先頭/末尾へ",
+              "mac": "Cmd + ← / →",
+              "web": "Home / End"
+            },
+            {
+              "key": "Ctrl + ← / →",
+              "action": "単語ごとに移動",
+              "mac": "Option + ← / →",
+              "web": "Ctrl + ← / →"
+            },
+            {
+              "key": "Ctrl + Shift + ← / →",
+              "action": "単語ごとに選択",
+              "mac": "Shift + Option + ← / →",
+              "web": "Ctrl + Shift + ← / →"
+            },
+            {
+              "key": "Ctrl + G",
+              "action": "ページなどへジャンプ",
+              "mac": "Cmd + Option + G",
+              "web": null,
+              "note": "F5 でも同じ。Web版の Ctrl + G は「検索」"
+            },
+            {
+              "key": "Shift + F5",
+              "action": "前に編集した位置へ戻る",
+              "mac": "Shift + F5",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "font",
+          "title": "文字の書式",
+          "items": [
+            {
+              "key": "Ctrl + B",
+              "action": "太字",
+              "mac": "Cmd + B",
+              "web": "Ctrl + B"
+            },
+            {
+              "key": "Ctrl + I",
+              "action": "斜体",
+              "mac": "Cmd + I",
+              "web": "Ctrl + I"
+            },
+            {
+              "key": "Ctrl + U",
+              "action": "下線",
+              "mac": "Cmd + U",
+              "web": "Ctrl + U"
+            },
+            {
+              "key": "Ctrl + ] / [",
+              "action": "文字を1ポイント大きく/小さく",
+              "mac": "Cmd + ] / [",
+              "web": "Ctrl + ] / ["
+            },
+            {
+              "key": "Ctrl + Shift + > / <",
+              "action": "文字を大きく/小さく",
+              "mac": "Cmd + Shift + > / <",
+              "web": null
+            },
+            {
+              "key": "Ctrl + D",
+              "action": "「フォント」画面を開く",
+              "mac": "Cmd + D",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Space",
+              "action": "文字の書式を解除",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Shift + F3",
+              "action": "大文字/小文字を切り替える",
+              "mac": "Shift + F3",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "para",
+          "title": "段落・スタイル",
+          "items": [
+            {
+              "key": "Ctrl + L",
+              "action": "左揃え",
+              "mac": "Cmd + L",
+              "web": "Ctrl + L"
+            },
+            {
+              "key": "Ctrl + E",
+              "action": "中央揃え",
+              "mac": "Cmd + E",
+              "web": "Ctrl + E"
+            },
+            {
+              "key": "Ctrl + R",
+              "action": "右揃え",
+              "mac": "Cmd + R",
+              "web": "Ctrl + R"
+            },
+            {
+              "key": "Ctrl + J",
+              "action": "両端揃え",
+              "mac": "Cmd + J",
+              "web": "Ctrl + J"
+            },
+            {
+              "key": "Ctrl + 1 / 2 / 5",
+              "action": "行間を1行/2行/1.5行にする",
+              "mac": "Cmd + 1 / 2 / 5",
+              "web": null
+            },
+            {
+              "key": "Ctrl + M",
+              "action": "左インデントを増やす",
+              "mac": "Control + Shift + M",
+              "web": null
+            },
+            {
+              "key": "Ctrl + T",
+              "action": "ぶら下げインデントを付ける",
+              "mac": "Cmd + T",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Q",
+              "action": "段落の書式を解除",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + L",
+              "action": "箇条書きにする",
+              "mac": "Cmd + Shift + L",
+              "web": "Ctrl + ."
+            },
+            {
+              "key": "Ctrl + Alt + 1 / 2 / 3",
+              "action": "見出し1/2/3を適用",
+              "mac": "Cmd + Option + 1 / 2 / 3",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + N",
+              "action": "標準スタイルに戻す",
+              "mac": "Cmd + Shift + N",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + 8",
+              "action": "編集記号の表示/非表示",
+              "mac": null,
+              "web": null,
+              "note": "テンキーの 8 は使えない"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "title": "校閲・長い文書",
+          "items": [
+            {
+              "key": "F7",
+              "action": "スペルチェックと文章校正",
+              "mac": "F7",
+              "web": null
+            },
+            {
+              "key": "Shift + F7",
+              "action": "類義語を調べる",
+              "mac": "Shift + F7",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + M",
+              "action": "コメントを挿入",
+              "mac": "Cmd + Option + A",
+              "web": "Ctrl + Alt + M",
+              "note": "Web版はコメント欄を開いているときに使える"
+            },
+            {
+              "key": "Ctrl + Shift + E",
+              "action": "変更履歴の記録をオン/オフ",
+              "mac": "Cmd + Shift + E",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + F",
+              "action": "脚注を挿入",
+              "mac": "Cmd + Option + F",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + D",
+              "action": "文末脚注を挿入",
+              "mac": "Cmd + Option + E",
+              "web": null
+            },
+            {
+              "key": "F9",
+              "action": "選んだフィールド（目次など）を更新",
+              "mac": "F9",
+              "web": null
+            },
+            {
+              "key": "Alt + F9",
+              "action": "フィールドコードの表示切り替え",
+              "mac": "Option + F9",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + P / O / N",
+              "action": "印刷レイアウト/アウトライン/下書き表示",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + S",
+              "action": "画面を上下に分割/解除",
+              "mac": null,
+              "web": null
+            }
+          ]
+        }
+      ]
+    },
+    "excel": {
+      "lead": "Excel のショートカットキーを、使っているバージョンに合わせて調べられます。",
+      "url": "https://support.microsoft.com/ja-jp/office/1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "categories": [
+        {
+          "id": "file",
+          "title": "ファイル・画面",
+          "items": [
+            {
+              "key": "Ctrl + N",
+              "action": "新しいブックを作る",
+              "mac": "Cmd + N",
+              "web": null
+            },
+            {
+              "key": "Ctrl + O",
+              "action": "ブックを開く",
+              "mac": "Cmd + O",
+              "web": "Ctrl + O",
+              "note": "Web版では、ブラウザー側の「開く」が動くことがある"
+            },
+            {
+              "key": "Ctrl + S",
+              "action": "上書き保存",
+              "mac": "Cmd + S",
+              "web": null,
+              "note": "Web版は自動で保存される"
+            },
+            {
+              "key": "F12",
+              "action": "名前を付けて保存",
+              "mac": "Cmd + Shift + S",
+              "web": "Alt + F2"
+            },
+            {
+              "key": "Ctrl + P",
+              "action": "印刷",
+              "mac": "Cmd + P",
+              "web": "Ctrl + P"
+            },
+            {
+              "key": "Ctrl + W",
+              "action": "ブックを閉じる",
+              "mac": "Cmd + W",
+              "web": "Ctrl + W"
+            },
+            {
+              "key": "Ctrl + F1",
+              "action": "リボンの表示/非表示",
+              "mac": "Cmd + Option + R",
+              "web": "Ctrl + F1"
+            },
+            {
+              "key": "Alt + Q",
+              "action": "検索ボックスで機能を探す",
+              "mac": null,
+              "web": "Alt + Q",
+              "note": "古い版では「操作アシスト」と表示される"
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "入力・編集・貼り付け",
+          "items": [
+            {
+              "key": "F2",
+              "action": "セルを編集する",
+              "mac": "F2",
+              "web": "F2"
+            },
+            {
+              "key": "Alt + Enter",
+              "action": "セルの中で改行する",
+              "mac": "Option + Return",
+              "web": "Alt + Enter"
+            },
+            {
+              "key": "Ctrl + Enter",
+              "action": "選んだ範囲に同じ値を入れる",
+              "mac": "Cmd + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + D",
+              "action": "上のセルをコピー",
+              "mac": "Cmd + D",
+              "web": null
+            },
+            {
+              "key": "Ctrl + R",
+              "action": "左のセルをコピー",
+              "mac": "Cmd + R",
+              "web": null
+            },
+            {
+              "key": "Ctrl + E",
+              "action": "フラッシュフィル",
+              "mac": "Ctrl + E",
+              "web": "Ctrl + E"
+            },
+            {
+              "key": "Ctrl + ;",
+              "action": "今日の日付を入れる",
+              "mac": "Ctrl + ;",
+              "web": "Ctrl + ;"
+            },
+            {
+              "key": "Ctrl + :",
+              "action": "現在の時刻を入れる",
+              "mac": "Cmd + ;",
+              "web": "Ctrl + Shift + ;"
+            },
+            {
+              "key": "Ctrl + Z",
+              "action": "元に戻す",
+              "mac": "Cmd + Z",
+              "web": "Ctrl + Z"
+            },
+            {
+              "key": "Ctrl + Y",
+              "action": "やり直し・繰り返し",
+              "mac": "Cmd + Y",
+              "web": "Ctrl + Y"
+            },
+            {
+              "key": "Ctrl + X",
+              "action": "切り取り",
+              "mac": "Cmd + X",
+              "web": "Ctrl + X"
+            },
+            {
+              "key": "Ctrl + C",
+              "action": "コピー",
+              "mac": "Cmd + C",
+              "web": "Ctrl + C"
+            },
+            {
+              "key": "Ctrl + V",
+              "action": "貼り付け",
+              "mac": "Cmd + V",
+              "web": "Ctrl + V"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "値だけを貼り付け",
+              "mac": null,
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "unknown": [
+                "2024"
+              ],
+              "note": "Excel の中でコピーしたときの動作。使えない版では Ctrl + Alt + V → V → Enter"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "形式を選択して貼り付け",
+              "mac": "Cmd + Ctrl + V",
+              "web": null
+            },
+            {
+              "key": "Ctrl + F",
+              "action": "検索",
+              "mac": "Cmd + F",
+              "web": "Ctrl + F"
+            },
+            {
+              "key": "Ctrl + H",
+              "action": "置換",
+              "mac": "Ctrl + H",
+              "web": null
+            },
+            {
+              "key": "Ctrl + K",
+              "action": "ハイパーリンクを挿入",
+              "mac": "Cmd + K",
+              "web": "Ctrl + K"
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "移動・選択・シート",
+          "items": [
+            {
+              "key": "Ctrl + 矢印キー",
+              "action": "データの端まで移動",
+              "mac": "Cmd + 矢印キー",
+              "web": "Ctrl + ← / →"
+            },
+            {
+              "key": "Ctrl + Shift + 矢印キー",
+              "action": "データの端まで選択",
+              "mac": "Shift + Cmd + 矢印キー",
+              "web": "Ctrl + Shift + ← / →"
+            },
+            {
+              "key": "Ctrl + Home",
+              "action": "シートの先頭（A1）へ",
+              "mac": "Ctrl + Home",
+              "web": "Ctrl + Home"
+            },
+            {
+              "key": "Ctrl + End",
+              "action": "データの最後のセルへ",
+              "mac": "Ctrl + End",
+              "web": "Ctrl + End"
+            },
+            {
+              "key": "Ctrl + G",
+              "action": "指定したセルへジャンプ",
+              "mac": "Ctrl + G",
+              "web": "Ctrl + G",
+              "note": "デスクトップ版は F5 でも同じ"
+            },
+            {
+              "key": "Ctrl + A",
+              "action": "表全体/シート全体を選択",
+              "mac": "Cmd + A",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Space",
+              "action": "列全体を選択",
+              "mac": "Ctrl + Space",
+              "web": "Ctrl + Space"
+            },
+            {
+              "key": "Shift + Space",
+              "action": "行全体を選択",
+              "mac": "Shift + Space",
+              "web": "Shift + Space",
+              "note": "日本語入力がオンのときは働かないことがある"
+            },
+            {
+              "key": "Alt + ;",
+              "action": "見えているセルだけを選択",
+              "mac": "Shift + Cmd + *",
+              "web": null
+            },
+            {
+              "key": "Ctrl + PageDown",
+              "action": "次のシートへ",
+              "mac": "Ctrl + PageDown",
+              "web": "Ctrl + PageDown",
+              "note": "Web版では、ブラウザーによって Ctrl + Alt + PageDown"
+            },
+            {
+              "key": "Ctrl + PageUp",
+              "action": "前のシートへ",
+              "mac": "Option + ←",
+              "web": "Ctrl + PageUp",
+              "note": "Web版では、ブラウザーによって Ctrl + Alt + PageUp"
+            },
+            {
+              "key": "Shift + F11",
+              "action": "新しいシートを挿入",
+              "mac": "Shift + F11",
+              "web": "Shift + F11"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "title": "書式・行と列",
+          "items": [
+            {
+              "key": "Ctrl + 1",
+              "action": "セルの書式設定を開く",
+              "mac": "Cmd + 1",
+              "web": "Ctrl + 1"
+            },
+            {
+              "key": "Ctrl + B",
+              "action": "太字",
+              "mac": "Cmd + B",
+              "web": "Ctrl + B"
+            },
+            {
+              "key": "Ctrl + I",
+              "action": "斜体",
+              "mac": "Cmd + I",
+              "web": "Ctrl + I"
+            },
+            {
+              "key": "Ctrl + U",
+              "action": "下線",
+              "mac": "Cmd + U",
+              "web": "Ctrl + U"
+            },
+            {
+              "key": "Ctrl + 5",
+              "action": "取り消し線",
+              "mac": "Shift + Cmd + X",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + 1",
+              "action": "桁区切りの数値にする",
+              "mac": "Ctrl + Shift + 1",
+              "web": "Ctrl + Shift + 1"
+            },
+            {
+              "key": "Ctrl + Shift + 4",
+              "action": "通貨の形式にする",
+              "mac": "Ctrl + Shift + 4",
+              "web": "Ctrl + Shift + 4"
+            },
+            {
+              "key": "Ctrl + Shift + 5",
+              "action": "パーセントの形式にする",
+              "mac": "Ctrl + Shift + 5",
+              "web": "Ctrl + Shift + 5"
+            },
+            {
+              "key": "Ctrl + Shift + 3",
+              "action": "日付の形式にする",
+              "mac": "Ctrl + Shift + 3",
+              "web": "Ctrl + Shift + 3"
+            },
+            {
+              "key": "Ctrl + Shift + 6",
+              "action": "外枠の罫線を引く",
+              "mac": "Cmd + Option + 0",
+              "web": "Ctrl + Shift + 6"
+            },
+            {
+              "key": "Ctrl + 9",
+              "action": "行を非表示",
+              "mac": "Ctrl + 9",
+              "web": "Ctrl + 9"
+            },
+            {
+              "key": "Ctrl + 0",
+              "action": "列を非表示",
+              "mac": "Ctrl + 0",
+              "web": "Ctrl + 0"
+            },
+            {
+              "key": "Ctrl + Shift + +",
+              "action": "セル・行・列を挿入",
+              "mac": "Ctrl + Shift + =",
+              "web": "Ctrl + +",
+              "note": "テンキーの + なら Shift は不要"
+            },
+            {
+              "key": "Ctrl + -",
+              "action": "セル・行・列を削除",
+              "mac": "Cmd + -",
+              "web": "Ctrl + -"
+            },
+            {
+              "key": "Alt + Shift + →",
+              "action": "行や列をグループ化",
+              "mac": "Cmd + Shift + K",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "formula",
+          "title": "数式・関数",
+          "items": [
+            {
+              "key": "Alt + Shift + =",
+              "action": "オートSUM",
+              "mac": "Shift + Cmd + T",
+              "web": "Alt + Shift + =",
+              "note": "日本語キーボードの場合。英語キーボードは Alt + ="
+            },
+            {
+              "key": "F4",
+              "action": "$ の付け方（絶対参照）を切り替える",
+              "mac": "Cmd + T",
+              "web": "F4",
+              "note": "数式を入力しているときに使う"
+            },
+            {
+              "key": "Shift + F3",
+              "action": "関数の挿入",
+              "mac": "Shift + F3",
+              "web": "Shift + F3"
+            },
+            {
+              "key": "F9",
+              "action": "再計算",
+              "mac": "F9",
+              "web": "F9"
+            },
+            {
+              "key": "Ctrl + `",
+              "action": "数式の表示/非表示",
+              "mac": "Ctrl + `",
+              "web": null,
+              "note": "英語キーボードの場合。日本語キーボードでは「数式」→「数式の表示」が確実"
+            },
+            {
+              "key": "Ctrl + F3",
+              "action": "名前の管理",
+              "mac": "Cmd + F3",
+              "web": null
+            },
+            {
+              "key": "F3",
+              "action": "名前の貼り付け",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + U",
+              "action": "数式バーを広げる/縮める",
+              "mac": "Ctrl + Shift + U",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "title": "表・グラフ・データ",
+          "items": [
+            {
+              "key": "Ctrl + T",
+              "action": "テーブルを作る",
+              "mac": "Ctrl + T",
+              "web": "Ctrl + L"
+            },
+            {
+              "key": "Ctrl + Shift + L",
+              "action": "フィルターの設定/解除",
+              "mac": "Cmd + Shift + F",
+              "web": "Ctrl + Shift + L"
+            },
+            {
+              "key": "Alt + ↓",
+              "action": "フィルターやリストを開く",
+              "mac": "Option + ↓",
+              "web": "Alt + ↓"
+            },
+            {
+              "key": "Ctrl + Q",
+              "action": "クイック分析",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Alt + F1",
+              "action": "シート内にグラフを作る",
+              "mac": null,
+              "web": "Alt + F1"
+            },
+            {
+              "key": "F11",
+              "action": "別のシートにグラフを作る",
+              "mac": "F11",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + F5",
+              "action": "データをすべて更新",
+              "mac": null,
+              "web": "Ctrl + Alt + F5"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "title": "校閲・マクロ",
+          "items": [
+            {
+              "key": "Ctrl + Shift + F2",
+              "action": "返信できるコメントを付ける",
+              "mac": "Cmd + Shift + F2",
+              "web": "Ctrl + Shift + F2",
+              "no": [
+                "2019"
+              ],
+              "note": "2019 には会話形式のコメントがない"
+            },
+            {
+              "key": "Shift + F2",
+              "action": "メモを付ける・編集する",
+              "mac": "Shift + F2",
+              "web": "Shift + F2",
+              "note": "2019 では「コメント」と呼ばれる"
+            },
+            {
+              "key": "F7",
+              "action": "スペルチェック",
+              "mac": "F7",
+              "web": null
+            },
+            {
+              "key": "Alt + F8",
+              "action": "マクロの一覧",
+              "mac": "Option + F8",
+              "web": null
+            },
+            {
+              "key": "Alt + F11",
+              "action": "VBAエディターを開く",
+              "mac": "Option + F11",
+              "web": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

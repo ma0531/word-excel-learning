@@ -219,6 +219,62 @@
     "ja": "Microsoft 365 クイズ：{title}",
     "en": "Microsoft 365 Quiz: {title}"
   },
+  "sc_title": {
+    "ja": "{app} ショートカット一覧",
+    "en": "{app} Keyboard Shortcuts"
+  },
+  "sc_crumb": {
+    "ja": "ショートカット一覧",
+    "en": "Keyboard shortcuts"
+  },
+  "sc_version": {
+    "ja": "使っているバージョン",
+    "en": "Your version"
+  },
+  "sc_all": {
+    "ja": "すべて表示",
+    "en": "Show all"
+  },
+  "sc_web": {
+    "ja": "Web版",
+    "en": "Web"
+  },
+  "sc_mac": {
+    "ja": "Mac（365）",
+    "en": "Mac (365)"
+  },
+  "sc_search": {
+    "ja": "キーワード検索",
+    "en": "Search"
+  },
+  "sc_search_hint": {
+    "ja": "例：貼り付け、Ctrl + C",
+    "en": "e.g. paste, Ctrl + C"
+  },
+  "sc_key": {
+    "ja": "キー（Windows）",
+    "en": "Key (Windows)"
+  },
+  "sc_windows_note": {
+    "ja": "365・2024・2021・2019 の列は Windows のデスクトップ版です。バージョンを選ぶと、使えると確認できたものだけを表示します。",
+    "en": "The 365, 2024, 2021 and 2019 columns are for the Windows desktop apps. Choosing a version shows only shortcuts confirmed to work."
+  },
+  "sc_official": {
+    "ja": "{app} の公式ショートカット一覧（Microsoft）",
+    "en": "Official {app} shortcut list (Microsoft)"
+  },
+  "sc_home_desc": {
+    "ja": "Microsoft 365・2024・2021・2019・Web版・Mac で使えるかを、表で確認できます。",
+    "en": "Check which shortcuts work in Microsoft 365, 2024, 2021, 2019, on the web and on a Mac."
+  },
+  "sc_course_desc": {
+    "ja": "バージョンごとに使えるかどうかを表で確認できます。",
+    "en": "See which shortcuts work in each version."
+  },
+  "js_sc_count": {
+    "ja": "{total} 件中 {n} 件を表示",
+    "en": "Showing {n} of {total}"
+  },
   "cert_title": {
     "ja": "Word・Excel関連の資格一覧",
     "en": "Word & Excel Certifications"

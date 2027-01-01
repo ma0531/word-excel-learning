@@ -46,6 +46,11 @@ def mixed_quiz():
 
 
 @freezer.register_generator
+def shortcuts():
+    yield from course()
+
+
+@freezer.register_generator
 def m365():
     yield from _langs()
 

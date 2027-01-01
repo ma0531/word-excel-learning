@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sc_title', app=course.name) }}{% endblock %}
+{% block body_class %}theme-{{ course.id }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('course', app_id=course.id) }}">{{ course.name }}</a> › {{ t('sc_crumb') }}</nav>
+<h1 class="page-title">{{ t('sc_title', app=course.name) }}</h1>
+<p class="lead">{{ sc.lead }}</p>
+<p class="notice">{{ data.note }}</p>
+
+{# 絞り込みは JavaScript が使えるときだけ表示する #}
+<form class="sc-filter" id="sc-filter" hidden>
+  <label>{{ t('sc_version') }}
+    <select id="sc-version">
+      <option value="">{{ t('sc_all') }}</option>
+      {% for v in data.versions %}<option value="{{ v.id }}">{{ v.name if v.id == 'm365' else course.name ~ ' ' ~ v.name }}</option>{% endfor %}
+      <option value="web">{{ t('sc_web') }}</option>
+      <option value="mac">{{ t('sc_mac') }}</option>
+    </select>
+  </label>
+  <label>{{ t('sc_search') }}
+    <input type="search" id="sc-search" placeholder="{{ t('sc_search_hint') }}">
+  </label>
+  <p class="meta" id="sc-count" role="status"></p>
+</form>
+
+<ul class="sc-legend">
+  {% for l in data.legend %}<li><strong>{{ l.mark }}</strong> {{ l.text }}</li>{% endfor %}
+</ul>
+<p class="meta">{{ t('sc_windows_note') }}</p>
+
+{% for cat in sc.categories %}
+<section class="sc-cat" id="{{ cat.id }}">
+  <h2 class="section-title">{{ cat.title }}</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ cat.title }}">
+  <table class="sc-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ t('sc_key') }}</th><th scope="col">{{ t('shortcut_action') }}</th>
+        {% for v in data.versions %}<th scope="col" class="sc-mark">{{ '365' if v.id == 'm365' else v.name }}</th>{% endfor %}
+        <th scope="col">{{ t('sc_web') }}</th><th scope="col">{{ t('sc_mac') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for it in cat["items"] %}
+      {% set no = it.no or [] %}{% set unknown = it.unknown or [] %}
+      <tr data-avail="{% for v in data.versions if v.id not in no and v.id not in unknown %}{{ v.id }} {% endfor %}{{ 'web ' if it.web }}{{ 'mac' if it.mac }}">
+        <th scope="row"><kbd>{{ it.key }}</kbd></th>
+        <td>{{ it.action }}{% if it.note %}<span class="sc-note">{{ it.note }}</span>{% endif %}</td>
+        {% for v in data.versions %}
+        {% if v.id in no %}<td class="sc-mark is-no">×</td>{% elif v.id in unknown %}<td class="sc-mark is-unknown">？</td>{% else %}<td class="sc-mark is-yes">○</td>{% endif %}
+        {% endfor %}
+        <td>{% if not it.web %}—{% elif it.web == it.key %}<span class="is-yes">○</span>{% else %}<kbd>{{ it.web }}</kbd>{% endif %}</td>
+        <td>{% if it.mac %}<kbd>{{ it.mac }}</kbd>{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endfor %}
+
+<div class="quiz-links">
+  <p><a href="{{ sc.url }}" target="_blank" rel="noopener">{{ t('sc_official', app=course.name) }}</a></p>
+  <p><a href="{{ lurl('shortcuts', app_id=other.id) }}">{{ t('sc_title', app=other.name) }}</a></p>
+  <p><a href="{{ lurl('course', app_id=course.id) }}">{{ t('back_to_course', app=course.name) }}</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/shortcuts.js') }}"></script>{% endblock %}

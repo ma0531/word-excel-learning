@@ -14,5 +14,6 @@ Word・Excel 学習サイト（Flask + Frozen-Flask、GitHub Pages で公開）�
 - 日本語と英語の2言語対応。日本語はルート（/word/...）、英語は /en/ 以下（/en/word/...）。データは日本語が `data/*.json`、英語が `data/en/*.json`。画面の文言は `data/ui.json`（ja/en）に置き、テンプレートでは `t('キー')`、リンクは `lurl()` を使う。
 - 日本語のレッスン・クイズを追加・変更したら、`data/en/` の同じ位置にも英訳を追加する（レッスンの id、クイズの順番と `answer` をそろえる）。
 - Microsoft 365 の単元は `data/m365.json`（英語は `data/en/m365.json`）。`units[]` ごとに `lessons` と `quiz`（各問題に `level` を付ける）を持つ。プラン内容や対応機能は変わりやすいので、変更時は公式情報で確認し、`note` の確認時期も更新する。
+- ショートカット一覧は `data/shortcuts.json`（英語は `data/en/shortcuts.json`）。`no` は使えない版、`unknown` は未確認の版で、書かなければ使える扱い。`web`・`mac` はキーを書き、公式の一覧に記載がなければ `null`。レッスン側の `shortcuts` と食い違わないようにする。
 - Androidアプリは `android/`（Kotlin + WebView、サイトを `assets/site/` に同梱）。`data/` やテンプレートを変えたら `python tools/build_android_assets.py` を実行して同梱サイトも更新する。`assets/site/` は自動生成なので直接編集しない。
 - GA4 の測定IDは `data/site.json` の `ga4_measurement_id` に入れる（空なら計測タグは出ない）。Androidアプリ用の書き出しではタグを入れない。

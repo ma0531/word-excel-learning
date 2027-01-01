@@ -1572,12 +1572,12 @@
           ],
           "shortcuts": [
             [
-              "Ctrl + Shift + C",
-              "Copy formatting"
+              "Ctrl + Alt + C",
+              "Copy formatting (Microsoft 365 / 2024; Ctrl + Shift + C in 2021 and earlier)"
             ],
             [
-              "Ctrl + Shift + V",
-              "Paste formatting"
+              "Ctrl + Alt + V",
+              "Paste formatting (Microsoft 365 / 2024; Ctrl + Shift + V in 2021 and earlier)"
             ]
           ],
           "figures": []

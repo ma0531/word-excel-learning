@@ -308,6 +308,20 @@ def m365_quiz(lang, unit_id):
     )
 
 
+@route("/<any(word,excel):app_id>/shortcuts/")
+def shortcuts(lang, app_id):
+    """ショートカット一覧（バージョン別の対応表）"""
+    data = load_json("shortcuts", lang)
+    other_id = next(a for a in APPS if a != app_id)
+    return render_template(
+        "shortcuts.html",
+        course=get_course(app_id, lang),
+        other=get_course(other_id, lang),
+        data=data,
+        sc=data["apps"][app_id],
+    )
+
+
 @route("/certifications/")
 def certifications(lang):
     return render_template("certifications.html", data=load_json("certifications", lang))

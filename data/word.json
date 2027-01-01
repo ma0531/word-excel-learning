@@ -1559,12 +1559,12 @@
           ],
           "shortcuts": [
             [
-              "Ctrl + Shift + C",
-              "書式のコピー"
+              "Ctrl + Alt + C",
+              "書式のコピー（365・2024。2021以前は Ctrl + Shift + C）"
             ],
             [
-              "Ctrl + Shift + V",
-              "書式の貼り付け"
+              "Ctrl + Alt + V",
+              "書式の貼り付け（365・2024。2021以前は Ctrl + Shift + V）"
             ]
           ]
         },

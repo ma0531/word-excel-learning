@@ -24,6 +24,13 @@
   {% endfor %}
 </div>
 
+<section class="sub-links">
+  <a class="sub-link" href="{{ lurl('shortcuts', app_id=course.id) }}">
+    <h3>{{ t('sc_title', app=course.name) }}</h3>
+    <p>{{ t('sc_course_desc') }}</p>
+  </a>
+</section>
+
 <div class="mixed-quiz">
   <h2>{{ t('mixed_title') }}</h2>
   <p>{{ t('mixed_desc') }}</p>

@@ -12,6 +12,7 @@ Python（Flask）で作成し、Frozen-Flask で静的 HTML に書き出して G
   4. 知っていると一目置かれる知識
 - **クイズモード**：レベル別クイズ＋全レベルからランダム 10 問の総合クイズ（解説・復習付き）
 - **Microsoft 365 単元**：365 でできること・できないこと、365 の Word / Excel、個人向け・法人向けプランの違い（単元ごとのクイズ付き）
+- **ショートカット一覧**：Word / Excel それぞれの一覧表。365・2024・2021・2019・Web版・Mac で使えるかを確認でき、バージョンやキーワードで絞り込める
 - **資格一覧／資格詳細**：MOS、日商PC検定などの比較と詳細
 - **おすすめ学習サイト**：PowerPoint・Outlook なども含むオフィス系の学習サイト紹介
 - 学習済みチェックとクイズの最高記録をブラウザ（localStorage）に保存
@@ -35,6 +36,7 @@ freeze.py              静的サイト書き出し（GitHub Pages 用）
 data/word.json         Word のレッスンとクイズ
 data/excel.json        Excel のレッスンとクイズ
 data/departments.json  部署別ページ（部署ごとの知識トピックとクイズ）
+data/shortcuts.json    ショートカット一覧（バージョン別の対応）
 data/m365.json         Microsoft 365 の単元（レッスンとクイズ）
 data/certifications.json  資格一覧
 data/sites.json        おすすめ学習サイト

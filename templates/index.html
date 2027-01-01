@@ -52,6 +52,13 @@
 </section>
 
 <section class="sub-links">
+  <div class="sub-link">
+    <h3>{{ t('sc_crumb') }}</h3>
+    <p>{{ t('sc_home_desc') }}</p>
+    <div class="sc-home-links">
+      {% for c in courses %}<a class="lg-link theme-{{ c.id }}" href="{{ lurl('shortcuts', app_id=c.id) }}" aria-label="{{ t('sc_title', app=c.name) }}">{{ c.name }}</a>{% endfor %}
+    </div>
+  </div>
   <a class="sub-link" href="{{ lurl('departments') }}">
     <h3>{{ t('home_dept_title') }}</h3>
     <p>{{ t('home_dept_desc') }}</p>

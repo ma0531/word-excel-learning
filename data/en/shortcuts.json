@@ -1,0 +1,1008 @@
+{
+  "note": "Based on Microsoft's official shortcut lists and other sources as of January 2027. Behavior may vary with app updates, organization settings and keyboard layout. Check the official site for the latest information.",
+  "versions": [
+    {
+      "id": "m365",
+      "name": "Microsoft 365"
+    },
+    {
+      "id": "2024",
+      "name": "2024"
+    },
+    {
+      "id": "2021",
+      "name": "2021"
+    },
+    {
+      "id": "2019",
+      "name": "2019"
+    }
+  ],
+  "legend": [
+    {
+      "mark": "○",
+      "text": "Works with this key (on the web, the same key as Windows)"
+    },
+    {
+      "mark": "×",
+      "text": "Doesn't work, or does something else"
+    },
+    {
+      "mark": "？",
+      "text": "Not confirmed in official information"
+    },
+    {
+      "mark": "—",
+      "text": "Not in the official list (it may still work)"
+    }
+  ],
+  "apps": {
+    "word": {
+      "lead": "Find Word keyboard shortcuts that work in your version.",
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-word-95ef89dd-7142-4b50-afb2-f762f663ceb2",
+      "categories": [
+        {
+          "id": "file",
+          "title": "Files and window",
+          "items": [
+            {
+              "key": "Ctrl + N",
+              "action": "Create a new document",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + O",
+              "action": "Open a file",
+              "mac": null,
+              "web": null,
+              "note": "On the web, this triggers the browser's own Open command"
+            },
+            {
+              "key": "Ctrl + S",
+              "action": "Save",
+              "mac": null,
+              "web": null,
+              "note": "Word for the web saves automatically"
+            },
+            {
+              "key": "F12",
+              "action": "Save As",
+              "mac": "Cmd + Shift + S",
+              "web": null
+            },
+            {
+              "key": "Ctrl + P",
+              "action": "Print",
+              "mac": "Cmd + P",
+              "web": "Ctrl + P"
+            },
+            {
+              "key": "Ctrl + W",
+              "action": "Close the document",
+              "mac": "Cmd + F4",
+              "web": null
+            },
+            {
+              "key": "Ctrl + F1",
+              "action": "Show or hide the ribbon",
+              "mac": "Cmd + Option + R",
+              "web": "Ctrl + F3"
+            },
+            {
+              "key": "Alt + Q",
+              "action": "Search for a command",
+              "mac": null,
+              "web": "Alt + Q",
+              "note": "Called Tell Me in some older versions"
+            }
+          ]
+        },
+        {
+          "id": "edit",
+          "title": "Editing and pasting",
+          "items": [
+            {
+              "key": "Ctrl + Z",
+              "action": "Undo",
+              "mac": "Cmd + Z",
+              "web": "Ctrl + Z"
+            },
+            {
+              "key": "Ctrl + Y",
+              "action": "Redo or repeat",
+              "mac": "Cmd + Y",
+              "web": "Ctrl + Y"
+            },
+            {
+              "key": "F4",
+              "action": "Repeat the last action",
+              "mac": null,
+              "web": null,
+              "note": "On a Mac, F4 pastes"
+            },
+            {
+              "key": "Ctrl + X",
+              "action": "Cut",
+              "mac": "Cmd + X",
+              "web": "Ctrl + X"
+            },
+            {
+              "key": "Ctrl + C",
+              "action": "Copy",
+              "mac": "Cmd + C",
+              "web": "Ctrl + C"
+            },
+            {
+              "key": "Ctrl + V",
+              "action": "Paste",
+              "mac": "Cmd + V",
+              "web": "Ctrl + V"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "Paste text only",
+              "mac": "Cmd + Shift + V",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "In 2021 and 2019, this pastes formatting instead"
+            },
+            {
+              "key": "Ctrl + Alt + C",
+              "action": "Copy formatting",
+              "mac": "Cmd + Option + C",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "In 2021 and 2019, use Ctrl + Shift + C"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "Paste formatting",
+              "mac": "Cmd + Option + V",
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "note": "In 2021 and 2019, this opens Paste Special"
+            },
+            {
+              "key": "Ctrl + Shift + C",
+              "action": "Copy formatting (older key)",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "Changed to Ctrl + Alt + C in Microsoft 365 and 2024"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "Paste formatting (older key)",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "Changed to Ctrl + Alt + V in Microsoft 365 and 2024"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "Open Paste Special (older key)",
+              "mac": null,
+              "web": null,
+              "no": [
+                "m365",
+                "2024"
+              ],
+              "note": "In Microsoft 365 and 2024, use the arrow under Home → Paste. On a Mac, press Cmd + Control + V"
+            },
+            {
+              "key": "Ctrl + F",
+              "action": "Find",
+              "mac": "Cmd + F",
+              "web": "Ctrl + F"
+            },
+            {
+              "key": "Ctrl + H",
+              "action": "Replace",
+              "mac": "Control + H",
+              "web": "Ctrl + H"
+            },
+            {
+              "key": "Shift + Enter",
+              "action": "Insert a line break",
+              "mac": "Shift + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Enter",
+              "action": "Insert a page break",
+              "mac": "Cmd + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + K",
+              "action": "Insert a hyperlink",
+              "mac": null,
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "Moving and selecting",
+          "items": [
+            {
+              "key": "Ctrl + A",
+              "action": "Select all",
+              "mac": "Cmd + A",
+              "web": "Ctrl + A"
+            },
+            {
+              "key": "Ctrl + Home",
+              "action": "Go to the beginning",
+              "mac": "Cmd + Home",
+              "web": "Ctrl + Home"
+            },
+            {
+              "key": "Ctrl + End",
+              "action": "Go to the end",
+              "mac": "Cmd + End",
+              "web": "Ctrl + End"
+            },
+            {
+              "key": "Home / End",
+              "action": "Go to the start or end of the line",
+              "mac": "Cmd + ← / →",
+              "web": "Home / End"
+            },
+            {
+              "key": "Ctrl + ← / →",
+              "action": "Move by word",
+              "mac": "Option + ← / →",
+              "web": "Ctrl + ← / →"
+            },
+            {
+              "key": "Ctrl + Shift + ← / →",
+              "action": "Select by word",
+              "mac": "Shift + Option + ← / →",
+              "web": "Ctrl + Shift + ← / →"
+            },
+            {
+              "key": "Ctrl + G",
+              "action": "Go to a page or item",
+              "mac": "Cmd + Option + G",
+              "web": null,
+              "note": "F5 does the same. On the web, Ctrl + G opens Find"
+            },
+            {
+              "key": "Shift + F5",
+              "action": "Return to the previous edit",
+              "mac": "Shift + F5",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "font",
+          "title": "Text formatting",
+          "items": [
+            {
+              "key": "Ctrl + B",
+              "action": "Bold",
+              "mac": "Cmd + B",
+              "web": "Ctrl + B"
+            },
+            {
+              "key": "Ctrl + I",
+              "action": "Italic",
+              "mac": "Cmd + I",
+              "web": "Ctrl + I"
+            },
+            {
+              "key": "Ctrl + U",
+              "action": "Underline",
+              "mac": "Cmd + U",
+              "web": "Ctrl + U"
+            },
+            {
+              "key": "Ctrl + ] / [",
+              "action": "Increase or decrease font size by 1 point",
+              "mac": "Cmd + ] / [",
+              "web": "Ctrl + ] / ["
+            },
+            {
+              "key": "Ctrl + Shift + > / <",
+              "action": "Increase or decrease font size",
+              "mac": "Cmd + Shift + > / <",
+              "web": null
+            },
+            {
+              "key": "Ctrl + D",
+              "action": "Open the Font dialog box",
+              "mac": "Cmd + D",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Space",
+              "action": "Clear character formatting",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Shift + F3",
+              "action": "Change case",
+              "mac": "Shift + F3",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "para",
+          "title": "Paragraphs and styles",
+          "items": [
+            {
+              "key": "Ctrl + L",
+              "action": "Align left",
+              "mac": "Cmd + L",
+              "web": "Ctrl + L"
+            },
+            {
+              "key": "Ctrl + E",
+              "action": "Center",
+              "mac": "Cmd + E",
+              "web": "Ctrl + E"
+            },
+            {
+              "key": "Ctrl + R",
+              "action": "Align right",
+              "mac": "Cmd + R",
+              "web": "Ctrl + R"
+            },
+            {
+              "key": "Ctrl + J",
+              "action": "Justify",
+              "mac": "Cmd + J",
+              "web": "Ctrl + J"
+            },
+            {
+              "key": "Ctrl + 1 / 2 / 5",
+              "action": "Set single, double or 1.5 line spacing",
+              "mac": "Cmd + 1 / 2 / 5",
+              "web": null
+            },
+            {
+              "key": "Ctrl + M",
+              "action": "Increase the left indent",
+              "mac": "Control + Shift + M",
+              "web": null
+            },
+            {
+              "key": "Ctrl + T",
+              "action": "Create a hanging indent",
+              "mac": "Cmd + T",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Q",
+              "action": "Clear paragraph formatting",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + L",
+              "action": "Apply a bulleted list",
+              "mac": "Cmd + Shift + L",
+              "web": "Ctrl + ."
+            },
+            {
+              "key": "Ctrl + Alt + 1 / 2 / 3",
+              "action": "Apply Heading 1, 2 or 3",
+              "mac": "Cmd + Option + 1 / 2 / 3",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + N",
+              "action": "Apply the Normal style",
+              "mac": "Cmd + Shift + N",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + 8",
+              "action": "Show or hide formatting marks",
+              "mac": null,
+              "web": null,
+              "note": "Don't use the numeric keypad"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "title": "Review and long documents",
+          "items": [
+            {
+              "key": "F7",
+              "action": "Check spelling and grammar",
+              "mac": "F7",
+              "web": null
+            },
+            {
+              "key": "Shift + F7",
+              "action": "Open the thesaurus",
+              "mac": "Shift + F7",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + M",
+              "action": "Insert a comment",
+              "mac": "Cmd + Option + A",
+              "web": "Ctrl + Alt + M",
+              "note": "On the web, this works when the Comments pane is open"
+            },
+            {
+              "key": "Ctrl + Shift + E",
+              "action": "Turn Track Changes on or off",
+              "mac": "Cmd + Shift + E",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + F",
+              "action": "Insert a footnote",
+              "mac": "Cmd + Option + F",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + D",
+              "action": "Insert an endnote",
+              "mac": "Cmd + Option + E",
+              "web": null
+            },
+            {
+              "key": "F9",
+              "action": "Update selected fields, such as a table of contents",
+              "mac": "F9",
+              "web": null
+            },
+            {
+              "key": "Alt + F9",
+              "action": "Show or hide field codes",
+              "mac": "Option + F9",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + P / O / N",
+              "action": "Switch to Print Layout, Outline or Draft view",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + S",
+              "action": "Split the window or remove the split",
+              "mac": null,
+              "web": null
+            }
+          ]
+        }
+      ]
+    },
+    "excel": {
+      "lead": "Find Excel keyboard shortcuts that work in your version.",
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "categories": [
+        {
+          "id": "file",
+          "title": "Files and window",
+          "items": [
+            {
+              "key": "Ctrl + N",
+              "action": "Create a new workbook",
+              "mac": "Cmd + N",
+              "web": null
+            },
+            {
+              "key": "Ctrl + O",
+              "action": "Open a workbook",
+              "mac": "Cmd + O",
+              "web": "Ctrl + O",
+              "note": "On the web, the browser's own Open command may run instead"
+            },
+            {
+              "key": "Ctrl + S",
+              "action": "Save",
+              "mac": "Cmd + S",
+              "web": null,
+              "note": "Excel for the web saves automatically"
+            },
+            {
+              "key": "F12",
+              "action": "Save As",
+              "mac": "Cmd + Shift + S",
+              "web": "Alt + F2"
+            },
+            {
+              "key": "Ctrl + P",
+              "action": "Print",
+              "mac": "Cmd + P",
+              "web": "Ctrl + P"
+            },
+            {
+              "key": "Ctrl + W",
+              "action": "Close the workbook",
+              "mac": "Cmd + W",
+              "web": "Ctrl + W"
+            },
+            {
+              "key": "Ctrl + F1",
+              "action": "Show or hide the ribbon",
+              "mac": "Cmd + Option + R",
+              "web": "Ctrl + F1"
+            },
+            {
+              "key": "Alt + Q",
+              "action": "Search for a command",
+              "mac": null,
+              "web": "Alt + Q",
+              "note": "Called Tell Me in some older versions"
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Entering, editing and pasting",
+          "items": [
+            {
+              "key": "F2",
+              "action": "Edit the cell",
+              "mac": "F2",
+              "web": "F2"
+            },
+            {
+              "key": "Alt + Enter",
+              "action": "Start a new line in the cell",
+              "mac": "Option + Return",
+              "web": "Alt + Enter"
+            },
+            {
+              "key": "Ctrl + Enter",
+              "action": "Fill the selected cells with the same entry",
+              "mac": "Cmd + Return",
+              "web": null
+            },
+            {
+              "key": "Ctrl + D",
+              "action": "Copy the cell above",
+              "mac": "Cmd + D",
+              "web": null
+            },
+            {
+              "key": "Ctrl + R",
+              "action": "Copy the cell to the left",
+              "mac": "Cmd + R",
+              "web": null
+            },
+            {
+              "key": "Ctrl + E",
+              "action": "Flash Fill",
+              "mac": "Ctrl + E",
+              "web": "Ctrl + E"
+            },
+            {
+              "key": "Ctrl + ;",
+              "action": "Enter today's date",
+              "mac": "Ctrl + ;",
+              "web": "Ctrl + ;"
+            },
+            {
+              "key": "Ctrl + Shift + :",
+              "action": "Enter the current time",
+              "mac": "Cmd + ;",
+              "web": "Ctrl + Shift + ;"
+            },
+            {
+              "key": "Ctrl + Z",
+              "action": "Undo",
+              "mac": "Cmd + Z",
+              "web": "Ctrl + Z"
+            },
+            {
+              "key": "Ctrl + Y",
+              "action": "Redo or repeat",
+              "mac": "Cmd + Y",
+              "web": "Ctrl + Y"
+            },
+            {
+              "key": "Ctrl + X",
+              "action": "Cut",
+              "mac": "Cmd + X",
+              "web": "Ctrl + X"
+            },
+            {
+              "key": "Ctrl + C",
+              "action": "Copy",
+              "mac": "Cmd + C",
+              "web": "Ctrl + C"
+            },
+            {
+              "key": "Ctrl + V",
+              "action": "Paste",
+              "mac": "Cmd + V",
+              "web": "Ctrl + V"
+            },
+            {
+              "key": "Ctrl + Shift + V",
+              "action": "Paste values only",
+              "mac": null,
+              "web": null,
+              "no": [
+                "2021",
+                "2019"
+              ],
+              "unknown": [
+                "2024"
+              ],
+              "note": "Applies to cells copied within Excel. Otherwise, press Ctrl + Alt + V, then V, then Enter"
+            },
+            {
+              "key": "Ctrl + Alt + V",
+              "action": "Open Paste Special",
+              "mac": "Cmd + Ctrl + V",
+              "web": null
+            },
+            {
+              "key": "Ctrl + F",
+              "action": "Find",
+              "mac": "Cmd + F",
+              "web": "Ctrl + F"
+            },
+            {
+              "key": "Ctrl + H",
+              "action": "Replace",
+              "mac": "Ctrl + H",
+              "web": null
+            },
+            {
+              "key": "Ctrl + K",
+              "action": "Insert a hyperlink",
+              "mac": "Cmd + K",
+              "web": "Ctrl + K"
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "Moving, selecting and sheets",
+          "items": [
+            {
+              "key": "Ctrl + arrow keys",
+              "action": "Move to the edge of the data",
+              "mac": "Cmd + arrow keys",
+              "web": "Ctrl + ← / →"
+            },
+            {
+              "key": "Ctrl + Shift + arrow keys",
+              "action": "Select to the edge of the data",
+              "mac": "Shift + Cmd + arrow keys",
+              "web": "Ctrl + Shift + ← / →"
+            },
+            {
+              "key": "Ctrl + Home",
+              "action": "Go to the start of the sheet (A1)",
+              "mac": "Ctrl + Home",
+              "web": "Ctrl + Home"
+            },
+            {
+              "key": "Ctrl + End",
+              "action": "Go to the last used cell",
+              "mac": "Ctrl + End",
+              "web": "Ctrl + End"
+            },
+            {
+              "key": "Ctrl + G",
+              "action": "Go to a cell",
+              "mac": "Ctrl + G",
+              "web": "Ctrl + G",
+              "note": "F5 does the same in the desktop app"
+            },
+            {
+              "key": "Ctrl + A",
+              "action": "Select the table or whole sheet",
+              "mac": "Cmd + A",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Space",
+              "action": "Select the entire column",
+              "mac": "Ctrl + Space",
+              "web": "Ctrl + Space"
+            },
+            {
+              "key": "Shift + Space",
+              "action": "Select the entire row",
+              "mac": "Shift + Space",
+              "web": "Shift + Space",
+              "note": "May not work while a Japanese input method is on"
+            },
+            {
+              "key": "Alt + ;",
+              "action": "Select visible cells only",
+              "mac": "Shift + Cmd + *",
+              "web": null
+            },
+            {
+              "key": "Ctrl + PageDown",
+              "action": "Go to the next sheet",
+              "mac": "Ctrl + PageDown",
+              "web": "Ctrl + PageDown",
+              "note": "On the web, some browsers need Ctrl + Alt + PageDown"
+            },
+            {
+              "key": "Ctrl + PageUp",
+              "action": "Go to the previous sheet",
+              "mac": "Option + ←",
+              "web": "Ctrl + PageUp",
+              "note": "On the web, some browsers need Ctrl + Alt + PageUp"
+            },
+            {
+              "key": "Shift + F11",
+              "action": "Insert a new sheet",
+              "mac": "Shift + F11",
+              "web": "Shift + F11"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "title": "Formatting, rows and columns",
+          "items": [
+            {
+              "key": "Ctrl + 1",
+              "action": "Open Format Cells",
+              "mac": "Cmd + 1",
+              "web": "Ctrl + 1"
+            },
+            {
+              "key": "Ctrl + B",
+              "action": "Bold",
+              "mac": "Cmd + B",
+              "web": "Ctrl + B"
+            },
+            {
+              "key": "Ctrl + I",
+              "action": "Italic",
+              "mac": "Cmd + I",
+              "web": "Ctrl + I"
+            },
+            {
+              "key": "Ctrl + U",
+              "action": "Underline",
+              "mac": "Cmd + U",
+              "web": "Ctrl + U"
+            },
+            {
+              "key": "Ctrl + 5",
+              "action": "Strikethrough",
+              "mac": "Shift + Cmd + X",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + 1",
+              "action": "Apply the number format with separators",
+              "mac": "Ctrl + Shift + 1",
+              "web": "Ctrl + Shift + 1"
+            },
+            {
+              "key": "Ctrl + Shift + 4",
+              "action": "Apply the currency format",
+              "mac": "Ctrl + Shift + 4",
+              "web": "Ctrl + Shift + 4"
+            },
+            {
+              "key": "Ctrl + Shift + 5",
+              "action": "Apply the percentage format",
+              "mac": "Ctrl + Shift + 5",
+              "web": "Ctrl + Shift + 5"
+            },
+            {
+              "key": "Ctrl + Shift + 3",
+              "action": "Apply the date format",
+              "mac": "Ctrl + Shift + 3",
+              "web": "Ctrl + Shift + 3"
+            },
+            {
+              "key": "Ctrl + Shift + &",
+              "action": "Add an outline border",
+              "mac": "Cmd + Option + 0",
+              "web": "Ctrl + Shift + &"
+            },
+            {
+              "key": "Ctrl + 9",
+              "action": "Hide rows",
+              "mac": "Ctrl + 9",
+              "web": "Ctrl + 9"
+            },
+            {
+              "key": "Ctrl + 0",
+              "action": "Hide columns",
+              "mac": "Ctrl + 0",
+              "web": "Ctrl + 0"
+            },
+            {
+              "key": "Ctrl + Shift + +",
+              "action": "Insert cells, rows or columns",
+              "mac": "Ctrl + Shift + =",
+              "web": "Ctrl + +",
+              "note": "With the numeric keypad +, Shift isn't needed"
+            },
+            {
+              "key": "Ctrl + -",
+              "action": "Delete cells, rows or columns",
+              "mac": "Cmd + -",
+              "web": "Ctrl + -"
+            },
+            {
+              "key": "Alt + Shift + →",
+              "action": "Group rows or columns",
+              "mac": "Cmd + Shift + K",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "formula",
+          "title": "Formulas and functions",
+          "items": [
+            {
+              "key": "Alt + =",
+              "action": "AutoSum",
+              "mac": "Shift + Cmd + T",
+              "web": "Alt + =",
+              "note": "For a US keyboard; Japanese keyboards also need Shift"
+            },
+            {
+              "key": "F4",
+              "action": "Switch between relative and absolute references",
+              "mac": "Cmd + T",
+              "web": "F4",
+              "note": "Use while editing a formula"
+            },
+            {
+              "key": "Shift + F3",
+              "action": "Insert a function",
+              "mac": "Shift + F3",
+              "web": "Shift + F3"
+            },
+            {
+              "key": "F9",
+              "action": "Recalculate",
+              "mac": "F9",
+              "web": "F9"
+            },
+            {
+              "key": "Ctrl + `",
+              "action": "Show or hide formulas",
+              "mac": "Ctrl + `",
+              "web": null,
+              "note": "For a US keyboard"
+            },
+            {
+              "key": "Ctrl + F3",
+              "action": "Open Name Manager",
+              "mac": "Cmd + F3",
+              "web": null
+            },
+            {
+              "key": "F3",
+              "action": "Paste a defined name",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Ctrl + Shift + U",
+              "action": "Expand or collapse the formula bar",
+              "mac": "Ctrl + Shift + U",
+              "web": null
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Tables, charts and data",
+          "items": [
+            {
+              "key": "Ctrl + T",
+              "action": "Create a table",
+              "mac": "Ctrl + T",
+              "web": "Ctrl + L"
+            },
+            {
+              "key": "Ctrl + Shift + L",
+              "action": "Turn filters on or off",
+              "mac": "Cmd + Shift + F",
+              "web": "Ctrl + Shift + L"
+            },
+            {
+              "key": "Alt + ↓",
+              "action": "Open a filter menu or drop-down list",
+              "mac": "Option + ↓",
+              "web": "Alt + ↓"
+            },
+            {
+              "key": "Ctrl + Q",
+              "action": "Quick Analysis",
+              "mac": null,
+              "web": null
+            },
+            {
+              "key": "Alt + F1",
+              "action": "Create a chart on the sheet",
+              "mac": null,
+              "web": "Alt + F1"
+            },
+            {
+              "key": "F11",
+              "action": "Create a chart on a new sheet",
+              "mac": "F11",
+              "web": null
+            },
+            {
+              "key": "Ctrl + Alt + F5",
+              "action": "Refresh all data",
+              "mac": null,
+              "web": "Ctrl + Alt + F5"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "title": "Review and macros",
+          "items": [
+            {
+              "key": "Ctrl + Shift + F2",
+              "action": "Add a threaded comment",
+              "mac": "Cmd + Shift + F2",
+              "web": "Ctrl + Shift + F2",
+              "no": [
+                "2019"
+              ],
+              "note": "Excel 2019 doesn't have threaded comments"
+            },
+            {
+              "key": "Shift + F2",
+              "action": "Add or edit a note",
+              "mac": "Shift + F2",
+              "web": "Shift + F2",
+              "note": "Called a comment in Excel 2019"
+            },
+            {
+              "key": "F7",
+              "action": "Check spelling",
+              "mac": "F7",
+              "web": null
+            },
+            {
+              "key": "Alt + F8",
+              "action": "Open the macro list",
+              "mac": "Option + F8",
+              "web": null
+            },
+            {
+              "key": "Alt + F11",
+              "action": "Open the VBA editor",
+              "mac": "Option + F11",
+              "web": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
