@@ -2845,7 +2845,7 @@
           "body": [
             "LET lets you name intermediate results within a formula and reuse them (Microsoft 365 / Excel 2021 or later).",
             "Example: =LET(net, B2*C2, net*1.1) … reusing the intermediate result as \"net\" makes long formulas easier to read.",
-            "Combine LAMBDA (Microsoft 365) with Define Name to create your own custom functions."
+            "Combine LAMBDA (Microsoft 365 / Excel 2024 or later) with Define Name to create your own custom functions."
           ],
           "points": [
             "If you write the same calculation several times in one formula, LET can tidy it up"
@@ -3006,7 +3006,7 @@
           "title": "TEXTJOIN and TEXTSPLIT",
           "body": [
             "TEXTJOIN (Excel 2019 and later) joins text in a range with a delimiter. Example: =TEXTJOIN(\", \",TRUE,A2:A6) joins non-blank cells into \"Tokyo, Osaka, Nagoya\".",
-            "TEXTSPLIT (Microsoft 365) does the reverse, splitting text into multiple cells at a delimiter."
+            "TEXTSPLIT (Microsoft 365 / Excel 2024 or later) does the reverse, splitting text into multiple cells at a delimiter."
           ],
           "points": [
             "TEXTJOIN with a range is faster and less error-prone than chaining cells with &"
