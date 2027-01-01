@@ -3,13 +3,16 @@ package io.github.ma0531.wordexcel
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -30,7 +33,9 @@ class MainActivity : ComponentActivity() {
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // サイトの背景は常に明るいので、端末がダークモードでもバーの文字は濃い色にする
+        val barStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         super.onCreate(savedInstanceState)
 
         val assetLoader = WebViewAssetLoader.Builder()
@@ -44,11 +49,20 @@ class MainActivity : ComponentActivity() {
             settings.allowContentAccess = false
             webViewClient = SiteClient(assetLoader)
         }
-        setContentView(webView)
+        // WebView 自身の余白（padding）は表示に反映されないため、外枠に入れて外枠側に余白を付ける
+        val container = FrameLayout(this).apply {
+            setBackgroundColor(Color.WHITE)
+            addView(webView)
+        }
+        setContentView(container)
 
-        // ステータスバー・ナビゲーションバーに内容が重ならないよう余白を付ける
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        // ステータスバー・ナビゲーションバー・カメラ穴・キーボードに内容が重ならないようにする
+        ViewCompat.setOnApplyWindowInsetsListener(container) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
