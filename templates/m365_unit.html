@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_lesson.html" import lesson_article with context %}
+{% block title %}{{ data.name }} {{ unit.title }}{% endblock %}
+{% block body_class %}theme-{{ unit.theme }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › <a href="{{ lurl('m365') }}">{{ data.name }}</a> › {{ t('m365_unit', n=no) }}</nav>
+<div class="level-head">
+  <span class="unit-badge">{{ t('m365_unit', n=no) }}</span>
+  <h1 class="page-title">{{ unit.title }}</h1>
+</div>
+<p class="lead">{{ unit.summary }}</p>
+<p class="notice">{{ data.note }}</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>{{ t('toc') }}</h2>
+    <ol>
+      {% for ls in unit.lessons %}
+      <li><a href="#{{ ls.id }}">{{ ls.title }}</a></li>
+      {% endfor %}
+    </ol>
+    <p class="progress-text" data-level-progress="m365-{{ unit.id }}" data-total="{{ unit.lessons | length }}"></p>
+  </aside>
+
+  <div class="lessons">
+    {% for ls in unit.lessons %}
+{{ lesson_article(ls, loop.index, "m365-" ~ unit.id ~ "-" ~ ls.id) }}
+    {% endfor %}
+
+    <div class="next-step">
+      <p>{{ t('next_step_text') }}</p>
+      <a class="btn" href="{{ lurl('m365_quiz', unit_id=unit.id) }}">{{ t('m365_take_quiz') }}</a>
+      {% if next_unit %}
+      <a class="btn btn-outline" href="{{ lurl('m365_unit', unit_id=next_unit.id) }}">{{ t('m365_next_unit', title=next_unit.title) }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_figure.html" import figure %}
+{% from "_lesson.html" import lesson_article with context %}
 {% block title %}{{ course.name }} Lv.{{ lv.level }} {{ lv.title }}{% endblock %}
 {% block body_class %}theme-{{ course.id }}{% endblock %}
 {% block content %}
@@ -23,30 +23,7 @@
 
   <div class="lessons">
     {% for ls in lv.lessons %}
-    <article class="lesson" id="{{ ls.id }}">
-      <h2><span class="lesson-no">{{ loop.index }}</span>{{ ls.title }}</h2>
-      {% for p in ls.body %}<p>{{ p }}</p>{% endfor %}
-      {% for fig in ls.figures %}{{ figure(fig) }}{% endfor %}
-      {% if ls.points %}
-      <div class="points">
-        <h3>{{ t('points') }}</h3>
-        <ul>{% for pt in ls.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-      </div>
-      {% endif %}
-      {% if ls.shortcuts %}
-      <table class="shortcuts">
-        <thead><tr><th>{{ t('shortcut_key') }}</th><th>{{ t('shortcut_action') }}</th></tr></thead>
-        <tbody>
-          {% for key, desc in ls.shortcuts %}
-          <tr><td><kbd>{{ key }}</kbd></td><td>{{ desc }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endif %}
-      <label class="done-check">
-        <input type="checkbox" data-lesson-key="{{ course.id }}-{{ lv.level }}-{{ ls.id }}"> {{ t('mark_done') }}
-      </label>
-    </article>
+{{ lesson_article(ls, loop.index, course.id ~ "-" ~ lv.level ~ "-" ~ ls.id) }}
     {% endfor %}
 
     <div class="next-step">

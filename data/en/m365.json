@@ -1,0 +1,1695 @@
+{
+  "id": "m365",
+  "name": "Microsoft 365",
+  "title": "Learn Word and Excel in Microsoft 365",
+  "tagline": "What Microsoft 365 can and can't do, and how the plans differ",
+  "lead": "Four units cover features and limits specific to Microsoft 365 and the differences between home and business plans. Each unit has a quiz.",
+  "note": "This unit is based on information as of January 2027. Features, plans and terms may change. Always check the official site for the latest information, including prices.",
+  "units": [
+    {
+      "id": "basics",
+      "theme": "m365",
+      "title": "What Microsoft 365 Can and Can't Do",
+      "summary": "Understand how Microsoft 365 works and how it differs from one-time-purchase Office.",
+      "lessons": [
+        {
+          "id": "what-is",
+          "title": "What is Microsoft 365?",
+          "body": [
+            "Microsoft 365 is a subscription, paid monthly or yearly, that combines apps such as Word and Excel with services such as OneDrive cloud storage.",
+            "While you subscribe, you keep receiving new features and security updates. It used to be called Office 365, a name that some business plans still use.",
+            "A one-time purchase such as Office 2024 can be used without a subscription, but it doesn't gain new features after you buy it."
+          ],
+          "points": [
+            "Microsoft 365 stays current while you subscribe; one-time purchases keep the features they shipped with",
+            "Available features depend on your plan, your device and your organization's settings"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "three-apps",
+          "title": "Desktop, web and mobile apps",
+          "body": [
+            "There are three ways to use Word and Excel: desktop apps installed on a computer, web apps used in a browser, and mobile apps for phones and tablets.",
+            "The web apps offer basic features even with a free Microsoft account. However, tasks such as mail merge and running macros need the desktop apps."
+          ],
+          "points": [
+            "Some business plans don't include the desktop apps",
+            "If you can't find a feature on the web, open the file in the desktop app"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Comparing the three types of apps",
+              "head": [
+                "Item",
+                "Desktop",
+                "Web",
+                "Mobile"
+              ],
+              "rows": [
+                [
+                  "Where it runs",
+                  "Windows and Mac",
+                  "Web browser",
+                  "Phones and tablets"
+                ],
+                [
+                  "Installation",
+                  "Required",
+                  "Not required",
+                  "Install the app"
+                ],
+                [
+                  "Range of features",
+                  "Widest",
+                  "Basic and common features",
+                  "Mainly viewing and light editing"
+                ],
+                [
+                  "Running VBA macros",
+                  "Yes",
+                  "No",
+                  "No"
+                ],
+                [
+                  "Working offline",
+                  "Yes (periodic connection needed)",
+                  "Generally no",
+                  "Limited, such as files saved on the device"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "can-do",
+          "title": "What you can do because it's Microsoft 365",
+          "body": [
+            "The strengths of Microsoft 365 are its latest features, cloud integration and use across multiple devices."
+          ],
+          "points": [
+            "AutoSave works when the file is stored in OneDrive or SharePoint",
+            "Copilot and Python in Excel aren't available with every plan or environment"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Examples of what Microsoft 365 makes possible",
+              "head": [
+                "What you can do",
+                "Details",
+                "Example at work"
+              ],
+              "rows": [
+                [
+                  "Keep getting new features",
+                  "Feature updates arrive while you subscribe",
+                  "Summarize with newer functions such as GROUPBY"
+                ],
+                [
+                  "AutoSave and version history",
+                  "Saves cloud files automatically and lets you restore earlier versions",
+                  "Recover a report someone overwrote"
+                ],
+                [
+                  "Work together in real time",
+                  "Several people edit the same file",
+                  "Departments fill in a budget at the same time"
+                ],
+                [
+                  "Use multiple devices",
+                  "On personal plans, up to 5 devices at once per person",
+                  "Check a document while you're out"
+                ],
+                [
+                  "Get help from AI",
+                  "With an eligible plan, Copilot can draft and analyze",
+                  "Summarize meeting notes"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cannot-do",
+          "title": "What Microsoft 365 can't do",
+          "body": [
+            "A subscription doesn't make everything possible. Learn these limits before they cause trouble at work."
+          ],
+          "points": [
+            "When something doesn't work, check your plan, app type, file location and organization settings, in that order",
+            "Before sharing a file that uses new functions, check the other person's Excel version"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Limits and workarounds",
+              "head": [
+                "Limit",
+                "Reason",
+                "What to do"
+              ],
+              "rows": [
+                [
+                  "Keep editing in the desktop apps after the subscription ends",
+                  "The apps switch to reduced functionality mode, mainly for viewing and printing",
+                  "Renew, or use the free web apps"
+                ],
+                [
+                  "Stay offline indefinitely",
+                  "A periodic connection is needed to verify the subscription",
+                  "Connect at least once a month"
+                ],
+                [
+                  "Run VBA macros on the web or mobile",
+                  "VBA is a desktop feature",
+                  "Open the file in the desktop app"
+                ],
+                [
+                  "Calculate new functions in older Excel",
+                  "Older versions don't have the function and may show #NAME?",
+                  "Share pasted values or use older functions"
+                ],
+                [
+                  "Trust AI answers without checking",
+                  "Copilot can produce incorrect content",
+                  "Check against sources and calculations"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vs-onetime",
+          "title": "Comparing with one-time-purchase Office",
+          "body": [
+            "Decide based on whether you need new features and collaboration, how many devices you use and for how long. If you only need a fixed set of features on one computer, a one-time purchase may suit you."
+          ],
+          "points": [
+            "One-time purchases also have an end-of-support date, so security updates don't continue forever",
+            "One-time purchases don't include a free upgrade to the next version"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Microsoft 365 and Office 2024",
+              "head": [
+                "Item",
+                "Microsoft 365",
+                "One-time purchase (Office 2024)"
+              ],
+              "rows": [
+                [
+                  "Payment",
+                  "Monthly or yearly",
+                  "Once"
+                ],
+                [
+                  "New features",
+                  "Included while subscribed",
+                  "No"
+                ],
+                [
+                  "Security updates",
+                  "Included while subscribed",
+                  "Included during the support period"
+                ],
+                [
+                  "Devices",
+                  "Multiple (up to 5 at once per person on personal plans)",
+                  "A fixed number that varies by product and region"
+                ],
+                [
+                  "Extra OneDrive storage",
+                  "1 TB with Personal",
+                  "No"
+                ],
+                [
+                  "If you stop paying",
+                  "Editing is disabled",
+                  "You can keep using it"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "check-version",
+          "title": "Check your subscription and version",
+          "body": [
+            "If you can't find a feature described in a lesson, check your product and version. In the Windows desktop apps, go to File → Account and look at Product Information.",
+            "If it says Microsoft 365, you have a subscription; a year such as Office 2024 means a one-time purchase. Even with Microsoft 365, new features may arrive later if your organization controls update timing."
+          ],
+          "points": [
+            "On a work computer, check your administrator's rules before updating or changing settings"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "File tab",
+                "Account",
+                "Check Product Information",
+                "Update Options → Update Now"
+              ],
+              "caption": "Checking and updating your version (Windows)"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "level": 1,
+          "q": "Which describes how Microsoft 365 is licensed?",
+          "choices": [
+            "Buy once and receive new features forever",
+            "Subscribe monthly or yearly and receive updates while subscribed",
+            "It always comes with Windows",
+            "It is only for smartphones"
+          ],
+          "answer": 1,
+          "explanation": "Microsoft 365 is a subscription that provides new features and security updates while it's active."
+        },
+        {
+          "level": 1,
+          "q": "Which is true of Office 2024, the one-time purchase?",
+          "choices": [
+            "It includes a free upgrade to the next version",
+            "It gains new features every month",
+            "It doesn't gain new features after purchase",
+            "It includes 1 TB of OneDrive storage"
+          ],
+          "answer": 2,
+          "explanation": "Security updates are provided, but new features and free upgrades to the next version are not."
+        },
+        {
+          "level": 2,
+          "q": "Where can you run VBA macros?",
+          "choices": [
+            "Excel for desktop",
+            "Excel for the web",
+            "Excel on a phone",
+            "Any version of Excel"
+          ],
+          "answer": 0,
+          "explanation": "Running VBA requires the desktop app."
+        },
+        {
+          "level": 2,
+          "q": "AutoSave won't turn on. What should you check first?",
+          "choices": [
+            "The font",
+            "The page orientation",
+            "The number of sheets",
+            "Where the file is saved"
+          ],
+          "answer": 3,
+          "explanation": "AutoSave works for files stored in OneDrive or SharePoint."
+        },
+        {
+          "level": 2,
+          "q": "What happens to desktop Word after a personal Microsoft 365 subscription expires?",
+          "choices": [
+            "All documents are deleted immediately",
+            "You can view files but can't create, edit or save",
+            "Nothing changes",
+            "Word becomes a one-time purchase"
+          ],
+          "answer": 1,
+          "explanation": "Word enters reduced functionality mode. You can view and usually print, but not edit or save until you renew."
+        },
+        {
+          "level": 2,
+          "q": "Where in Windows desktop apps can you check whether you have Microsoft 365?",
+          "choices": [
+            "File → Account",
+            "Insert → Shapes",
+            "View → Zoom",
+            "Layout → Margins"
+          ],
+          "answer": 0,
+          "explanation": "Product Information on the Account page shows your product and version."
+        },
+        {
+          "level": 3,
+          "q": "You're sending a workbook with new Microsoft 365 functions to a client using older Excel. What should you do?",
+          "choices": [
+            "Send it as is",
+            "Change the extension to .txt",
+            "Prepare a copy with the results pasted as values",
+            "Change the sheet colors"
+          ],
+          "answer": 2,
+          "explanation": "Older Excel can't calculate new functions. Provide values or use older functions."
+        },
+        {
+          "level": 3,
+          "q": "Which is true about using Microsoft 365 desktop apps offline?",
+          "choices": [
+            "They stop the moment you disconnect",
+            "They need a periodic connection to verify the subscription",
+            "They work forever without ever connecting",
+            "You can only print"
+          ],
+          "answer": 1,
+          "explanation": "You can work offline, but features may be limited if you don't connect at least once a month."
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "theme": "word",
+      "title": "Word in Microsoft 365",
+      "summary": "Use cloud saving, co-authoring, dictation and Copilot in Word at work.",
+      "lessons": [
+        {
+          "id": "word-autosave",
+          "title": "AutoSave and version history",
+          "body": [
+            "When a document is stored in OneDrive or SharePoint, AutoSave at the top left turns on and saves your edits automatically.",
+            "If you delete something by mistake, open an earlier version from File → Info → Version History and restore it.",
+            "If you open a template file and start editing, the original is overwritten. Use Save a Copy first."
+          ],
+          "points": [
+            "With AutoSave on, Save a Copy appears in place of Save As"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "File tab",
+                "Info",
+                "Version History",
+                "Open the version you want",
+                "Restore"
+              ],
+              "caption": "Restoring an earlier version"
+            }
+          ]
+        },
+        {
+          "id": "word-coauthor",
+          "title": "Co-author a document",
+          "body": [
+            "Save the document to the cloud and invite people with Share at the top right. You can then edit together and see each other's cursors and changes.",
+            "When sharing, always choose whether people can edit or only view."
+          ],
+          "points": [
+            "Before sharing outside your organization, check the recipients, permissions and company rules",
+            "Email attachments create separate copies; a shared link keeps everyone in one document"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Save to OneDrive",
+                "Share at the top right",
+                "Enter the people",
+                "Choose permissions",
+                "Send"
+              ],
+              "caption": "Sharing a document"
+            }
+          ]
+        },
+        {
+          "id": "word-comments",
+          "title": "Ask for reviews with comments and mentions",
+          "body": [
+            "Select the text to review and choose Review → New Comment. People can reply, and you can resolve the thread when it's finished.",
+            "In a cloud document, type @ and a name in a comment to notify that person. Mentions are mainly used with work or school accounts."
+          ],
+          "points": [
+            "Use Track Changes for edits and comments for questions or requests"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Alt + M",
+              "Add a new comment (Windows)"
+            ]
+          ]
+        },
+        {
+          "id": "word-dictate",
+          "title": "Dictate and Transcribe",
+          "body": [
+            "Home → Dictate turns your speech into text as you talk, which is handy for quick drafts.",
+            "Transcribe converts recorded audio to text. With a supported plan and environment, it separates the text by speaker.",
+            "Both need an internet connection, and Transcribe has limits such as monthly usage."
+          ],
+          "points": [
+            "Before recording a meeting, get consent and check company rules",
+            "Always check names, numbers and technical terms"
+          ],
+          "shortcuts": [
+            [
+              "Alt + `",
+              "Start or stop dictation (Windows; may vary by keyboard)"
+            ]
+          ],
+          "tables": [
+            {
+              "caption": "Choosing between the two",
+              "head": [
+                "Feature",
+                "When to use it",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Dictate",
+                  "Writing by speaking",
+                  "Draft a report"
+                ],
+                [
+                  "Transcribe",
+                  "Turning a recording into text",
+                  "Record a meeting or interview"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "word-editor",
+          "title": "Check your writing with Editor",
+          "body": [
+            "Editor, on the Home or Review tab, lists spelling and grammar suggestions. A paid subscription offers more suggestions.",
+            "Available checks vary by language. Some languages have fewer checks than English."
+          ],
+          "points": [
+            "Suggestions aren't always right; use your own judgment for names and company terms",
+            "Before submitting, check names, dates and amounts yourself"
+          ],
+          "shortcuts": [
+            [
+              "F7",
+              "Start a spelling and grammar check (Windows)"
+            ]
+          ]
+        },
+        {
+          "id": "word-copilot",
+          "title": "Draft, summarize and rewrite with Copilot",
+          "body": [
+            "With an eligible plan, you can tell Copilot in Word to draft text, summarize long documents or rewrite passages.",
+            "Include the purpose, audience, content, and length or tone to get results closer to what you want.",
+            "Example: “Write a notice to clients about our year-end closure from December 29 to January 3. Keep it to about 100 words in a polite tone.”"
+          ],
+          "points": [
+            "On personal plans, AI features are only for the subscription owner and can't be shared with family",
+            "At work, access depends on your license and administrator settings",
+            "Follow company rules for confidential information and verify all facts and figures"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "word-web",
+          "title": "Strengths and limits of Word for the web",
+          "body": [
+            "Word for the web lets you open, edit and share without installing anything. Use the desktop app for detailed layouts and mail merge."
+          ],
+          "points": [
+            "If you need more features, choose Open in Desktop from the mode menu, such as Editing"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Which app to use",
+              "head": [
+                "Task",
+                "Web",
+                "Desktop"
+              ],
+              "rows": [
+                [
+                  "Typing and simple formatting",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Co-authoring and comments",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Mail merge",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "Creating and running macros",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "Finishing complex layouts",
+                  "Partly",
+                  "Yes"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "level": 2,
+          "q": "You made a major mistake in a Word document on OneDrive. Which feature restores an earlier state?",
+          "choices": [
+            "Version History",
+            "Mail Merge",
+            "Watermark",
+            "Ruler"
+          ],
+          "answer": 0,
+          "explanation": "Open an earlier version from File → Info → Version History and restore it."
+        },
+        {
+          "level": 2,
+          "q": "You want to create a document from a template file with AutoSave on. What should you do first to protect the original?",
+          "choices": [
+            "Delete all the text",
+            "Change the zoom",
+            "Use Save a Copy",
+            "Print it"
+          ],
+          "answer": 2,
+          "explanation": "With AutoSave, edits go straight to the original. Make a copy first."
+        },
+        {
+          "level": 2,
+          "q": "You want people to read a document but not change it. Which permission should you choose?",
+          "choices": [
+            "Can edit",
+            "Can view",
+            "Owner",
+            "Permissions can't be set"
+          ],
+          "answer": 1,
+          "explanation": "With Can view, people can read the document but not edit it."
+        },
+        {
+          "level": 3,
+          "q": "How can you notify a specific colleague in a comment?",
+          "choices": [
+            "Make the text red",
+            "Make the name bold",
+            "Create a copy for everyone",
+            "Type @ followed by the name"
+          ],
+          "answer": 3,
+          "explanation": "An @mention notifies that person."
+        },
+        {
+          "level": 3,
+          "q": "Which feature turns a recorded meeting into text?",
+          "choices": [
+            "Transcribe",
+            "Editor",
+            "SmartArt",
+            "AutoCorrect"
+          ],
+          "answer": 0,
+          "explanation": "Transcribe handles recordings; Dictate types as you speak."
+        },
+        {
+          "level": 3,
+          "q": "Which is the best prompt for a draft notice?",
+          "choices": [
+            "“Write something nice.”",
+            "“Document.”",
+            "“Write a polite notice to clients about our closure dates, in about 100 words.”",
+            "“Same as before.”"
+          ],
+          "answer": 2,
+          "explanation": "Stating the purpose, audience, content, length and tone gives a more useful draft."
+        },
+        {
+          "level": 3,
+          "q": "How should you handle a report created by Copilot?",
+          "choices": [
+            "No check is needed because AI wrote it",
+            "Verify facts and figures against the sources before using it",
+            "Only fix typos",
+            "Only check the text color"
+          ],
+          "answer": 1,
+          "explanation": "AI can make mistakes. The user is responsible for the final check."
+        },
+        {
+          "level": 2,
+          "q": "Which task needs the Word desktop app?",
+          "choices": [
+            "Typing text",
+            "Replying to comments",
+            "Opening a shared link",
+            "Mail merge"
+          ],
+          "answer": 3,
+          "explanation": "Word for the web can't run a mail merge, so use the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "theme": "excel",
+      "title": "Excel in Microsoft 365",
+      "summary": "Learn collaboration tools, newer functions, Python and Copilot in Excel.",
+      "lessons": [
+        {
+          "id": "excel-coauthor",
+          "title": "Co-authoring and Sheet Views",
+          "body": [
+            "Store a workbook in OneDrive or SharePoint and share it to let several people work at once. In desktop Excel, you need a Microsoft 365 subscription and AutoSave turned on.",
+            "Filtering or sorting during co-authoring can affect what others see. Use View → Sheet View → New to create your own view and filter without changing theirs."
+          ],
+          "points": [
+            "Supported formats are .xlsx, .xlsm and .xlsb; convert old .xls files to .xlsx",
+            "If you see “File is locked,” check the other person's Excel version and the file location",
+            "Sheet Views separate only the display; changes to cell values affect everyone"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Open a cloud workbook",
+                "View tab",
+                "New in Sheet View",
+                "Apply a filter"
+              ],
+              "caption": "Filtering in your own view"
+            }
+          ]
+        },
+        {
+          "id": "excel-show-changes",
+          "title": "See who changed what with Show Changes",
+          "body": [
+            "Review → Show Changes lists who changed which cell, when, and the old and new values in a shared workbook.",
+            "To check particular cells, right-click them and choose Show Changes."
+          ],
+          "points": [
+            "It only shows recent changes, up to 60 days",
+            "Use Version History to restore the whole workbook"
+          ],
+          "shortcuts": []
+        },
+        {
+          "id": "excel-functions",
+          "title": "Which version has which function?",
+          "body": [
+            "Some functions people think of as exclusive to Microsoft 365 also work in one-time-purchase versions. Choose functions that suit the recipient's version.",
+            "Even in Microsoft 365, a new function may not be available yet, depending on update timing."
+          ],
+          "points": [
+            "If you see #NAME?, check the spelling and the Excel version"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Main functions and supported versions",
+              "head": [
+                "Function",
+                "Purpose",
+                "Excel 2021",
+                "Excel 2024",
+                "Microsoft 365"
+              ],
+              "rows": [
+                [
+                  "XLOOKUP",
+                  "Look up values",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "FILTER",
+                  "Extract matching rows",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "LET",
+                  "Name intermediate results",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "LAMBDA",
+                  "Create custom functions",
+                  "No",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "TEXTSPLIT",
+                  "Split text",
+                  "No",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "VSTACK",
+                  "Stack tables vertically",
+                  "No",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "GROUPBY",
+                  "Summarize by group",
+                  "No",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "REGEXEXTRACT",
+                  "Extract text by pattern",
+                  "No",
+                  "No",
+                  "Yes"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "excel-groupby",
+          "title": "Summarize with GROUPBY",
+          "body": [
+            "GROUPBY creates a pivot-like summary with one formula. The basic form is =GROUPBY(row_fields, values, function).",
+            "Example: =GROUPBY(A2:A5,B2:B5,SUM) spills total sales for each branch and a grand total.",
+            "Replace SUM with AVERAGE, COUNTA and others. Results update automatically when the data changes."
+          ],
+          "points": [
+            "Anything in the output area causes a #SPILL! error",
+            "For people on one-time-purchase versions, use a PivotTable or SUMIF"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "formula": "=GROUPBY(A2:A5,B2:B5,SUM)",
+              "active": "D2",
+              "range": [
+                "A2:B5"
+              ],
+              "highlight": [
+                "D2:E4"
+              ],
+              "rows": [
+                [
+                  "Branch",
+                  "Sales",
+                  "",
+                  "Branch",
+                  "Total"
+                ],
+                [
+                  "Tokyo",
+                  120,
+                  "",
+                  "Osaka",
+                  190
+                ],
+                [
+                  "Osaka",
+                  90,
+                  "",
+                  "Tokyo",
+                  270
+                ],
+                [
+                  "Tokyo",
+                  150,
+                  "",
+                  "Total",
+                  460
+                ],
+                [
+                  "Osaka",
+                  100,
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "caption": "One formula in D2 produces totals by branch (the row 1 headings are typed in)"
+            }
+          ]
+        },
+        {
+          "id": "excel-regex",
+          "title": "Extract text with regular expressions",
+          "body": [
+            "REGEXEXTRACT extracts text that matches a pattern, such as a run of digits. Example: =REGEXEXTRACT(A2,\"[0-9]+\") returns the first run of digits.",
+            "Related functions are REGEXTEST, which checks for a match, and REGEXREPLACE, which replaces matches."
+          ],
+          "points": [
+            "The result is text; convert it with VALUE before calculating",
+            "[0-9] means one digit, and + means one or more"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "sheet",
+              "formula": "=REGEXEXTRACT(A2,\"[0-9]+\")",
+              "active": "B2",
+              "range": [
+                "A2:A3"
+              ],
+              "highlight": [
+                "B2:B3"
+              ],
+              "rows": [
+                [
+                  "Note",
+                  "Number"
+                ],
+                [
+                  "Order A-1024 urgent",
+                  "1024"
+                ],
+                [
+                  "Order B-2051",
+                  "2051"
+                ]
+              ],
+              "caption": "Extracting only the digits of the order number"
+            }
+          ]
+        },
+        {
+          "id": "excel-python",
+          "title": "What Python in Excel can do",
+          "body": [
+            "With an eligible paid subscription, you can write Python in cells to analyze data and create charts. Type =PY and press Tab, or use Formulas → Insert Python.",
+            "Load a table with code such as xl(\"A1:B5\", headers=True). Press Ctrl + Enter to commit.",
+            "Calculations run in the Microsoft cloud, not on your computer, so you need an internet connection."
+          ],
+          "points": [
+            "It can't calculate in one-time-purchase, iPhone, iPad or Android versions of Excel",
+            "Conditions vary by plan and operating system; for example, it's a preview on personal plans",
+            "Functions and PivotTables are enough for everyday summaries; consider Python for complex analysis"
+          ],
+          "shortcuts": [
+            [
+              "Ctrl + Enter",
+              "Commit Python code"
+            ]
+          ]
+        },
+        {
+          "id": "excel-copilot",
+          "title": "Get help with analysis and formulas from Copilot",
+          "body": [
+            "With an eligible plan, you can ask Copilot in Excel things like “Compare sales by branch” or “Add a column for profit margin.”",
+            "The COPILOT worksheet function was offered as a preview but ended in September 2026. Use the Copilot pane instead, and watch out for older articles."
+          ],
+          "points": [
+            "One header row, no blank rows and one kind of data per column make data easier to interpret",
+            "Check generated formulas against a manual calculation on a small sample"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Tidy the table",
+                "Ask specifically",
+                "Check formula ranges",
+                "Compare with a manual calculation"
+              ],
+              "caption": "Using Copilot safely"
+            }
+          ]
+        },
+        {
+          "id": "excel-web",
+          "title": "Choosing between Excel for the web and desktop",
+          "body": [
+            "Excel for the web handles data entry, filters, functions and co-authoring. Use the desktop app to run macros and do advanced data analysis.",
+            "To automate on the web, Office Scripts on the Automate tab is an option. It is separate from VBA and depends on your plan and administrator settings."
+          ],
+          "points": [
+            "VBA macros aren't automatically converted to Office Scripts"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Which app to use",
+              "head": [
+                "Task",
+                "Web",
+                "Desktop"
+              ],
+              "rows": [
+                [
+                  "Data entry, functions and filters",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Co-authoring",
+                  "Yes",
+                  "Yes (Microsoft 365)"
+                ],
+                [
+                  "Running VBA macros",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "Building data models with Power Pivot",
+                  "No",
+                  "Yes (Windows)"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "level": 2,
+          "q": "While co-authoring, you want to filter without changing what others see. Which feature should you use?",
+          "choices": [
+            "Protect Sheet",
+            "Sheet View",
+            "Goal Seek",
+            "Merge Cells"
+          ],
+          "answer": 1,
+          "explanation": "Sheet View gives you your own view for sorting and filtering."
+        },
+        {
+          "level": 2,
+          "q": "What is needed to co-author in desktop Excel?",
+          "choices": [
+            "Save the workbook on a USB drive",
+            "Use the .xls format",
+            "Everyone must be in the same room",
+            "Save it to the cloud and turn on AutoSave"
+          ],
+          "answer": 3,
+          "explanation": "Store it in OneDrive or SharePoint with AutoSave on, in a format such as .xlsx."
+        },
+        {
+          "level": 3,
+          "q": "Which feature shows who changed a cell in a shared workbook and when?",
+          "choices": [
+            "Show Changes",
+            "Conditional Formatting",
+            "Data Validation",
+            "Page Break Preview"
+          ],
+          "answer": 0,
+          "explanation": "Review → Show Changes lists the person, time, and old and new values."
+        },
+        {
+          "level": 3,
+          "q": "Which function also works in Excel 2021, a one-time purchase?",
+          "choices": [
+            "GROUPBY",
+            "REGEXEXTRACT",
+            "XLOOKUP",
+            "TEXTSPLIT"
+          ],
+          "answer": 2,
+          "explanation": "XLOOKUP is available from Excel 2021 and TEXTSPLIT from Excel 2024. GROUPBY and REGEXEXTRACT are Microsoft 365 functions."
+        },
+        {
+          "level": 4,
+          "q": "Which formula totals sales in column B by branch in column A? (Microsoft 365)",
+          "choices": [
+            "=GROUPBY(A2:A5,B2:B5,SUM)",
+            "=GROUPBY(SUM,A2:A5,B2:B5)",
+            "=GROUPBY(B2:B5,A2:A5,SUM)",
+            "=SUM(A2:A5,GROUPBY)"
+          ],
+          "answer": 0,
+          "explanation": "The order is row fields, values, then the function.",
+          "figure": {
+            "type": "sheet",
+            "active": "D2",
+            "range": [
+              "A2:B5"
+            ],
+            "rows": [
+              [
+                "Branch",
+                "Sales",
+                "",
+                "Branch",
+                "Total"
+              ],
+              [
+                "Tokyo",
+                120,
+                "",
+                "",
+                ""
+              ],
+              [
+                "Osaka",
+                90,
+                "",
+                "",
+                ""
+              ],
+              [
+                "Tokyo",
+                150,
+                "",
+                "",
+                ""
+              ],
+              [
+                "Osaka",
+                100,
+                "",
+                "",
+                ""
+              ]
+            ],
+            "caption": "Enter the formula in D2"
+          }
+        },
+        {
+          "level": 4,
+          "q": "What does =REGEXEXTRACT(A2,\"[0-9]+\") return?",
+          "choices": [
+            "A-1024",
+            "1",
+            "1024",
+            "urgent"
+          ],
+          "answer": 2,
+          "explanation": "[0-9]+ matches one or more digits, so the first match, 1024, is returned as text.",
+          "figure": {
+            "type": "sheet",
+            "formula": "=REGEXEXTRACT(A2,\"[0-9]+\")",
+            "active": "B2",
+            "rows": [
+              [
+                "Note",
+                "Number"
+              ],
+              [
+                "Order A-1024 urgent",
+                "?"
+              ]
+            ],
+            "caption": "Extracting from the text in A2"
+          }
+        },
+        {
+          "level": 4,
+          "q": "Which is true of Python in Excel?",
+          "choices": [
+            "It's free in every version of Excel",
+            "Calculations run in the Microsoft cloud",
+            "It calculates on iPhone",
+            "It's a new name for VBA"
+          ],
+          "answer": 1,
+          "explanation": "Code runs in the cloud, so you need an eligible paid subscription and an internet connection."
+        },
+        {
+          "level": 4,
+          "q": "You followed an old article and typed =COPILOT(…), but got #NAME?. What is the most likely reason?",
+          "choices": [
+            "The cell is too narrow",
+            "The sheet name is too long",
+            "The number is too large",
+            "The preview ended and the function is no longer available"
+          ],
+          "answer": 3,
+          "explanation": "The COPILOT function ended in September 2026. With an eligible plan, use the Copilot pane."
+        },
+        {
+          "level": 3,
+          "q": "A GROUPBY formula returns #SPILL!. What should you check first?",
+          "choices": [
+            "Whether other values block the output area",
+            "Whether the printer is on",
+            "The sheet color",
+            "The zoom level"
+          ],
+          "answer": 0,
+          "explanation": "Results can't spill over existing data. Clear the blocking cells."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "theme": "m365",
+      "title": "Personal and Business Plans",
+      "summary": "Learn the plan types and how to choose one that suits you or your organization.",
+      "lessons": [
+        {
+          "id": "plan-map",
+          "title": "Overview of plans",
+          "body": [
+            "Microsoft 365 plans fall into four main groups: home, business (small and medium-sized), enterprise and education.",
+            "Start with three questions: who is subscribing, how many people will use it, and whether you need the desktop apps."
+          ],
+          "points": [
+            "Names, prices, storage and AI terms change often, so always check the official site before signing up"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Types of plans",
+              "head": [
+                "Type",
+                "For",
+                "Typical plans",
+                "Features"
+              ],
+              "rows": [
+                [
+                  "Home",
+                  "Individuals and families",
+                  "Personal / Family / Premium",
+                  "For one person or a family; no organization-wide management"
+                ],
+                [
+                  "Business",
+                  "Smaller organizations (up to 300 users)",
+                  "Business Basic / Standard / Premium",
+                  "Business email and user management"
+                ],
+                [
+                  "Enterprise",
+                  "Large organizations",
+                  "E3 / E5 / F1 / F3",
+                  "Advanced security and plans for frontline workers"
+                ],
+                [
+                  "Education",
+                  "Schools, students and staff",
+                  "A1 / A3 / A5",
+                  "Used through eligible schools"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan-home",
+          "title": "Home plans",
+          "body": [
+            "Consider Personal for one person, Family for sharing, and Premium for heavy AI use. All three include desktop Word and Excel.",
+            "When sharing, invite each person's own account instead of sharing one login. Your files aren't automatically visible to the others."
+          ],
+          "points": [
+            "AI features are only for the subscription owner and can't be shared",
+            "There is also Microsoft 365 Basic, mainly for cloud storage; it doesn't include desktop Word or Excel",
+            "OneDrive storage terms may differ depending on when you subscribed"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Comparing home plans",
+              "head": [
+                "Item",
+                "Personal",
+                "Family",
+                "Premium"
+              ],
+              "rows": [
+                [
+                  "Users",
+                  "1",
+                  "1 to 6",
+                  "1 to 6"
+                ],
+                [
+                  "Desktop Word and Excel",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Devices at once",
+                  "5",
+                  "5 per person",
+                  "5 per person"
+                ],
+                [
+                  "OneDrive",
+                  "1 TB",
+                  "More than Personal (check the official site)",
+                  "More than Personal (check the official site)"
+                ],
+                [
+                  "Copilot",
+                  "With usage limits",
+                  "With usage limits (owner only)",
+                  "Higher limits (owner only)"
+                ],
+                [
+                  "Best for",
+                  "One person",
+                  "Families",
+                  "Heavy AI users"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan-business",
+          "title": "Business plans for smaller organizations",
+          "body": [
+            "Business plans are for organizations with up to 300 users per plan. The most important difference is whether desktop apps are included.",
+            "Business Basic includes only the web and mobile versions of Word and Excel. People who use macros or mail merge need a plan such as Business Standard."
+          ],
+          "points": [
+            "You can mix plans for employees with different needs",
+            "Plans may be sold with or without Teams, so check when ordering",
+            "Check Copilot terms and whether an extra license is needed before subscribing"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Comparing business plans",
+              "head": [
+                "Item",
+                "Business Basic",
+                "Apps for business",
+                "Business Standard",
+                "Business Premium"
+              ],
+              "rows": [
+                [
+                  "Desktop Word and Excel",
+                  "No",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Web and mobile apps",
+                  "Yes",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Business email (Exchange)",
+                  "Yes",
+                  "No",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "OneDrive",
+                  "Yes",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "SharePoint sites",
+                  "Yes",
+                  "No",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Advanced security and device management",
+                  "No",
+                  "No",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "Best for",
+                  "Web apps are enough",
+                  "Only apps are needed",
+                  "Apps and email are needed",
+                  "Stronger security is needed"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan-enterprise",
+          "title": "Enterprise, frontline and education plans",
+          "body": [
+            "Organizations with more than 300 users or strict information management needs should consider enterprise plans. E5 offers more security and analytics than E3.",
+            "F1 and F3 are for frontline workers in places such as stores and factories. They don't include desktop Word or Excel."
+          ],
+          "points": [
+            "For education, A1 focuses on web apps, while A3 and A5 include desktop apps; ask your school what is available"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "How Word and Excel are provided",
+              "head": [
+                "Plan",
+                "Desktop",
+                "Web",
+                "Example users"
+              ],
+              "rows": [
+                [
+                  "E3 / E5",
+                  "Yes",
+                  "Yes",
+                  "Office staff and managers"
+                ],
+                [
+                  "Apps for enterprise",
+                  "Yes",
+                  "Yes",
+                  "Large organizations that only need apps"
+                ],
+                [
+                  "F3",
+                  "No",
+                  "Yes",
+                  "Frontline workers who edit documents"
+                ],
+                [
+                  "F1",
+                  "No",
+                  "View only",
+                  "Frontline workers who mainly read and communicate"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "home-vs-business",
+          "title": "Home versus business plans",
+          "body": [
+            "The apps are similar, but business plans let the organization manage accounts and data. When an employee leaves, the company can block access and keep the data.",
+            "Terms for commercial use differ by product, country of purchase and license. Before using a home plan for work, check its license terms on the official site."
+          ],
+          "points": [
+            "Don't store company data in your personal OneDrive; use the location your company specifies",
+            "Work or school accounts and personal accounts are separate; check which one you're signed in with"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Home and business plans compared",
+              "head": [
+                "Item",
+                "Home",
+                "Business"
+              ],
+              "rows": [
+                [
+                  "Subscriber",
+                  "An individual",
+                  "An organization"
+                ],
+                [
+                  "Account management",
+                  "By each person",
+                  "Centrally by an administrator"
+                ],
+                [
+                  "Email on the company's own domain",
+                  "Not intended for this",
+                  "With eligible plans"
+                ],
+                [
+                  "When someone leaves",
+                  "The company has no control",
+                  "The company can block access and transfer data"
+                ],
+                [
+                  "Commercial use",
+                  "Check the terms for the product",
+                  "Designed for work"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "how-to-choose",
+          "title": "How to choose a plan",
+          "body": [
+            "Use the table to narrow your options, then check the price and terms on the official site."
+          ],
+          "points": [
+            "Don't choose on price alone; always check whether desktop apps are included",
+            "Your school or employer may already provide Microsoft 365, so ask before buying"
+          ],
+          "shortcuts": [],
+          "tables": [
+            {
+              "caption": "Suggestions by need",
+              "head": [
+                "Your situation",
+                "Consider"
+              ],
+              "rows": [
+                [
+                  "You occasionally create simple files",
+                  "Free web apps"
+                ],
+                [
+                  "You want fixed features on one computer for years",
+                  "One-time purchase"
+                ],
+                [
+                  "One person using a computer and phone",
+                  "Personal"
+                ],
+                [
+                  "A family",
+                  "Family"
+                ],
+                [
+                  "A company that only needs web apps and email",
+                  "Business Basic"
+                ],
+                [
+                  "A company that uses macros and mail merge",
+                  "Business Standard"
+                ],
+                [
+                  "A company that needs device management and stronger security",
+                  "Business Premium"
+                ]
+              ]
+            }
+          ],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Home or business?",
+                "Number of users",
+                "Desktop apps needed?",
+                "Email, management and AI",
+                "Check the official site"
+              ],
+              "caption": "Order of decisions"
+            }
+          ]
+        },
+        {
+          "id": "expire",
+          "title": "Before you cancel or let it expire",
+          "body": [
+            "When a home plan expires, the desktop apps are mainly limited to viewing and printing. You can't create, edit or save.",
+            "OneDrive returns to the free 5 GB. If you're over the limit, you can't add files, and files may be deleted if you leave it too long.",
+            "Business plans work differently depending on the contract and administrator settings, so ask your administrator."
+          ],
+          "points": [
+            "Copy the files you need to a computer or external drive before canceling",
+            "Let family members who share the plan know, because they're affected too"
+          ],
+          "shortcuts": [],
+          "figures": [
+            {
+              "type": "steps",
+              "items": [
+                "Check the end date",
+                "Check OneDrive usage",
+                "Copy your files",
+                "Tell people who share it",
+                "Cancel"
+              ],
+              "caption": "Checklist before canceling"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "level": 1,
+          "q": "One person wants desktop Word and Excel. Which home plan is the first to consider?",
+          "choices": [
+            "Microsoft 365 Family",
+            "Microsoft 365 Personal",
+            "Business Basic",
+            "F1"
+          ],
+          "answer": 1,
+          "explanation": "Personal is for one person and includes desktop Word and Excel."
+        },
+        {
+          "level": 2,
+          "q": "Which business plan doesn't include desktop Word and Excel?",
+          "choices": [
+            "Business Basic",
+            "Business Standard",
+            "Business Premium",
+            "Apps for business"
+          ],
+          "answer": 0,
+          "explanation": "Business Basic includes only web and mobile apps."
+        },
+        {
+          "level": 2,
+          "q": "How many users does each Business plan support?",
+          "choices": [
+            "6",
+            "50",
+            "300",
+            "Unlimited"
+          ],
+          "answer": 2,
+          "explanation": "Business plans are for up to 300 users. Consider enterprise plans beyond that."
+        },
+        {
+          "level": 2,
+          "q": "How many people can use Microsoft 365 Family?",
+          "choices": [
+            "2",
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 3,
+          "explanation": "Family is for 1 to 6 people. Five is the number of devices each person can use at once."
+        },
+        {
+          "level": 3,
+          "q": "You subscribed to Family and invited relatives. Who can use the AI features such as Copilot?",
+          "choices": [
+            "Only the subscription owner",
+            "Everyone invited",
+            "Only children",
+            "Nobody"
+          ],
+          "answer": 0,
+          "explanation": "AI features on home plans are for the subscription owner and can't be shared."
+        },
+        {
+          "level": 3,
+          "q": "Staff need Excel macros and business email, but not advanced device management. Which plan fits best?",
+          "choices": [
+            "Business Basic",
+            "Business Standard",
+            "Apps for business",
+            "Microsoft 365 Family"
+          ],
+          "answer": 1,
+          "explanation": "Macros need the desktop app. Business Standard includes both desktop apps and business email."
+        },
+        {
+          "level": 3,
+          "q": "What mainly sets Business Premium apart from Business Standard?",
+          "choices": [
+            "Word isn't included",
+            "Only one person can use it",
+            "It's a one-time purchase",
+            "Advanced security and device management"
+          ],
+          "answer": 3,
+          "explanation": "Business Premium adds advanced security and device management to Standard."
+        },
+        {
+          "level": 3,
+          "q": "Which is an advantage specific to business plans?",
+          "choices": [
+            "They're always free",
+            "Files can never be damaged",
+            "The company can manage accounts and data",
+            "They never need the internet"
+          ],
+          "answer": 2,
+          "explanation": "Administrators can grant or block access and transfer data as people join or leave."
+        },
+        {
+          "level": 4,
+          "q": "What can F1 frontline users do with Word and Excel on the web?",
+          "choices": [
+            "View only",
+            "Use every feature",
+            "Run macros",
+            "Mail merge"
+          ],
+          "answer": 0,
+          "explanation": "F1 is view only. Consider F3 or another plan for people who edit on the web."
+        },
+        {
+          "level": 3,
+          "q": "What is the most important preparation before canceling a home plan?",
+          "choices": [
+            "Change the font in every document",
+            "Check OneDrive usage and copy the files you need",
+            "Buy a new computer",
+            "Shorten Excel sheet names"
+          ],
+          "answer": 1,
+          "explanation": "OneDrive returns to the free 5 GB. Files may be deleted if you stay over the limit for too long."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "Compare home plans",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+      "description": "Features and prices for Personal, Family, Premium and more."
+    },
+    {
+      "name": "Compare business plans",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products",
+      "description": "Features and prices for Business Basic, Standard, Premium and more."
+    },
+    {
+      "name": "Service descriptions for business plans",
+      "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-plan-options",
+      "description": "A table of what each plan includes, such as desktop apps."
+    },
+    {
+      "name": "Microsoft 365 versus Office 2024",
+      "url": "https://support.microsoft.com/en-us/office/what-s-the-difference-between-microsoft-365-and-office-2024-ed447ebf-6060-46f9-9e90-a239bd27eb96",
+      "description": "The official comparison of subscriptions and one-time purchases."
+    },
+    {
+      "name": "Excel functions (alphabetical)",
+      "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188",
+      "description": "Shows the version in which each function was introduced."
+    },
+    {
+      "name": "Microsoft license terms",
+      "url": "https://www.microsoft.com/en-us/useterms",
+      "description": "Check the terms for each product, including commercial use."
+    }
+  ]
+}

@@ -19,6 +19,7 @@
         <nav class="nav">
           <a href="../../../word/index.html" class="nav-word">Word</a>
           <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../microsoft365/index.html" class="nav-m365">Microsoft 365</a>
           <a href="../../../departments/index.html">By Department</a>
           <a href="../../../certifications/index.html">Certifications</a>
           <a href="../../../sites/index.html">Learning Sites</a>
@@ -89,9 +90,11 @@
 
   <div class="lessons">
     
+
     <article class="lesson" id="index-match">
       <h2><span class="lesson-no">1</span>INDEX and MATCH</h2>
       <p>MATCH returns the position of a value within a range. =MATCH(lookup_value, range, 0) (0 = exact match)</p><p>INDEX returns the value at a given row and column position within a range. =INDEX(range, row_num, column_num)</p><p>Combined, as in =INDEX(C2:C100, MATCH(F1, A2:A100, 0)), they can do lookups VLOOKUP finds hard, such as returning a value from a column to the left of the lookup column.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -129,10 +132,13 @@
         <input type="checkbox" data-lesson-key="excel-4-index-match"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="spill">
       <h2><span class="lesson-no">2</span>Spill and dynamic array functions (FILTER, UNIQUE, SORT)</h2>
       <p>In Microsoft 365 and Excel 2021 or later, the result of a formula in one cell automatically spreads into neighboring cells. This is called spilling.</p><p>UNIQUE returns a list without duplicates, SORT returns sorted results and FILTER returns only the rows that meet a condition.</p><p>Example: =FILTER(A2:D100, B2:B100=&#34;Tokyo&#34;) … extracts only the Tokyo rows</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -174,10 +180,13 @@
         <input type="checkbox" data-lesson-key="excel-4-spill"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="what-if">
       <h2><span class="lesson-no">3</span>Goal Seek and What-If Analysis</h2>
       <p>Data → What-If Analysis → Goal Seek works backward to find the input value needed for a formula to reach a target result.</p><p>Example: find how many units you need to sell to make a profit of ¥1,000,000.</p><p>To find the best values by combining several conditions, use the Solver add-in.</p>
+      
       
       
       <div class="points">
@@ -190,10 +199,13 @@
         <input type="checkbox" data-lesson-key="excel-4-what-if"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="protect">
       <h2><span class="lesson-no">4</span>Protecting sheets and workbooks</h2>
       <p>Review → Protect Sheet blocks editing so formulas and the like can&#39;t be deleted by mistake.</p><p>To keep only input cells editable, first clear Locked for those cells in Format Cells → Protection, then protect the sheet.</p><p>Protect Workbook protects the structure: adding, deleting or renaming sheets.</p>
+      
       
       
       <div class="points">
@@ -206,10 +218,13 @@
         <input type="checkbox" data-lesson-key="excel-4-protect"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="power-query">
       <h2><span class="lesson-no">5</span>Importing and shaping data with Power Query</h2>
       <p>Power Query, under Data → Get &amp; Transform Data, imports and shapes data from CSV files, multiple files in a folder, the web and more.</p><p>Steps such as removing unneeded columns, trimming spaces, splitting columns and combining files are recorded, so next time a single Refresh repeats the whole process.</p>
+      
       
       
       <div class="points">
@@ -222,10 +237,13 @@
         <input type="checkbox" data-lesson-key="excel-4-power-query"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="macro">
       <h2><span class="lesson-no">6</span>Macros and VBA</h2>
       <p>A macro records a series of operations so you can rerun them with one button. Record one with View → Macros → Record Macro.</p><p>Recorded macros are written in a programming language called VBA (Visual Basic for Applications) and can be edited in the VBE (Alt + F11).</p><p>Workbooks containing macros are saved as Excel Macro-Enabled Workbook (*.xlsm).</p>
+      
       
       
       <div class="points">
@@ -249,10 +267,13 @@
         <input type="checkbox" data-lesson-key="excel-4-macro"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="name">
       <h2><span class="lesson-no">7</span>Defined names</h2>
       <p>Give a cell or range a name such as &#34;TaxRate&#34; or &#34;ProductList&#34;, and you can use the name instead of the address in formulas. Example: =B2*TaxRate</p><p>Type a name in the Name Box and press Enter, or use Formulas → Define Name. A named cell is automatically treated as an absolute reference.</p>
+      
       
       
       <div class="points">
@@ -274,10 +295,13 @@
         <input type="checkbox" data-lesson-key="excel-4-name"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="3d-sum">
       <h2><span class="lesson-no">8</span>Totaling across sheets (3D references)</h2>
       <p>When sheets with the same layout sit side by side, such as &#34;Apr&#34;, &#34;May&#34; and &#34;Jun&#34;, =SUM(&#39;Apr:Jun&#39;!B2) totals B2 across all three sheets. This is called a 3D reference.</p><p>While entering SUM, click the first sheet tab, hold Shift and click the last sheet tab, then choose the cell.</p><p>To combine tables with different layouts, Data → Consolidate summarizes them based on item names.</p>
+      
       
       
       <div class="points">
@@ -290,10 +314,13 @@
         <input type="checkbox" data-lesson-key="excel-4-3d-sum"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="let-lambda">
       <h2><span class="lesson-no">9</span>LET and LAMBDA</h2>
       <p>LET lets you name intermediate results within a formula and reuse them (Microsoft 365 / Excel 2021 or later).</p><p>Example: =LET(net, B2*C2, net*1.1) … reusing the intermediate result as &#34;net&#34; makes long formulas easier to read.</p><p>Combine LAMBDA (Microsoft 365) with Define Name to create your own custom functions.</p>
+      
       
       
       <div class="points">
@@ -306,10 +333,13 @@
         <input type="checkbox" data-lesson-key="excel-4-let-lambda"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="links">
       <h2><span class="lesson-no">10</span>Hyperlinks and cautions with external references</h2>
       <p>Insert → Link (Ctrl + K) creates links to web pages, other files or sheets in the same workbook. Handy for building a contents sheet.</p><p>Formulas that refer to cells in other workbooks (external references) break if the source file is moved or renamed.</p><p>Data → Edit Links (Workbook Links) lets you list external references, change their source or break the links.</p>
+      
       
       
       <div class="points">
@@ -331,10 +361,13 @@
         <input type="checkbox" data-lesson-key="excel-4-links"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="indirect">
       <h2><span class="lesson-no">11</span>INDIRECT</h2>
       <p>INDIRECT turns a cell address or sheet name written as text into a real reference. With April in A1, =INDIRECT(&#34;&#39;&#34;&amp;A1&amp;&#34;&#39;!B2&#34;) refers to B2 on the April sheet.</p><p>Combined with validation lists, it builds dependent drop-downs where the choices change based on the first selection.</p>
+      
       
       
       <div class="points">
@@ -347,10 +380,13 @@
         <input type="checkbox" data-lesson-key="excel-4-indirect"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="switch-choose">
       <h2><span class="lesson-no">12</span>SWITCH and CHOOSE</h2>
       <p>SWITCH (Excel 2019 and later) returns a result depending on a value. Example: =SWITCH(A2,1,&#34;S&#34;,2,&#34;M&#34;,3,&#34;L&#34;,&#34;Unknown&#34;) gives S for 1, M for 2, and so on.</p><p>CHOOSE picks a value from a list by number. Example: =CHOOSE(WEEKDAY(A2),&#34;Sun&#34;,&#34;Mon&#34;,&#34;Tue&#34;,&#34;Wed&#34;,&#34;Thu&#34;,&#34;Fri&#34;,&#34;Sat&#34;)</p>
+      
       
       
       <div class="points">
@@ -363,10 +399,13 @@
         <input type="checkbox" data-lesson-key="excel-4-switch-choose"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="sortby-sequence">
       <h2><span class="lesson-no">13</span>SORTBY and SEQUENCE</h2>
       <p>SORTBY returns results sorted by values in another column. Example: =SORTBY(A2:A10,B2:B10,-1) lists branches by sales, largest first, without changing the original table.</p><p>SEQUENCE creates sequential numbers. =SEQUENCE(10) spills 1 to 10 down a column.</p>
+      
       
       
       <div class="points">
@@ -379,10 +418,13 @@
         <input type="checkbox" data-lesson-key="excel-4-sortby-sequence"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="data-table">
       <h2><span class="lesson-no">14</span>Data Tables (What-If Analysis)</h2>
       <p>Data → What-If Analysis → Data Table lists the results of a calculation as one or two input values change.</p><p>For example, put prices down the side and quantities across the top to calculate profit for every combination at once. It also works for comparing loan rates and terms.</p>
+      
       
       
       <div class="points">
@@ -395,10 +437,13 @@
         <input type="checkbox" data-lesson-key="excel-4-data-table"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="forecast">
       <h2><span class="lesson-no">15</span>Forecast Sheet and FORECAST functions</h2>
       <p>Select a table of dates and actual values and choose Data → Forecast Sheet to automatically create a chart and table forecasting future values from past trends.</p><p>FORECAST.LINEAR predicts a future value from past data using a linear trend.</p>
+      
       
       
       <div class="points">
@@ -411,10 +456,13 @@
         <input type="checkbox" data-lesson-key="excel-4-forecast"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="power-pivot">
       <h2><span class="lesson-no">16</span>Power Pivot and the Data Model</h2>
       <p>Power Pivot links several tables with relationships so one PivotTable can summarize them, without VLOOKUP.</p><p>It handles huge data—millions of rows—quickly, and you can write custom calculations (measures) in a formula language called DAX.</p>
+      
       
       
       <div class="points">
@@ -427,10 +475,13 @@
         <input type="checkbox" data-lesson-key="excel-4-power-pivot"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="vba-basics">
       <h2><span class="lesson-no">17</span>VBA basics</h2>
       <p>VBA code goes between Sub MacroName() and End Sub. Range(&#34;A1&#34;).Value = &#34;Hello&#34; puts text in cell A1.</p><p>For…Next repeats actions and If…Then…End If branches on conditions. These three—cell operations, loops and conditions—automate many routine tasks.</p>
+      
       
 <figure class="fig fig-doc">
   
@@ -476,10 +527,13 @@
         <input type="checkbox" data-lesson-key="excel-4-vba-basics"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="macro-button">
       <h2><span class="lesson-no">18</span>Assigning macros to buttons and the Personal Macro Workbook</h2>
       <p>Draw a shape with Insert → Shapes, right-click it → Assign Macro, and clicking the shape runs the macro—easy even for people who don&#39;t know macros.</p><p>When recording, store the macro in the Personal Macro Workbook to use it with any workbook.</p>
+      
       
       
       <div class="points">
@@ -492,10 +546,13 @@
         <input type="checkbox" data-lesson-key="excel-4-macro-button"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="textjoin-split">
       <h2><span class="lesson-no">19</span>TEXTJOIN and TEXTSPLIT</h2>
       <p>TEXTJOIN (Excel 2019 and later) joins text in a range with a delimiter. Example: =TEXTJOIN(&#34;, &#34;,TRUE,A2:A6) joins non-blank cells into &#34;Tokyo, Osaka, Nagoya&#34;.</p><p>TEXTSPLIT (Microsoft 365) does the reverse, splitting text into multiple cells at a delimiter.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -535,6 +592,7 @@
         <input type="checkbox" data-lesson-key="excel-4-textjoin-split"> Mark this lesson as completed
       </label>
     </article>
+
     
 
     <div class="next-step">

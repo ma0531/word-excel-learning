@@ -46,6 +46,23 @@ def mixed_quiz():
 
 
 @freezer.register_generator
+def m365():
+    yield from _langs()
+
+
+@freezer.register_generator
+def m365_unit():
+    for v in _langs():
+        for unit in load_json("m365", v["lang"])["units"]:
+            yield dict(v, unit_id=unit["id"])
+
+
+@freezer.register_generator
+def m365_quiz():
+    yield from m365_unit()
+
+
+@freezer.register_generator
 def certifications():
     yield from _langs()
 

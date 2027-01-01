@@ -195,6 +195,30 @@
     "ja": "← {app} のトップに戻る",
     "en": "← Back to {app}"
   },
+  "m365_unit": {
+    "ja": "単元{n}",
+    "en": "Unit {n}"
+  },
+  "m365_links": {
+    "ja": "最新情報を確認できる公式ページ",
+    "en": "Official pages for the latest information"
+  },
+  "m365_take_quiz": {
+    "ja": "この単元のクイズに挑戦",
+    "en": "Take this unit's quiz"
+  },
+  "m365_next_unit": {
+    "ja": "次の単元へ：{title}",
+    "en": "Next unit: {title}"
+  },
+  "m365_back_to_unit": {
+    "ja": "← 「{title}」の学習モードに戻る",
+    "en": "← Back to Study Mode: {title}"
+  },
+  "m365_quiz_title": {
+    "ja": "Microsoft 365 クイズ：{title}",
+    "en": "Microsoft 365 Quiz: {title}"
+  },
   "cert_title": {
     "ja": "Word・Excel関連の資格一覧",
     "en": "Word & Excel Certifications"

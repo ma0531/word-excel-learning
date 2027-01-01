@@ -11,6 +11,7 @@ Python（Flask）で作成し、Frozen-Flask で静的 HTML に書き出して G
   3. 仕事の効率がぐんと上がる知識
   4. 知っていると一目置かれる知識
 - **クイズモード**：レベル別クイズ＋全レベルからランダム 10 問の総合クイズ（解説・復習付き）
+- **Microsoft 365 単元**：365 でできること・できないこと、365 の Word / Excel、個人向け・法人向けプランの違い（単元ごとのクイズ付き）
 - **資格一覧／資格詳細**：MOS、日商PC検定などの比較と詳細
 - **おすすめ学習サイト**：PowerPoint・Outlook なども含むオフィス系の学習サイト紹介
 - 学習済みチェックとクイズの最高記録をブラウザ（localStorage）に保存
@@ -34,6 +35,7 @@ freeze.py              静的サイト書き出し（GitHub Pages 用）
 data/word.json         Word のレッスンとクイズ
 data/excel.json        Excel のレッスンとクイズ
 data/departments.json  部署別ページ（部署ごとの知識トピックとクイズ）
+data/m365.json         Microsoft 365 の単元（レッスンとクイズ）
 data/certifications.json  資格一覧
 data/sites.json        おすすめ学習サイト
 data/other_sites.json  サイト下部に表示する、ほかに作成したサイトへのリンク
@@ -53,6 +55,7 @@ static/js/progress.js  学習進捗の保存
 
 - レッスン：`levels[].lessons[]` に `id`・`title`・`body`・`points`・`shortcuts` を追加
 - クイズ：`levels[].quiz[]` に `q`（問題）・`choices`（選択肢）・`answer`（正解の番号、0 始まり）・`explanation`（解説）を追加
+- 比較表：Microsoft 365 の単元を含むレッスンに `tables`（`[{"caption": "…", "head": [...], "rows": [[...]]}]`）を追加すると表が表示されます
 - 図解：レッスンには `figures`（リスト）、クイズには `figure` を追加すると図が表示されます
   - Excelのシート図：`{"type": "sheet", "formula": "=SUM(B2:B5)", "active": "B6", "range": ["B2:B5"], "highlight": ["C3"], "rows": [["見出し", ...], [...]], "caption": "説明"}`
     （`active`＝太枠のセル、`range`＝色付き範囲、`highlight`＝黄色の強調、`header_row: false` で1行目を見出し扱いしない）

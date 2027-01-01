@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ data.name }}{% endblock %}
+{% block body_class %}theme-m365{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{{ lurl('index') }}">{{ t('home') }}</a> › {{ data.name }}</nav>
+<h1 class="page-title">{{ data.title }}</h1>
+<p class="lead">{{ data.lead }}</p>
+<p class="notice">{{ data.note }}</p>
+
+<div class="level-list">
+  {% for u in data.units %}
+  <div class="level-card theme-{{ u.theme }}">
+    <div class="level-head">
+      <span class="unit-badge">{{ t('m365_unit', n=loop.index) }}</span>
+      <h2>{{ u.title }}</h2>
+    </div>
+    <p>{{ u.summary }}</p>
+    <p class="meta">{{ t('course_meta', lessons=u.lessons|length, quiz=u.quiz|length) }}</p>
+    <p class="progress-text" data-level-progress="m365-{{ u.id }}" data-total="{{ u.lessons | length }}"></p>
+    <div class="actions">
+      <a class="btn" href="{{ lurl('m365_unit', unit_id=u.id) }}">{{ t('study_mode') }}</a>
+      <a class="btn btn-outline" href="{{ lurl('m365_quiz', unit_id=u.id) }}">{{ t('quiz_mode') }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<section>
+  <h2 class="section-title">{{ t('m365_links') }}</h2>
+  <div class="site-cards">
+    {% for s in data.links %}
+    <div class="site-card">
+      <h3><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a></h3>
+      <p>{{ s.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

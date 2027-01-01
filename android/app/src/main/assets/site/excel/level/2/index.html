@@ -19,6 +19,7 @@
         <nav class="nav">
           <a href="../../../word/index.html" class="nav-word">Word</a>
           <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../microsoft365/index.html" class="nav-m365">Microsoft 365</a>
           <a href="../../../departments/index.html">部署別</a>
           <a href="../../../certifications/index.html">資格</a>
           <a href="../../../sites/index.html">おすすめサイト</a>
@@ -89,9 +90,11 @@
 
   <div class="lessons">
     
+
     <article class="lesson" id="reference">
       <h2><span class="lesson-no">1</span>相対参照と絶対参照</h2>
       <p>数式をコピーすると、参照しているセル番地も自動でずれます。これを「相対参照」と呼びます（例：=B2*C2 を下にコピーすると =B3*C3 になる）。</p><p>消費税率のように「常に同じセル」を参照したいときは、「$」を付けた「絶対参照」にします（例：=B2*$F$1）。</p><p>セル番地を入力した直後に F4 キーを押すと、$F$1 → F$1 → $F1 → F1 と切り替わります。F$1 のように片方だけ固定するものを「複合参照」と呼びます。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -161,10 +164,13 @@
         <input type="checkbox" data-lesson-key="excel-2-reference"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="if">
       <h2><span class="lesson-no">2</span>IF関数で条件によって結果を変える</h2>
       <p>IF関数は「もし〜なら A、そうでなければ B」を表します。書式：=IF(論理式, 真の場合, 偽の場合)</p><p>例：=IF(C2&gt;=80,&#34;合格&#34;,&#34;不合格&#34;) … C2が80以上なら「合格」、それ以外は「不合格」</p><p>比較演算子は「=」「&lt;&gt;（等しくない）」「&gt;」「&gt;=」「&lt;」「&lt;=」です。文字列を結果にするときは &#34; &#34; で囲みます。</p><p>複数の条件をすべて満たすか判定するには AND関数、どれか1つを満たすか判定するには OR関数を組み合わせます。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -202,10 +208,13 @@
         <input type="checkbox" data-lesson-key="excel-2-if"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="count">
       <h2><span class="lesson-no">3</span>COUNT系関数とSUMIF関数</h2>
       <p>COUNT関数は数値が入ったセル、COUNTA関数は空白でないセル、COUNTBLANK関数は空白セルの数を数えます。</p><p>COUNTIF関数は条件に合うセルの数を数えます。例：=COUNTIF(B2:B100,&#34;東京&#34;)</p><p>SUMIF関数は条件に合う行の数値だけを合計します。書式：=SUMIF(条件の範囲, 条件, 合計する範囲)</p><p>例：=SUMIF(B2:B100,&#34;東京&#34;,D2:D100) … 支店が「東京」の売上だけを合計</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -249,10 +258,13 @@
         <input type="checkbox" data-lesson-key="excel-2-count"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="sort-filter">
       <h2><span class="lesson-no">4</span>並べ替えとフィルター</h2>
       <p>「データ」タブの「並べ替え」で、表を指定した列の昇順・降順に並べ替えられます。複数の条件（支店順→金額の大きい順など）も指定できます。</p><p>「フィルター」を設定すると、見出しに▼ボタンが表示され、条件に合う行だけを表示できます。</p><p>並べ替える前に、表の途中に空白の行や列がないか確認しましょう。空白があると表の一部だけが並べ替えられて、データが崩れることがあります。</p>
+      
       
       
       <div class="points">
@@ -274,10 +286,13 @@
         <input type="checkbox" data-lesson-key="excel-2-sort-filter"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="lookup">
       <h2><span class="lesson-no">5</span>VLOOKUP関数・XLOOKUP関数</h2>
       <p>VLOOKUP関数は、表の左端の列から値を検索し、同じ行の指定した列の値を取り出します。書式：=VLOOKUP(検索値, 範囲, 列番号, 検索方法)</p><p>例：=VLOOKUP(A2,商品表!$A$2:$C$100,3,FALSE) … 商品コードから単価を取り出す</p><p>検索方法は、完全一致なら FALSE（または 0）を指定します。省略すると近似一致になり、意図しない値が返ることがあるので注意しましょう。</p><p>Microsoft 365 や Excel 2021 以降では XLOOKUP関数が使えます。=XLOOKUP(検索値, 検索範囲, 戻り範囲) と書け、検索列が左端でなくても使えます。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -315,10 +330,13 @@
         <input type="checkbox" data-lesson-key="excel-2-lookup"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="round">
       <h2><span class="lesson-no">6</span>ROUND系関数で端数を処理する</h2>
       <p>ROUND関数は四捨五入、ROUNDDOWN関数は切り捨て、ROUNDUP関数は切り上げを行います。書式：=ROUND(数値, 桁数)</p><p>桁数 0 で整数、1 で小数第1位まで、-1 で十の位（1の位を処理）になります。</p><p>表示形式で小数点以下を非表示にしても、値は残っています。合計がずれる原因になるため、金額計算では関数で端数処理をしましょう。</p>
+      
       
       
       <div class="points">
@@ -331,10 +349,13 @@
         <input type="checkbox" data-lesson-key="excel-2-round"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="print-setup">
       <h2><span class="lesson-no">7</span>印刷設定とウィンドウ枠の固定</h2>
       <p>「ページレイアウト」タブで、印刷範囲の設定、印刷の向き、「拡大縮小印刷」（すべての列を1ページに印刷など）を設定できます。</p><p>「印刷タイトル」で見出し行を指定すると、2ページ目以降にも見出しが印刷されます。</p><p>「表示」タブ →「改ページプレビュー」で、ページの区切りを青い線のドラッグで調整できます。</p><p>「表示」タブ →「ウィンドウ枠の固定」で、スクロールしても見出し行・列が常に表示されるようにできます。</p>
+      
       
       
       <div class="points">
@@ -347,10 +368,13 @@
         <input type="checkbox" data-lesson-key="excel-2-print-setup"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="paste-special">
       <h2><span class="lesson-no">8</span>形式を選択して貼り付け（値の貼り付けなど）</h2>
       <p>数式の入ったセルをコピーして貼り付けると、数式ごと貼り付けられます。計算結果の「値」だけを貼り付けたいときは「形式を選択して貼り付け」を使います。</p><p>右クリック →「貼り付けのオプション」の「値」アイコン、または Ctrl + Alt + V で「形式を選択して貼り付け」画面を開き、「値」を選びます。</p><p>同じ画面の「行列を入れ替える」にチェックを入れると、縦横を入れ替えて貼り付けられます。</p>
+      
       
       
       <div class="points">
@@ -372,10 +396,13 @@
         <input type="checkbox" data-lesson-key="excel-2-paste-special"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="date-time">
       <h2><span class="lesson-no">9</span>日付と時刻の仕組み</h2>
       <p>Excel の日付は「シリアル値」という数値で管理されています。1900年1月1日を「1」として、1日ごとに1ずつ増えます。そのため、日付どうしの引き算で日数を計算できます。</p><p>時刻は1日を「1」とした小数で管理されます。12:00 は 0.5 です。</p><p>勤務時間の合計が24時間を超えると、通常の表示形式では「25:00」が「1:00」と表示されます。表示形式を [h]:mm にすると、24時間を超えた時間を正しく表示できます。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -420,10 +447,13 @@
         <input type="checkbox" data-lesson-key="excel-2-date-time"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="jump">
       <h2><span class="lesson-no">10</span>ジャンプ機能で空白セルを一括選択</h2>
       <p>F5 キー（または Ctrl + G）で「ジャンプ」画面を開き、「セル選択」を押すと、空白セル・数式・定数などの条件でセルを一括選択できます。</p><p>例えば、表の中の空白セルだけを選択して「0」と入力し、Ctrl + Enter を押すと、すべての空白セルに一度に0を入力できます。</p><p>「数式」を選んでセルを選択すれば、数式が入ったセルだけを確認したり、色を付けたりできます。</p>
+      
       
       
       <div class="points">
@@ -447,10 +477,13 @@
         <input type="checkbox" data-lesson-key="excel-2-jump"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="custom-format">
       <h2><span class="lesson-no">11</span>ユーザー定義の表示形式</h2>
       <p>「セルの書式設定」→「表示形式」→「ユーザー定義」で、独自の表示形式を作れます。値はそのままで、見た目だけを変えられます。</p><p>例：#,##0&#34;円&#34; は「1,500円」、0000 は「0012」、yyyy/mm/dd(aaa) は「2026/11/28(土)」と表示されます。</p><p>「円」を文字として入力すると計算できなくなりますが、表示形式で付ければ数値のまま計算できます。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -488,10 +521,13 @@
         <input type="checkbox" data-lesson-key="excel-2-custom-format"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="rank">
       <h2><span class="lesson-no">12</span>RANK.EQ関数で順位を付ける</h2>
       <p>RANK.EQ関数は、指定した数値が範囲の中で何番目に大きい（または小さい）かを返します。書式：=RANK.EQ(数値, 範囲, 順序)</p><p>順序を 0（または省略）にすると大きい順、1 にすると小さい順の順位になります。同じ値は同じ順位になります。</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -529,10 +565,13 @@
         <input type="checkbox" data-lesson-key="excel-2-rank"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="date-parts">
       <h2><span class="lesson-no">13</span>日付を分解・組み立てる関数</h2>
       <p>YEAR・MONTH・DAY関数で、日付から年・月・日を取り出せます。例：=MONTH(A2) で月だけを取り出し、月別の集計に使えます。</p><p>DATE関数は、年・月・日の数値から日付を作ります。例：=DATE(2026,4,1) で「2026/4/1」になります。</p><p>TODAY関数と組み合わせると、「今月1日」は =DATE(YEAR(TODAY()),MONTH(TODAY()),1) で求められます。</p>
+      
       
       
       <div class="points">
@@ -545,10 +584,13 @@
         <input type="checkbox" data-lesson-key="excel-2-date-parts"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="text-clean">
       <h2><span class="lesson-no">14</span>文字列を整える関数（TRIM・SUBSTITUTE・ASC）</h2>
       <p>TRIM関数は、余分な空白を取り除きます（単語の間の空白は1つ残ります）。</p><p>SUBSTITUTE関数は、文字列の一部を別の文字に置き換えます。例：=SUBSTITUTE(A2,&#34;-&#34;,&#34;&#34;) で電話番号のハイフンを削除できます。</p><p>ASC関数は全角の英数字・カタカナを半角に、JIS関数は半角を全角に変換します（日本語版Excel）。</p>
+      
       
       
       <div class="points">
@@ -561,10 +603,13 @@
         <input type="checkbox" data-lesson-key="excel-2-text-clean"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="remove-duplicates">
       <h2><span class="lesson-no">15</span>重複の削除</h2>
       <p>「データ」タブ →「重複の削除」で、指定した列の値が同じ行を自動で削除し、1件だけ残せます。</p><p>どの列を基準に「重複」と判断するかを選べます。例えば「顧客コード」だけを選べば、同じ顧客の2件目以降が削除されます。</p>
+      
       
       
       <div class="points">
@@ -577,10 +622,13 @@
         <input type="checkbox" data-lesson-key="excel-2-remove-duplicates"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="text-to-columns">
       <h2><span class="lesson-no">16</span>区切り位置で列を分割する</h2>
       <p>「データ」タブ →「区切り位置」で、1つのセルに入った文字列を、カンマや空白などの区切り文字で複数の列に分割できます。</p><p>例えば「山田 太郎」を「山田」「太郎」の2列に分けたり、「2026/11/28」の文字列を日付に変換したりできます。</p>
+      
       
 <figure class="fig fig-steps">
   
@@ -602,10 +650,13 @@
         <input type="checkbox" data-lesson-key="excel-2-text-to-columns"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="excel-header-footer">
       <h2><span class="lesson-no">17</span>Excelのヘッダー・フッターとページ番号</h2>
       <p>「表示」タブ →「ページレイアウト」に切り替えると、ページの上下にヘッダー・フッターの入力欄が表示されます。</p><p>「ヘッダーとフッター」タブの「ページ番号」「ページ数」「シート名」「現在の日付」などのボタンで、自動で変わる情報を入れられます。「&amp;[ページ番号] / &amp;[総ページ数]」で「1 / 3」のように表示されます。</p>
+      
       
       
       <div class="points">
@@ -618,10 +669,13 @@
         <input type="checkbox" data-lesson-key="excel-2-excel-header-footer"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="excel-pdf">
       <h2><span class="lesson-no">18</span>ExcelをPDFで保存する</h2>
       <p>「ファイル」→「エクスポート」→「PDF/XPS の作成」、または「名前を付けて保存」でファイルの種類を PDF にすると、PDF で保存できます。</p><p>「オプション」で、選択した範囲・作業中のシート・ブック全体のどれを PDF にするかを選べます。</p>
+      
       
       
       <div class="points">
@@ -634,10 +688,13 @@
         <input type="checkbox" data-lesson-key="excel-2-excel-pdf"> このレッスンを学習済みにする
       </label>
     </article>
+
     
+
     <article class="lesson" id="hide-group">
       <h2><span class="lesson-no">19</span>行・列の非表示とグループ化</h2>
       <p>行番号・列番号を右クリック →「非表示」で、作業用の列などを一時的に隠せます。再表示するには、隠れた部分をはさむ行・列を選んで「再表示」します。</p><p>「データ」タブ →「グループ化」を使うと、左や上に「－」「＋」ボタンが表示され、ワンクリックで詳細を折りたたんだり展開したりできます。明細と小計の切り替えに便利です。</p>
+      
       
       
       <div class="points">
@@ -661,6 +718,7 @@
         <input type="checkbox" data-lesson-key="excel-2-hide-group"> このレッスンを学習済みにする
       </label>
     </article>
+
     
 
     <div class="next-step">

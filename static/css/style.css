@@ -1,6 +1,7 @@
 :root {
   --word: #2b579a;
   --excel: #217346;
+  --m365: #b23c17;
   --accent: #2b579a;
   --text: #172033;
   --muted: #3f4a5c;
@@ -18,6 +19,7 @@
 }
 .theme-word { --accent: var(--word); }
 .theme-excel { --accent: var(--excel); }
+.theme-m365 { --accent: var(--m365); }
 
 * { box-sizing: border-box; }
 html { font-size: 17px; }
@@ -56,6 +58,7 @@ main.container { padding-top: 24px; padding-bottom: 48px; }
 .nav a:hover { background: rgba(43, 87, 154, 0.08); }
 .nav .nav-word { color: var(--word); font-weight: 700; }
 .nav .nav-excel { color: var(--excel); font-weight: 700; }
+.nav .nav-m365 { color: var(--m365); font-weight: 700; }
 .site-footer { border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--muted); font-size: .82rem; padding: 20px 0; }
 .site-footer p { margin: 4px 0; }
 
@@ -138,6 +141,7 @@ ul.plain li + li { margin-top: 2px; }
 .lesson-no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1rem; }
 .points { background: #f0f7ff; border-radius: 8px; padding: 8px 16px; margin: 12px 0; }
 .theme-excel .points { background: #eef8f1; }
+.theme-m365 .points { background: #fdf3ee; }
 .points h3 { margin: 4px 0; font-size: 1rem; }
 .points ul { margin: 4px 0; padding-left: 1.2em; }
 .shortcuts { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92rem; }
@@ -287,3 +291,12 @@ kbd { font-family: inherit; background: #fff; border: 1px solid #cbd5e1; border-
 .level-head h3 { margin: 0; font-size: 1.15rem; }
 .dept-card .tags { margin: 8px 0; }
 .tags-label { font-size: .8rem; color: var(--muted); margin-right: 4px; }
+
+/* ===== Microsoft 365 単元 ===== */
+.unit-badge { display: inline-block; flex: none; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; line-height: 1.6; white-space: nowrap; }
+.course-icon-sm { font-size: 1.3rem; }
+.lesson-table { margin: 16px 0; }
+.lesson-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; line-height: 1.6; }
+.lesson-table caption { text-align: left; font-weight: 700; padding: 10px 12px; }
+.lesson-table th, .lesson-table td { padding: 8px 12px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.lesson-table thead th { background: var(--bg); }

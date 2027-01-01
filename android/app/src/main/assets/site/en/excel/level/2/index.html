@@ -19,6 +19,7 @@
         <nav class="nav">
           <a href="../../../word/index.html" class="nav-word">Word</a>
           <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../microsoft365/index.html" class="nav-m365">Microsoft 365</a>
           <a href="../../../departments/index.html">By Department</a>
           <a href="../../../certifications/index.html">Certifications</a>
           <a href="../../../sites/index.html">Learning Sites</a>
@@ -89,9 +90,11 @@
 
   <div class="lessons">
     
+
     <article class="lesson" id="reference">
       <h2><span class="lesson-no">1</span>Relative and absolute references</h2>
       <p>When you copy a formula, the cell addresses it refers to shift automatically. This is a relative reference (e.g. =B2*C2 copied down becomes =B3*C3).</p><p>To always refer to the same cell, such as a tax rate, add &#34;$&#34; to make an absolute reference (e.g. =B2*$F$1).</p><p>Press F4 right after typing a cell address to cycle $F$1 → F$1 → $F1 → F1. Fixing only one part, as in F$1, is a mixed reference.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -161,10 +164,13 @@
         <input type="checkbox" data-lesson-key="excel-2-reference"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="if">
       <h2><span class="lesson-no">2</span>Changing results by condition with IF</h2>
       <p>IF means &#34;if this, then A; otherwise B&#34;. Syntax: =IF(logical_test, value_if_true, value_if_false)</p><p>Example: =IF(C2&gt;=80,&#34;Pass&#34;,&#34;Fail&#34;) … &#34;Pass&#34; if C2 is 80 or more, otherwise &#34;Fail&#34;</p><p>The comparison operators are =, &lt;&gt; (not equal), &gt;, &gt;=, &lt; and &lt;=. Wrap text results in &#34; &#34;.</p><p>Combine with AND to check that all conditions are met, or OR to check that at least one is met.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -202,10 +208,13 @@
         <input type="checkbox" data-lesson-key="excel-2-if"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="count">
       <h2><span class="lesson-no">3</span>COUNT functions and SUMIF</h2>
       <p>COUNT counts cells containing numbers, COUNTA counts non-empty cells and COUNTBLANK counts blank cells.</p><p>COUNTIF counts cells that meet a condition. Example: =COUNTIF(B2:B100,&#34;Tokyo&#34;)</p><p>SUMIF totals only the numbers in rows that meet a condition. Syntax: =SUMIF(range, criteria, sum_range)</p><p>Example: =SUMIF(B2:B100,&#34;Tokyo&#34;,D2:D100) … totals only the Tokyo branch&#39;s sales</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -249,10 +258,13 @@
         <input type="checkbox" data-lesson-key="excel-2-count"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="sort-filter">
       <h2><span class="lesson-no">4</span>Sort and Filter</h2>
       <p>Data → Sort sorts the table by a chosen column in ascending or descending order. You can also use multiple keys (by branch, then by amount descending, etc.).</p><p>Turning on Filter adds ▼ buttons to the headings so you can show only the rows that meet a condition.</p><p>Before sorting, check that the table has no blank rows or columns in the middle. Otherwise only part of the table may be sorted and the data can get scrambled.</p>
+      
       
       
       <div class="points">
@@ -274,10 +286,13 @@
         <input type="checkbox" data-lesson-key="excel-2-sort-filter"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="lookup">
       <h2><span class="lesson-no">5</span>VLOOKUP and XLOOKUP</h2>
       <p>VLOOKUP searches the leftmost column of a table for a value and returns the value from a specified column in the same row. Syntax: =VLOOKUP(lookup_value, table, column_number, match_type)</p><p>Example: =VLOOKUP(A2,Products!$A$2:$C$100,3,FALSE) … gets the price from a product code</p><p>For an exact match, specify FALSE (or 0). If you omit it, Excel uses approximate match, which may return an unintended value.</p><p>Microsoft 365 and Excel 2021 or later have XLOOKUP. Write =XLOOKUP(lookup_value, lookup_array, return_array); it works even if the lookup column isn&#39;t the leftmost one.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -315,10 +330,13 @@
         <input type="checkbox" data-lesson-key="excel-2-lookup"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="round">
       <h2><span class="lesson-no">6</span>Handling fractions with the ROUND functions</h2>
       <p>ROUND rounds, ROUNDDOWN rounds down and ROUNDUP rounds up. Syntax: =ROUND(number, num_digits)</p><p>num_digits 0 gives a whole number, 1 gives one decimal place, and -1 rounds to the tens (dealing with the ones digit).</p><p>Hiding decimals with a number format still leaves them in the value. That can make totals look off, so round with functions in money calculations.</p>
+      
       
       
       <div class="points">
@@ -331,10 +349,13 @@
         <input type="checkbox" data-lesson-key="excel-2-round"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="print-setup">
       <h2><span class="lesson-no">7</span>Print settings and Freeze Panes</h2>
       <p>The Page Layout tab sets the print area, orientation and scaling (such as Fit All Columns on One Page).</p><p>Set Print Titles to print the heading row on page 2 and later too.</p><p>View → Page Break Preview lets you adjust page breaks by dragging the blue lines.</p><p>View → Freeze Panes keeps heading rows and columns visible while you scroll.</p>
+      
       
       
       <div class="points">
@@ -347,10 +368,13 @@
         <input type="checkbox" data-lesson-key="excel-2-print-setup"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="paste-special">
       <h2><span class="lesson-no">8</span>Paste Special (pasting values, etc.)</h2>
       <p>Copying and pasting a cell with a formula pastes the formula too. To paste only the resulting value, use Paste Special.</p><p>Right-click → the Values icon under Paste Options, or press Ctrl + Alt + V to open Paste Special and choose Values.</p><p>Check Transpose in the same dialog to paste with rows and columns swapped.</p>
+      
       
       
       <div class="points">
@@ -372,10 +396,13 @@
         <input type="checkbox" data-lesson-key="excel-2-paste-special"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="date-time">
       <h2><span class="lesson-no">9</span>How dates and times work</h2>
       <p>Excel stores dates as numbers called serial values. January 1, 1900 is 1, and each day adds 1. That&#39;s why subtracting dates gives the number of days.</p><p>Times are stored as fractions of a day, where one day is 1. 12:00 is 0.5.</p><p>When total working hours exceed 24, the normal format shows &#34;25:00&#34; as &#34;1:00&#34;. Use the number format [h]:mm to display times over 24 hours correctly.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -420,10 +447,13 @@
         <input type="checkbox" data-lesson-key="excel-2-date-time"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="jump">
       <h2><span class="lesson-no">10</span>Selecting all blank cells with Go To Special</h2>
       <p>Press F5 (or Ctrl + G) to open Go To, then click Special to select cells by condition, such as blanks, formulas or constants.</p><p>For example, select just the blank cells in a table, type &#34;0&#34; and press Ctrl + Enter to fill every blank cell with 0 at once.</p><p>Choose Formulas to select only cells containing formulas, so you can check them or color them.</p>
+      
       
       
       <div class="points">
@@ -447,10 +477,13 @@
         <input type="checkbox" data-lesson-key="excel-2-jump"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="custom-format">
       <h2><span class="lesson-no">11</span>Custom number formats</h2>
       <p>Format Cells → Number → Custom lets you create your own formats. The value stays the same; only the appearance changes.</p><p>Examples: #,##0&#34;円&#34; shows 1,500円; 0000 shows 0012; yyyy/mm/dd(aaa) shows 2026/11/28(土) (aaa = Japanese weekday; use ddd for Sat).</p><p>Typing 円 as text breaks calculations, but adding it with a number format keeps the value numeric.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -488,10 +521,13 @@
         <input type="checkbox" data-lesson-key="excel-2-custom-format"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="rank">
       <h2><span class="lesson-no">12</span>Ranking with RANK.EQ</h2>
       <p>RANK.EQ returns the position of a number within a range. Syntax: =RANK.EQ(number, ref, order)</p><p>Order 0 (or omitted) ranks largest first; 1 ranks smallest first. Equal values get the same rank.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -529,10 +565,13 @@
         <input type="checkbox" data-lesson-key="excel-2-rank"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="date-parts">
       <h2><span class="lesson-no">13</span>Functions that split and build dates</h2>
       <p>YEAR, MONTH and DAY extract the year, month and day from a date. For example, =MONTH(A2) gets just the month for monthly summaries.</p><p>DATE builds a date from year, month and day numbers. Example: =DATE(2026,4,1) gives 2026/4/1.</p><p>Combined with TODAY, the first of this month is =DATE(YEAR(TODAY()),MONTH(TODAY()),1).</p>
+      
       
       
       <div class="points">
@@ -545,10 +584,13 @@
         <input type="checkbox" data-lesson-key="excel-2-date-parts"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="text-clean">
       <h2><span class="lesson-no">14</span>Cleaning text (TRIM, SUBSTITUTE, ASC)</h2>
       <p>TRIM removes extra spaces (leaving single spaces between words).</p><p>SUBSTITUTE replaces part of a string. Example: =SUBSTITUTE(A2,&#34;-&#34;,&#34;&#34;) removes hyphens from phone numbers.</p><p>ASC converts full-width letters, digits and katakana to half-width, and JIS does the reverse (Japanese Excel).</p>
+      
       
       
       <div class="points">
@@ -561,10 +603,13 @@
         <input type="checkbox" data-lesson-key="excel-2-text-clean"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="remove-duplicates">
       <h2><span class="lesson-no">15</span>Remove Duplicates</h2>
       <p>Data → Remove Duplicates deletes rows with the same values in the columns you specify, keeping only one.</p><p>You choose which columns define a duplicate. Select only Customer Code, for example, and the second and later rows for the same customer are removed.</p>
+      
       
       
       <div class="points">
@@ -577,10 +622,13 @@
         <input type="checkbox" data-lesson-key="excel-2-remove-duplicates"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="text-to-columns">
       <h2><span class="lesson-no">16</span>Splitting columns with Text to Columns</h2>
       <p>Data → Text to Columns splits text in one cell into several columns at a delimiter such as a comma or space.</p><p>For example, split &#34;Taro Yamada&#34; into two columns, or convert text such as &#34;2026/11/28&#34; into real dates.</p>
+      
       
 <figure class="fig fig-steps">
   
@@ -602,10 +650,13 @@
         <input type="checkbox" data-lesson-key="excel-2-text-to-columns"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="excel-header-footer">
       <h2><span class="lesson-no">17</span>Headers, footers and page numbers in Excel</h2>
       <p>Switch to View → Page Layout to see header and footer boxes at the top and bottom of each page.</p><p>Buttons on the Header &amp; Footer tab insert automatic items such as Page Number, Number of Pages, Sheet Name and Current Date. &amp;[Page] / &amp;[Pages] shows &#34;1 / 3&#34;.</p>
+      
       
       
       <div class="points">
@@ -618,10 +669,13 @@
         <input type="checkbox" data-lesson-key="excel-2-excel-header-footer"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="excel-pdf">
       <h2><span class="lesson-no">18</span>Saving Excel as PDF</h2>
       <p>Use File → Export → Create PDF/XPS, or choose PDF in Save As, to save as a PDF.</p><p>Options lets you choose whether to publish the selection, the active sheet or the entire workbook.</p>
+      
       
       
       <div class="points">
@@ -634,10 +688,13 @@
         <input type="checkbox" data-lesson-key="excel-2-excel-pdf"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="hide-group">
       <h2><span class="lesson-no">19</span>Hiding and grouping rows and columns</h2>
       <p>Right-click a row or column header → Hide to temporarily hide working columns. To unhide, select the rows/columns on both sides and choose Unhide.</p><p>Data → Group adds −/+ buttons at the side or top to collapse and expand details with one click. Handy for switching between details and subtotals.</p>
+      
       
       
       <div class="points">
@@ -661,6 +718,7 @@
         <input type="checkbox" data-lesson-key="excel-2-hide-group"> Mark this lesson as completed
       </label>
     </article>
+
     
 
     <div class="next-step">

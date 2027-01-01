@@ -104,6 +104,12 @@ def normalize_figure(fig: dict) -> dict:
     return fig
 
 
+def _normalize_m365(data: dict) -> dict:
+    for unit in data["units"]:
+        _normalize_course({"levels": [unit]})
+    return data
+
+
 def _normalize_course(course: dict) -> dict:
     for lv in course.get("levels", []):
         for ls in lv.get("lessons", []):
@@ -134,6 +140,8 @@ def load_json(name: str, lang: str = DEFAULT_LANG) -> dict:
                 for q in d.get("quiz", []):
                     if q.get("figure"):
                         q["figure"] = normalize_figure(q["figure"])
+    elif name == "m365":
+        _normalize_m365(data)
     return data
 
 
@@ -212,7 +220,7 @@ def route(rule: str):
 @route("/")
 def index(lang):
     courses = [load_json(a, lang) for a in APPS]
-    return render_template("index.html", courses=courses)
+    return render_template("index.html", courses=courses, m365=load_json("m365", lang))
 
 
 @route("/<any(word,excel):app_id>/")
@@ -254,6 +262,49 @@ def mixed_quiz(lang, app_id):
         questions=questions,
         quiz_key=f"{c['id']}-all",
         count=10,
+    )
+
+
+def get_m365_unit(data: dict, unit_id: str) -> int:
+    """単元の位置（0始まり）を返す"""
+    for i, unit in enumerate(data["units"]):
+        if unit["id"] == unit_id:
+            return i
+    abort(404)
+
+
+@route("/microsoft365/")
+def m365(lang):
+    return render_template("m365.html", data=load_json("m365", lang))
+
+
+@route("/microsoft365/<unit_id>/")
+def m365_unit(lang, unit_id):
+    data = load_json("m365", lang)
+    i = get_m365_unit(data, unit_id)
+    units = data["units"]
+    return render_template(
+        "m365_unit.html",
+        data=data,
+        unit=units[i],
+        no=i + 1,
+        next_unit=units[i + 1] if i + 1 < len(units) else None,
+    )
+
+
+@route("/microsoft365/<unit_id>/quiz/")
+def m365_quiz(lang, unit_id):
+    """Microsoft 365 単元のクイズ。各問題は自分の level を持つ"""
+    data = load_json("m365", lang)
+    unit = data["units"][get_m365_unit(data, unit_id)]
+    return render_template(
+        "m365_quiz.html",
+        data=data,
+        unit=unit,
+        title=t("m365_quiz_title", title=unit["title"]),
+        questions=unit["quiz"],
+        quiz_key=f"m365-{unit['id']}",
+        count=len(unit["quiz"]),
     )
 
 

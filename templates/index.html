@@ -8,6 +8,7 @@
   <p>{{ t('hero_lead') }}</p>
   {% set ns = namespace(lessons=0, quiz=0) %}
   {% for c in courses %}{% for lv in c.levels %}{% set ns.lessons = ns.lessons + lv.lessons|length %}{% set ns.quiz = ns.quiz + lv.quiz|length %}{% endfor %}{% endfor %}
+  {% for u in m365.units %}{% set ns.lessons = ns.lessons + u.lessons|length %}{% set ns.quiz = ns.quiz + u.quiz|length %}{% endfor %}
   <ul class="hero-stats">
     <li>{{ t('stat_lessons', n=ns.lessons) }}</li>
     <li>{{ t('stat_quiz', n=ns.quiz) }}</li>
@@ -26,6 +27,14 @@
     </div>
   </a>
   {% endfor %}
+  <a class="course-card theme-m365" href="{{ lurl('m365') }}">
+    <div class="course-icon course-icon-sm">365</div>
+    <div>
+      <h2>{{ m365.name }}</h2>
+      <p>{{ m365.tagline }}</p>
+      <p class="progress-text" data-course-progress="m365" data-total="{{ m365.units | map(attribute='lessons') | map('length') | sum }}"></p>
+    </div>
+  </a>
 </section>
 
 <section>

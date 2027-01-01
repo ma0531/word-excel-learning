@@ -1,0 +1,41 @@
+{# レッスン1件の描画。Word・Excelコース（lesson.html）と Microsoft 365 単元（m365_unit.html）で共用 #}
+{% from "_figure.html" import figure %}
+{% macro lesson_article(ls, no, key) %}
+    <article class="lesson" id="{{ ls.id }}">
+      <h2><span class="lesson-no">{{ no }}</span>{{ ls.title }}</h2>
+      {% for p in ls.body %}<p>{{ p }}</p>{% endfor %}
+      {% for tb in ls.tables %}
+      <div class="table-wrap lesson-table" tabindex="0" role="region" aria-label="{{ tb.caption }}">
+      <table>
+        <caption>{{ tb.caption }}</caption>
+        <thead><tr>{% for h in tb.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in tb.rows %}
+          <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% endfor %}
+      {% for fig in ls.figures %}{{ figure(fig) }}{% endfor %}
+      {% if ls.points %}
+      <div class="points">
+        <h3>{{ t('points') }}</h3>
+        <ul>{% for pt in ls.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if ls.shortcuts %}
+      <table class="shortcuts">
+        <thead><tr><th>{{ t('shortcut_key') }}</th><th>{{ t('shortcut_action') }}</th></tr></thead>
+        <tbody>
+          {% for key, desc in ls.shortcuts %}
+          <tr><td><kbd>{{ key }}</kbd></td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="{{ key }}"> {{ t('mark_done') }}
+      </label>
+    </article>
+{% endmacro %}

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft 365 Microsoft 365 の Excel | Word・Excelスキル向上道場</title>
+  <meta name="description" content="Word・Excelを初心者から事務職の実務レベルまで、4段階のレベル別に学べる学習サイト。">
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body class="lang-ja theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word・Excelスキル向上道場</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html" class="nav-m365">Microsoft 365</a>
+          <a href="../../departments/index.html">部署別</a>
+          <a href="../../certifications/index.html">資格</a>
+          <a href="../../sites/index.html">おすすめサイト</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="言語">
+          <a href="index.html" lang="ja" class="is-active" aria-current="true">日本語</a>
+          <a href="../../en/microsoft365/excel/index.html" lang="en" class="">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a> › <a href="../index.html">Microsoft 365</a> › 単元3</nav>
+<div class="level-head">
+  <span class="unit-badge">単元3</span>
+  <h1 class="page-title">Microsoft 365 の Excel</h1>
+</div>
+<p class="lead">共同編集の便利機能と、365 の新しい関数、Python、Copilot を学びます。</p>
+<p class="notice">この単元は2027年1月時点の情報をもとにしています。機能・プラン・提供条件は変わることがあります。料金を含む最新情報は、必ず公式サイトで確認してください。</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <ol>
+      
+      <li><a href="#excel-coauthor">共同編集とシートビュー</a></li>
+      
+      <li><a href="#excel-show-changes">「変更内容を表示」で誰が直したかを確認する</a></li>
+      
+      <li><a href="#excel-functions">関数ごとの対応バージョン</a></li>
+      
+      <li><a href="#excel-groupby">GROUPBY関数で項目ごとに集計する</a></li>
+      
+      <li><a href="#excel-regex">正規表現の関数で文字を取り出す</a></li>
+      
+      <li><a href="#excel-python">Python in Excel でできること</a></li>
+      
+      <li><a href="#excel-copilot">Copilot で分析や数式作成を手伝ってもらう</a></li>
+      
+      <li><a href="#excel-web">Web版 Excel とデスクトップ版の使い分け</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="m365-excel" data-total="8"></p>
+  </aside>
+
+  <div class="lessons">
+    
+
+    <article class="lesson" id="excel-coauthor">
+      <h2><span class="lesson-no">1</span>共同編集とシートビュー</h2>
+      <p>ブックを OneDrive または SharePoint に保存して共有すると、複数人で同時に入力できます。デスクトップ版の Excel で使うには、365 の契約と自動保存をオンにすることが必要です。</p><p>共同編集中にフィルターや並べ替えを行うと、ほかの人の画面に影響することがあります。「表示」→「シートビュー」の「新規」で自分用の表示を作れば、相手の画面を変えずに絞り込めます。</p>
+      
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">クラウド上のブックを開く</span></li><li><span class="step-no">2</span><span class="step-text">「表示」タブ</span></li><li><span class="step-no">3</span><span class="step-text">シートビューの「新規」</span></li><li><span class="step-no">4</span><span class="step-text">フィルターを使う</span></li>
+  </ol>
+  
+  <figcaption>自分だけの表示で絞り込む手順</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>対応する形式は .xlsx・.xlsm・.xlsb。古い .xls は .xlsx に変換する</li><li>「ファイルがロックされています」と出たら、相手の Excel のバージョンと保存場所を確認する</li><li>シートビューで分かれるのは表示だけ。セルの値を変えると全員に反映される</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-coauthor"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-show-changes">
+      <h2><span class="lesson-no">2</span>「変更内容を表示」で誰が直したかを確認する</h2>
+      <p>「校閲」→「変更内容を表示」を選ぶと、共有ブックの「誰が・いつ・どのセルを・何から何へ」変えたかが一覧で表示されます。</p><p>特定のセルだけを調べたいときは、セルを右クリックして「変更内容を表示」を選びます。</p>
+      
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>表示されるのは最近の変更（最大60日間）に限られる</li><li>ブック全体を前の状態に戻すときは「バージョン履歴」を使う</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-show-changes"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-functions">
+      <h2><span class="lesson-no">3</span>関数ごとの対応バージョン</h2>
+      <p>「365 専用」と思われがちな関数にも、買い切り版で使えるものがあります。ファイルを渡す相手の環境に合わせて選びましょう。</p><p>365 でも、更新の時期によって新しい関数がまだ使えないことがあります。</p>
+      
+      <div class="table-wrap lesson-table" tabindex="0" role="region" aria-label="主な関数と対応バージョン">
+      <table>
+        <caption>主な関数と対応バージョン</caption>
+        <thead><tr><th scope="col">関数</th><th scope="col">できること</th><th scope="col">Excel 2021</th><th scope="col">Excel 2024</th><th scope="col">Microsoft 365</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row">XLOOKUP</th><td>表から値を探す</td><td>○</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">FILTER</th><td>条件に合う行を取り出す</td><td>○</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">LET</th><td>計算の途中結果に名前を付ける</td><td>○</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">LAMBDA</th><td>自分専用の関数を作る</td><td>×</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">TEXTSPLIT</th><td>文字列を区切って分ける</td><td>×</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">VSTACK</th><td>複数の表を縦につなぐ</td><td>×</td><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">GROUPBY</th><td>項目ごとに集計する</td><td>×</td><td>×</td><td>○</td></tr>
+          
+          <tr><th scope="row">REGEXEXTRACT</th><td>パターンに合う文字を取り出す</td><td>×</td><td>×</td><td>○</td></tr>
+          
+        </tbody>
+      </table>
+      </div>
+      
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>#NAME? が出たら、つづりの間違いと Excel のバージョンを確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-functions"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-groupby">
+      <h2><span class="lesson-no">4</span>GROUPBY関数で項目ごとに集計する</h2>
+      <p>GROUPBY関数は、ピボットテーブルのような集計を1つの数式で行います。基本の形は =GROUPBY(項目の範囲, 値の範囲, 集計方法) です。</p><p>例：=GROUPBY(A2:A5,B2:B5,SUM) と入力すると、支店ごとの売上合計と全体の合計がスピルで表示されます。</p><p>SUM の部分は AVERAGE や COUNTA などに変えられます。元のデータを直すと、結果も自動で変わります。</p>
+      
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=GROUPBY(A2:A5,B2:B5,SUM)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">支店</td><td class="th">売上</td><td class="th"></td><td class="th">支店</td><td class="th">合計</td></tr>
+        
+        <tr><th>2</th><td class="sel">東京</td><td class="num sel">120</td><td class=""></td><td class="hl active">大阪</td><td class="num hl">190</td></tr>
+        
+        <tr><th>3</th><td class="sel">大阪</td><td class="num sel">90</td><td class=""></td><td class="hl">東京</td><td class="num hl">270</td></tr>
+        
+        <tr><th>4</th><td class="sel">東京</td><td class="num sel">150</td><td class=""></td><td class="hl">合計</td><td class="num hl">460</td></tr>
+        
+        <tr><th>5</th><td class="sel">大阪</td><td class="num sel">100</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>D2 に数式を1つ入力するだけで、支店別の合計が表示される（1行目の見出しは手入力）</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>結果が広がる範囲に文字などがあると #SPILL! になる</li><li>買い切り版の相手に渡すブックでは、ピボットテーブルや SUMIF関数を使う</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-groupby"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-regex">
+      <h2><span class="lesson-no">5</span>正規表現の関数で文字を取り出す</h2>
+      <p>REGEXEXTRACT関数は、「数字が続く部分」のようなパターンを指定して文字を取り出します。例：=REGEXEXTRACT(A2,&#34;[0-9]+&#34;) は、最初に見つかった数字の並びを返します。</p><p>仲間の関数に、パターンに合うかを調べる REGEXTEST、置き換える REGEXREPLACE があります。</p>
+      
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B2</span><span class="xl-fx">fx</span><span class="xl-formula">=REGEXEXTRACT(A2,&#34;[0-9]+&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">メモ</td><td class="th">番号</td></tr>
+        
+        <tr><th>2</th><td class="sel">注文A-1024 至急</td><td class="hl active">1024</td></tr>
+        
+        <tr><th>3</th><td class="sel">注文B-2051</td><td class="hl">2051</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>文章の中から注文番号の数字だけを取り出す</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>結果は文字列になる。計算に使うときは VALUE関数で数値に変える</li><li>「[0-9]」は半角数字1文字、「+」は1回以上の繰り返しを表す</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-regex"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-python">
+      <h2><span class="lesson-no">6</span>Python in Excel でできること</h2>
+      <p>対応する有料の365では、セルに Python のコードを書いて、集計やグラフ作成ができます。セルに =PY と入力して Tab キーを押すか、「数式」→「Python の挿入」で始めます。</p><p>表のデータは xl(&#34;A1:B5&#34;, headers=True) のように読み込みます。コードは Ctrl + Enter で確定します。</p><p>計算はパソコンの中ではなく、Microsoft のクラウドで行われるため、インターネット接続が必要です。</p>
+      
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>買い切り版、iPhone、iPad、Android の Excel では計算できない</li><li>個人向けプランではプレビュー扱いなど、プランとOSによって条件が違う</li><li>普段の集計は関数やピボットテーブルで十分。複雑な分析が必要なときの選択肢にする</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>ショートカットキー</th><th>操作</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Enter</kbd></td><td>Python のコードを確定する</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-python"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-copilot">
+      <h2><span class="lesson-no">7</span>Copilot で分析や数式作成を手伝ってもらう</h2>
+      <p>対応するプランでは、Excel の Copilot に「支店別の売上を比較して」「利益率を求める列を追加して」のように頼めます。</p><p>セルに入力する「COPILOT関数」は試験提供されていましたが、2026年9月に終了しました。現在は Copilot の画面から頼みます。古い解説記事を読むときは注意しましょう。</p>
+      
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">表を整える</span></li><li><span class="step-no">2</span><span class="step-text">具体的に頼む</span></li><li><span class="step-no">3</span><span class="step-text">数式の範囲を見る</span></li><li><span class="step-no">4</span><span class="step-text">手計算と比べる</span></li>
+  </ol>
+  
+  <figcaption>Copilot を安全に使う流れ</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>見出しは1行、空白行なし、1列に1種類のデータにすると、正しく理解されやすい</li><li>作られた数式は、少ないデータで手計算と比べて確認する</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-copilot"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-web">
+      <h2><span class="lesson-no">8</span>Web版 Excel とデスクトップ版の使い分け</h2>
+      <p>入力、フィルター、関数、共同編集は Web版でもできます。マクロの実行や高度なデータ分析は、デスクトップ版で行います。</p><p>Web版で自動化したいときは、「自動化」タブの Office スクリプトという選択肢があります。VBA とは別の仕組みで、対応プランと管理者の設定が必要です。</p>
+      
+      <div class="table-wrap lesson-table" tabindex="0" role="region" aria-label="作業に合うアプリ">
+      <table>
+        <caption>作業に合うアプリ</caption>
+        <thead><tr><th scope="col">作業</th><th scope="col">Web版</th><th scope="col">デスクトップ版</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row">入力・関数・フィルター</th><td>○</td><td>○</td></tr>
+          
+          <tr><th scope="row">共同編集</th><td>○</td><td>○（365）</td></tr>
+          
+          <tr><th scope="row">VBAマクロの実行</th><td>×</td><td>○</td></tr>
+          
+          <tr><th scope="row">Power Pivot でのデータモデル作成</th><td>×</td><td>○（Windows）</td></tr>
+          
+        </tbody>
+      </table>
+      </div>
+      
+      
+      
+      <div class="points">
+        <h3>ポイント</h3>
+        <ul><li>VBA のマクロは、Office スクリプトへ自動では変換されない</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-web"> このレッスンを学習済みにする
+      </label>
+    </article>
+
+    
+
+    <div class="next-step">
+      <p>学習が終わったら、クイズで理解度をチェックしましょう。</p>
+      <a class="btn" href="quiz/index.html">この単元のクイズに挑戦</a>
+      
+      <a class="btn btn-outline" href="../plans/index.html">次の単元へ：個人向け・法人向けプランの違い</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>興味があれば以下のサイトもご利用ください</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AIサイト検索ガイド</span><span class="os-desc">目的に合ったAIツール・サイトを探せるガイド</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=ja#/" target="_blank" rel="noopener"><span class="os-name">サイバーセキュリティ学習</span><span class="os-desc">情報セキュリティの基礎を学べるサイト</span></a></li>
+          
+        </ul>
+      </section>
+      <p>学習の進み具合は、お使いのブラウザにだけ保存されます。</p>
+      <p>Microsoft、Word、Excel は米国 Microsoft Corporation の商標です。本サイトは Microsoft 社とは関係のない個人の学習サイトです。</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "\u6b63\u89e3\uff1a{answer}", "js_best": "\u3053\u308c\u307e\u3067\u306e\u6700\u9ad8\u8a18\u9332\uff1a{score} / {total} \u554f\u6b63\u89e3", "js_correct": "\u2b55 \u6b63\u89e3\uff01", "js_msg_good": "\u3088\u304f\u3067\u304d\u307e\u3057\u305f\uff01\u9593\u9055\u3048\u305f\u554f\u984c\u3092\u5fa9\u7fd2\u3057\u3066\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_perfect": "\u5168\u554f\u6b63\u89e3\uff01\u7d20\u6674\u3089\u3057\u3044\u3067\u3059\u3002\u6b21\u306e\u30ec\u30d9\u30eb\u306b\u3082\u6311\u6226\u3057\u307e\u3057\u3087\u3046\u3002", "js_msg_retry": "\u3082\u3046\u4e00\u5ea6\u5b66\u7fd2\u30e2\u30fc\u30c9\u3067\u5fa9\u7fd2\u3057\u3066\u304b\u3089\u6311\u6226\u3057\u3066\u307f\u307e\u3057\u3087\u3046\u3002", "js_next": "\u6b21\u306e\u554f\u984c\u3078", "js_not_tried": "\u307e\u3060\u6311\u6226\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u5168\u554f\u6b63\u89e3\u3092\u76ee\u6307\u3057\u307e\u3057\u3087\u3046\uff01", "js_progress": "\u5b66\u7fd2\u6e08\u307f\uff1a{n} / {total} \u30ec\u30c3\u30b9\u30f3", "js_question_count": "\u7b2c {n} \u554f / \u5168 {total} \u554f", "js_result": "\u7d50\u679c\u3092\u898b\u308b", "js_retry": "\u3082\u3046\u4e00\u5ea6\u6311\u6226\u3059\u308b", "js_review": "\u9593\u9055\u3048\u305f\u554f\u984c\u306e\u5fa9\u7fd2", "js_score": "{score} / {total} \u554f\u6b63\u89e3\uff08{rate}%\uff09", "js_wrong": "\u274c \u4e0d\u6b63\u89e3\u2026"};</script>
+  <script src="../../static/js/progress.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft 365 Excel in Microsoft 365 | Word &amp; Excel Skill Dojo</title>
+  <meta name="description" content="Learn Word and Excel step by step, from total beginner to the level expected in office jobs, across four skill levels.">
+  <link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../static/css/style.css">
+</head>
+<body class="lang-en theme-excel">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Word &amp; Excel Skill Dojo</a>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="../../word/index.html" class="nav-word">Word</a>
+          <a href="../../excel/index.html" class="nav-excel">Excel</a>
+          <a href="../index.html" class="nav-m365">Microsoft 365</a>
+          <a href="../../departments/index.html">By Department</a>
+          <a href="../../certifications/index.html">Certifications</a>
+          <a href="../../sites/index.html">Learning Sites</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../../microsoft365/excel/index.html" lang="ja" class="">日本語</a>
+          <a href="index.html" lang="en" class="is-active" aria-current="true">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<nav class="breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">Microsoft 365</a> › Unit 3</nav>
+<div class="level-head">
+  <span class="unit-badge">Unit 3</span>
+  <h1 class="page-title">Excel in Microsoft 365</h1>
+</div>
+<p class="lead">Learn collaboration tools, newer functions, Python and Copilot in Excel.</p>
+<p class="notice">This unit is based on information as of January 2027. Features, plans and terms may change. Always check the official site for the latest information, including prices.</p>
+
+<div class="lesson-layout">
+  <aside class="toc">
+    <h2>Contents</h2>
+    <ol>
+      
+      <li><a href="#excel-coauthor">Co-authoring and Sheet Views</a></li>
+      
+      <li><a href="#excel-show-changes">See who changed what with Show Changes</a></li>
+      
+      <li><a href="#excel-functions">Which version has which function?</a></li>
+      
+      <li><a href="#excel-groupby">Summarize with GROUPBY</a></li>
+      
+      <li><a href="#excel-regex">Extract text with regular expressions</a></li>
+      
+      <li><a href="#excel-python">What Python in Excel can do</a></li>
+      
+      <li><a href="#excel-copilot">Get help with analysis and formulas from Copilot</a></li>
+      
+      <li><a href="#excel-web">Choosing between Excel for the web and desktop</a></li>
+      
+    </ol>
+    <p class="progress-text" data-level-progress="m365-excel" data-total="8"></p>
+  </aside>
+
+  <div class="lessons">
+    
+
+    <article class="lesson" id="excel-coauthor">
+      <h2><span class="lesson-no">1</span>Co-authoring and Sheet Views</h2>
+      <p>Store a workbook in OneDrive or SharePoint and share it to let several people work at once. In desktop Excel, you need a Microsoft 365 subscription and AutoSave turned on.</p><p>Filtering or sorting during co-authoring can affect what others see. Use View → Sheet View → New to create your own view and filter without changing theirs.</p>
+      
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Open a cloud workbook</span></li><li><span class="step-no">2</span><span class="step-text">View tab</span></li><li><span class="step-no">3</span><span class="step-text">New in Sheet View</span></li><li><span class="step-no">4</span><span class="step-text">Apply a filter</span></li>
+  </ol>
+  
+  <figcaption>Filtering in your own view</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Supported formats are .xlsx, .xlsm and .xlsb; convert old .xls files to .xlsx</li><li>If you see “File is locked,” check the other person&#39;s Excel version and the file location</li><li>Sheet Views separate only the display; changes to cell values affect everyone</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-coauthor"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-show-changes">
+      <h2><span class="lesson-no">2</span>See who changed what with Show Changes</h2>
+      <p>Review → Show Changes lists who changed which cell, when, and the old and new values in a shared workbook.</p><p>To check particular cells, right-click them and choose Show Changes.</p>
+      
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>It only shows recent changes, up to 60 days</li><li>Use Version History to restore the whole workbook</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-show-changes"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-functions">
+      <h2><span class="lesson-no">3</span>Which version has which function?</h2>
+      <p>Some functions people think of as exclusive to Microsoft 365 also work in one-time-purchase versions. Choose functions that suit the recipient&#39;s version.</p><p>Even in Microsoft 365, a new function may not be available yet, depending on update timing.</p>
+      
+      <div class="table-wrap lesson-table" tabindex="0" role="region" aria-label="Main functions and supported versions">
+      <table>
+        <caption>Main functions and supported versions</caption>
+        <thead><tr><th scope="col">Function</th><th scope="col">Purpose</th><th scope="col">Excel 2021</th><th scope="col">Excel 2024</th><th scope="col">Microsoft 365</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row">XLOOKUP</th><td>Look up values</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">FILTER</th><td>Extract matching rows</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">LET</th><td>Name intermediate results</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">LAMBDA</th><td>Create custom functions</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">TEXTSPLIT</th><td>Split text</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">VSTACK</th><td>Stack tables vertically</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">GROUPBY</th><td>Summarize by group</td><td>No</td><td>No</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">REGEXEXTRACT</th><td>Extract text by pattern</td><td>No</td><td>No</td><td>Yes</td></tr>
+          
+        </tbody>
+      </table>
+      </div>
+      
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>If you see #NAME?, check the spelling and the Excel version</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-functions"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-groupby">
+      <h2><span class="lesson-no">4</span>Summarize with GROUPBY</h2>
+      <p>GROUPBY creates a pivot-like summary with one formula. The basic form is =GROUPBY(row_fields, values, function).</p><p>Example: =GROUPBY(A2:A5,B2:B5,SUM) spills total sales for each branch and a grand total.</p><p>Replace SUM with AVERAGE, COUNTA and others. Results update automatically when the data changes.</p>
+      
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">D2</span><span class="xl-fx">fx</span><span class="xl-formula">=GROUPBY(A2:A5,B2:B5,SUM)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Branch</td><td class="th">Sales</td><td class="th"></td><td class="th">Branch</td><td class="th">Total</td></tr>
+        
+        <tr><th>2</th><td class="sel">Tokyo</td><td class="num sel">120</td><td class=""></td><td class="hl active">Osaka</td><td class="num hl">190</td></tr>
+        
+        <tr><th>3</th><td class="sel">Osaka</td><td class="num sel">90</td><td class=""></td><td class="hl">Tokyo</td><td class="num hl">270</td></tr>
+        
+        <tr><th>4</th><td class="sel">Tokyo</td><td class="num sel">150</td><td class=""></td><td class="hl">Total</td><td class="num hl">460</td></tr>
+        
+        <tr><th>5</th><td class="sel">Osaka</td><td class="num sel">100</td><td class=""></td><td class=""></td><td class=""></td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>One formula in D2 produces totals by branch (the row 1 headings are typed in)</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>Anything in the output area causes a #SPILL! error</li><li>For people on one-time-purchase versions, use a PivotTable or SUMIF</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-groupby"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-regex">
+      <h2><span class="lesson-no">5</span>Extract text with regular expressions</h2>
+      <p>REGEXEXTRACT extracts text that matches a pattern, such as a run of digits. Example: =REGEXEXTRACT(A2,&#34;[0-9]+&#34;) returns the first run of digits.</p><p>Related functions are REGEXTEST, which checks for a match, and REGEXREPLACE, which replaces matches.</p>
+      
+      
+<figure class="fig fig-sheet">
+  
+  <div class="xl">
+    <div class="xl-bar"><span class="xl-name">B2</span><span class="xl-fx">fx</span><span class="xl-formula">=REGEXEXTRACT(A2,&#34;[0-9]+&#34;)</span></div>
+    <div class="xl-scroll">
+    <table class="xl-grid">
+      <thead><tr><th class="xl-corner"></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        
+        <tr><th>1</th><td class="th">Note</td><td class="th">Number</td></tr>
+        
+        <tr><th>2</th><td class="sel">Order A-1024 urgent</td><td class="hl active">1024</td></tr>
+        
+        <tr><th>3</th><td class="sel">Order B-2051</td><td class="hl">2051</td></tr>
+        
+      </tbody>
+    </table>
+    </div>
+  </div>
+  
+  <figcaption>Extracting only the digits of the order number</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>The result is text; convert it with VALUE before calculating</li><li>[0-9] means one digit, and + means one or more</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-regex"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-python">
+      <h2><span class="lesson-no">6</span>What Python in Excel can do</h2>
+      <p>With an eligible paid subscription, you can write Python in cells to analyze data and create charts. Type =PY and press Tab, or use Formulas → Insert Python.</p><p>Load a table with code such as xl(&#34;A1:B5&#34;, headers=True). Press Ctrl + Enter to commit.</p><p>Calculations run in the Microsoft cloud, not on your computer, so you need an internet connection.</p>
+      
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>It can&#39;t calculate in one-time-purchase, iPhone, iPad or Android versions of Excel</li><li>Conditions vary by plan and operating system; for example, it&#39;s a preview on personal plans</li><li>Functions and PivotTables are enough for everyday summaries; consider Python for complex analysis</li></ul>
+      </div>
+      
+      
+      <table class="shortcuts">
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          
+          <tr><td><kbd>Ctrl + Enter</kbd></td><td>Commit Python code</td></tr>
+          
+        </tbody>
+      </table>
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-python"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-copilot">
+      <h2><span class="lesson-no">7</span>Get help with analysis and formulas from Copilot</h2>
+      <p>With an eligible plan, you can ask Copilot in Excel things like “Compare sales by branch” or “Add a column for profit margin.”</p><p>The COPILOT worksheet function was offered as a preview but ended in September 2026. Use the Copilot pane instead, and watch out for older articles.</p>
+      
+      
+<figure class="fig fig-steps">
+  
+  <ol class="steps">
+    <li><span class="step-no">1</span><span class="step-text">Tidy the table</span></li><li><span class="step-no">2</span><span class="step-text">Ask specifically</span></li><li><span class="step-no">3</span><span class="step-text">Check formula ranges</span></li><li><span class="step-no">4</span><span class="step-text">Compare with a manual calculation</span></li>
+  </ol>
+  
+  <figcaption>Using Copilot safely</figcaption>
+</figure>
+
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>One header row, no blank rows and one kind of data per column make data easier to interpret</li><li>Check generated formulas against a manual calculation on a small sample</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-copilot"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <article class="lesson" id="excel-web">
+      <h2><span class="lesson-no">8</span>Choosing between Excel for the web and desktop</h2>
+      <p>Excel for the web handles data entry, filters, functions and co-authoring. Use the desktop app to run macros and do advanced data analysis.</p><p>To automate on the web, Office Scripts on the Automate tab is an option. It is separate from VBA and depends on your plan and administrator settings.</p>
+      
+      <div class="table-wrap lesson-table" tabindex="0" role="region" aria-label="Which app to use">
+      <table>
+        <caption>Which app to use</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Web</th><th scope="col">Desktop</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row">Data entry, functions and filters</th><td>Yes</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">Co-authoring</th><td>Yes</td><td>Yes (Microsoft 365)</td></tr>
+          
+          <tr><th scope="row">Running VBA macros</th><td>No</td><td>Yes</td></tr>
+          
+          <tr><th scope="row">Building data models with Power Pivot</th><td>No</td><td>Yes (Windows)</td></tr>
+          
+        </tbody>
+      </table>
+      </div>
+      
+      
+      
+      <div class="points">
+        <h3>Key points</h3>
+        <ul><li>VBA macros aren&#39;t automatically converted to Office Scripts</li></ul>
+      </div>
+      
+      
+      <label class="done-check">
+        <input type="checkbox" data-lesson-key="m365-excel-excel-web"> Mark this lesson as completed
+      </label>
+    </article>
+
+    
+
+    <div class="next-step">
+      <p>When you finish studying, check your understanding with the quiz.</p>
+      <a class="btn" href="quiz/index.html">Take this unit&#39;s quiz</a>
+      
+      <a class="btn btn-outline" href="../plans/index.html">Next unit: Personal and Business Plans</a>
+      
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="other-sites">
+        <h2>If you&#39;re interested, please also try these sites</h2>
+        <ul>
+          
+          <li><a href="https://ma0531.github.io/ai-tools-search-guide/" target="_blank" rel="noopener"><span class="os-name">AI Site Search Guide</span><span class="os-desc">A guide to finding AI tools and sites that fit your purpose</span></a></li>
+          
+          <li><a href="https://ma0531.github.io/CyberSecurityStudy/?lang=en#/" target="_blank" rel="noopener"><span class="os-name">Cybersecurity Study</span><span class="os-desc">A site for learning the basics of information security</span></a></li>
+          
+        </ul>
+      </section>
+      <p>Your progress is saved only in this browser.</p>
+      <p>Microsoft, Word and Excel are trademarks of Microsoft Corporation. This is a personal learning site and is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+  <script>window.I18N = {"js_answer": "Answer: {answer}", "js_best": "Best score so far: {score} / {total}", "js_correct": "\u2b55 Correct!", "js_msg_good": "Well done! Review the ones you missed and aim for a perfect score.", "js_msg_perfect": "Perfect score! Great job. Try the next level too.", "js_msg_retry": "Review in Study Mode, then try again.", "js_next": "Next question", "js_not_tried": "Not attempted yet. Aim for a perfect score!", "js_progress": "Completed: {n} / {total} lessons", "js_question_count": "Question {n} of {total}", "js_result": "See results", "js_retry": "Try again", "js_review": "Review your mistakes", "js_score": "{score} / {total} correct ({rate}%)", "js_wrong": "\u274c Incorrect"};</script>
+  <script src="../../../static/js/progress.js"></script>
+  
+</body>
+</html>

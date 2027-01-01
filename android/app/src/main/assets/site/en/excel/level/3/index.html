@@ -19,6 +19,7 @@
         <nav class="nav">
           <a href="../../../word/index.html" class="nav-word">Word</a>
           <a href="../../index.html" class="nav-excel">Excel</a>
+          <a href="../../../microsoft365/index.html" class="nav-m365">Microsoft 365</a>
           <a href="../../../departments/index.html">By Department</a>
           <a href="../../../certifications/index.html">Certifications</a>
           <a href="../../../sites/index.html">Learning Sites</a>
@@ -87,9 +88,11 @@
 
   <div class="lessons">
     
+
     <article class="lesson" id="pivot">
       <h2><span class="lesson-no">1</span>Summarizing with PivotTables</h2>
       <p>A PivotTable summarizes and analyzes large amounts of data using only drag and drop, with no formulas.</p><p>Select a cell in the table and choose Insert → PivotTable. Place fields in the Rows, Columns, Values and Filters areas to build the summary.</p><p>For example, put Branch in Rows, Month in Columns and Sales in Values, and a sales summary by branch and month is ready in an instant.</p><p>After changing the source data, select the PivotTable and click Refresh.</p>
+      
       
 <figure class="fig fig-steps">
   
@@ -145,10 +148,13 @@
         <input type="checkbox" data-lesson-key="excel-3-pivot"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="conditional">
       <h2><span class="lesson-no">2</span>Conditional formatting</h2>
       <p>Conditional formatting automatically applies formatting such as color to cells that meet a condition. Set it from Home → Conditional Formatting.</p><p>Besides rules such as Greater Than, Top 10 Items and Duplicate Values, Data Bars, Color Scales and Icon Sets visualize the size of numbers.</p><p>Rules based on formulas allow flexible settings such as &#34;color the whole row red if the deadline is before today&#34;.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -188,10 +194,13 @@
         <input type="checkbox" data-lesson-key="excel-3-conditional"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="validation">
       <h2><span class="lesson-no">3</span>Data validation (drop-down lists)</h2>
       <p>Data → Data Validation restricts what can be entered in a cell.</p><p>Choose List to let people pick from a drop-down list. This prevents inconsistent entries (Tokyo / Tokyo-to / tokyo).</p><p>You can also restrict numeric ranges, dates or text length, and show an input message or error message.</p>
+      
       
 <figure class="fig fig-steps">
   
@@ -222,10 +231,13 @@
         <input type="checkbox" data-lesson-key="excel-3-validation"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="table">
       <h2><span class="lesson-no">4</span>Excel Tables</h2>
       <p>Select a cell in a range and press Ctrl + T to convert it into a Table.</p><p>Tables automatically get banded formatting and filters, and when you add rows, the table&#39;s range, formatting and formulas extend automatically.</p><p>PivotTables and charts based on a Table follow the data as it grows.</p>
+      
       
       
       <div class="points">
@@ -247,10 +259,13 @@
         <input type="checkbox" data-lesson-key="excel-3-table"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="chart">
       <h2><span class="lesson-no">5</span>Creating charts</h2>
       <p>Select the range you want to chart and create one from Insert → Recommended Charts and so on.</p><p>Choosing a chart that fits the purpose is key. Bar/column charts compare amounts, line charts show trends over time, and pie charts or 100% stacked bars show proportions.</p><p>When a chart is selected, the Chart Design and Format tabs appear, letting you add a chart title, axis titles, a legend, data labels and more.</p>
+      
       
       
       <div class="points">
@@ -272,10 +287,13 @@
         <input type="checkbox" data-lesson-key="excel-3-chart"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="functions">
       <h2><span class="lesson-no">6</span>Useful functions for work (dates, text, error handling)</h2>
       <p>SUMIFS and COUNTIFS total or count with multiple conditions. Example: =SUMIFS(D:D,B:B,&#34;Tokyo&#34;,C:C,&#34;Apr&#34;)</p><p>TODAY returns today&#39;s date. EDATE gives the date N months later, and EOMONTH the end of the month N months later. DATEDIF calculates age or years of service.</p><p>LEFT, RIGHT and MID extract part of a text string, and the &amp; operator or CONCAT joins strings. TEXT converts numbers and dates into text in a specified format.</p><p>IFERROR shows an alternative value when a formula returns an error. Example: =IFERROR(VLOOKUP(…),&#34;Not found&#34;)</p>
+      
       
       
       <div class="points">
@@ -299,10 +317,13 @@
         <input type="checkbox" data-lesson-key="excel-3-functions"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="flash-fill">
       <h2><span class="lesson-no">7</span>Reshaping text with Flash Fill</h2>
       <p>Flash Fill reads a pattern from your example and fills in the remaining cells automatically (Excel 2013 and later).</p><p>For example, next to a column of &#34;Taro Yamada&#34;, type just &#34;Yamada&#34; once and press Ctrl + E: the surnames are filled into the remaining rows automatically.</p><p>Without any functions, you can split names, extract the part of an email address before @, standardize phone number formats and more.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -349,10 +370,13 @@
         <input type="checkbox" data-lesson-key="excel-3-flash-fill"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="csv">
       <h2><span class="lesson-no">8</span>Working with CSV files</h2>
       <p>CSV is a text file format with data separated by commas. It is often used for exporting data from business systems.</p><p>Opening a CSV by double-clicking can trigger automatic conversions: leading zeros disappear (00123 → 123), long numbers turn into scientific notation, date formats change and so on.</p><p>To prevent this, import it with Data → From Text/CSV and set the column&#39;s data type to Text.</p>
+      
       
       
       <div class="points">
@@ -365,10 +389,13 @@
         <input type="checkbox" data-lesson-key="excel-3-csv"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="subtotal">
       <h2><span class="lesson-no">9</span>Totaling only filtered rows with SUBTOTAL</h2>
       <p>Even when a filter hides rows, SUM still includes the hidden rows. To total only the visible rows, use SUBTOTAL.</p><p>Syntax: =SUBTOTAL(function_num, range). function_num 9 is sum, 1 is average and 3 is count (COUNTA).</p><p>A Table&#39;s Total Row also uses SUBTOTAL, so it follows the filter.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -408,10 +435,13 @@
         <input type="checkbox" data-lesson-key="excel-3-subtotal"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="averageifs">
       <h2><span class="lesson-no">10</span>AVERAGEIFS, MAXIFS and MINIFS</h2>
       <p>AVERAGEIFS averages data that meets several conditions. Syntax: =AVERAGEIFS(average_range, criteria_range1, criteria1, …)</p><p>MAXIFS and MINIFS (Excel 2019 and later) find the largest and smallest values that meet conditions. Example: =MAXIFS(C:C,B:B,&#34;Tokyo&#34;) gives the Tokyo branch&#39;s highest sale.</p><p>Conditions can be comparisons such as &#34;&gt;=100&#34; or wildcards such as &#34;*Store&#34;.</p>
+      
       
       
       <div class="points">
@@ -424,10 +454,13 @@
         <input type="checkbox" data-lesson-key="excel-3-averageifs"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="workdays">
       <h2><span class="lesson-no">11</span>Business-day calculations (WORKDAY, NETWORKDAYS, WEEKDAY)</h2>
       <p>WORKDAY returns the date N business days later, skipping weekends (and holidays you list). Example: =WORKDAY(A2,5,Holidays) gives a due date 5 business days later.</p><p>NETWORKDAYS counts the business days between two dates. WEEKDAY returns the day of the week as a number (Sunday = 1, etc.).</p><p>If your days off aren&#39;t Saturday and Sunday, use WORKDAY.INTL and NETWORKDAYS.INTL.</p>
+      
       
       
       <div class="points">
@@ -440,10 +473,13 @@
         <input type="checkbox" data-lesson-key="excel-3-workdays"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="sumproduct">
       <h2><span class="lesson-no">12</span>SUMPRODUCT</h2>
       <p>SUMPRODUCT multiplies values in the same positions of several ranges and totals the results. Example: =SUMPRODUCT(B2:B4,C2:C4) calculates the total of price × quantity in one go.</p><p>Combined with conditions, it can also handle complex conditional totals.</p>
+      
       
 <figure class="fig fig-sheet">
   
@@ -483,10 +519,13 @@
         <input type="checkbox" data-lesson-key="excel-3-sumproduct"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="slicer">
       <h2><span class="lesson-no">13</span>Slicers and timelines</h2>
       <p>Select a PivotTable or Table and choose Insert → Slicer to add a panel of buttons that filter with a click.</p><p>A Timeline is a slicer for dates, filtering periods by year, quarter, month or day.</p><p>Connect one slicer to several PivotTables to filter them all together.</p>
+      
       
       
       <div class="points">
@@ -499,10 +538,13 @@
         <input type="checkbox" data-lesson-key="excel-3-slicer"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="pivot-group">
       <h2><span class="lesson-no">14</span>Grouping in PivotTables and PivotCharts</h2>
       <p>Right-click a date field in a PivotTable → Group to roll daily data up into months, quarters or years. Numbers can be grouped into ranges such as 0–99 and 100–199.</p><p>PivotTable Analyze → PivotChart creates a chart linked to the PivotTable. Rearrange fields and the chart changes too.</p>
+      
       
       
       <div class="points">
@@ -515,10 +557,13 @@
         <input type="checkbox" data-lesson-key="excel-3-pivot-group"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="sparkline">
       <h2><span class="lesson-no">15</span>Sparklines</h2>
       <p>Sparklines are tiny charts inside a single cell. Choose Line, Column or Win/Loss from Insert → Sparklines.</p><p>Placed next to a table, they show at a glance whether each row&#39;s numbers are rising or falling.</p>
+      
       
       
       <div class="points">
@@ -531,10 +576,13 @@
         <input type="checkbox" data-lesson-key="excel-3-sparkline"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="combo-chart">
       <h2><span class="lesson-no">16</span>Combo charts and secondary axes</h2>
       <p>To show data with different units or scales in one chart, such as sales (amount) and year-over-year growth (%), use a combo chart.</p><p>Change Chart Type → Combo lets you pick Clustered Column, Line and so on per series; check Secondary Axis for the % series.</p>
+      
       
       
       <div class="points">
@@ -547,10 +595,13 @@
         <input type="checkbox" data-lesson-key="excel-3-combo-chart"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="custom-sort">
       <h2><span class="lesson-no">17</span>Sorting with custom lists</h2>
       <p>To sort department names or job titles in a fixed order rather than alphabetically, choose Custom List in the Sort dialog&#39;s Order box and register the order, such as &#34;General Affairs, Sales, Manufacturing&#34;.</p><p>Registered lists also work with AutoFill, making it easy to type department names in order.</p>
+      
       
       
       <div class="points">
@@ -563,10 +614,13 @@
         <input type="checkbox" data-lesson-key="excel-3-custom-sort"> Mark this lesson as completed
       </label>
     </article>
+
     
+
     <article class="lesson" id="formula-audit">
       <h2><span class="lesson-no">18</span>Auditing formulas (trace and show formulas)</h2>
       <p>Formulas → Trace Precedents draws arrows to the cells a formula refers to; Trace Dependents shows which formulas use the selected cell.</p><p>Ctrl + ` shows formulas instead of results across the sheet (Ctrl + Shift + @ on Japanese keyboards). Press again to switch back.</p><p>Evaluate Formula steps through a calculation so you can see where the result goes wrong.</p>
+      
       
       
       <div class="points">
@@ -588,6 +642,7 @@
         <input type="checkbox" data-lesson-key="excel-3-formula-audit"> Mark this lesson as completed
       </label>
     </article>
+
     
 
     <div class="next-step">

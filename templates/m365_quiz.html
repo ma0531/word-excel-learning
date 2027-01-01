@@ -1,0 +1,6 @@
+{% extends "quiz.html" %}
+{% block body_class %}theme-{{ unit.theme }}{% endblock %}
+{% block crumb %}<a href="{{ lurl('m365') }}">{{ data.name }}</a>{% endblock %}
+{% block quiz_links %}
+  <a href="{{ lurl('m365_unit', unit_id=unit.id) }}">{{ t('m365_back_to_unit', title=unit.title) }}</a>
+{% endblock %}
